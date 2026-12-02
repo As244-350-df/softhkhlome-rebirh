@@ -356,3 +356,147 @@ body.dark .btn-theme-toggle:hover {
     padding-bottom: 2rem;
   }
 }
+
+/* ========================================================
+   Softkhlome Architectural Page Loader
+   ======================================================== */
+.sk-loader {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.sk-loader-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 38%, rgba(var(--color-primary-rgb), 0.07) 0%, transparent 48%),
+    radial-gradient(circle at 62% 62%, rgba(var(--color-accent-rgb), 0.06) 0%, transparent 45%);
+}
+
+.sk-loader-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+}
+
+.sk-loader-orbit {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-loader-ring-outer,
+.sk-loader-ring-inner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sk-loader-ring-outer {
+  inset: 0;
+  border: 2.5px solid var(--border-subtle);
+  border-top-color: var(--color-primary);
+  border-right-color: var(--color-primary);
+  animation: sk-spin-cw 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.sk-loader-ring-inner {
+  inset: 8px;
+  border: 2px solid transparent;
+  border-bottom-color: var(--color-accent);
+  border-left-color: rgba(var(--color-accent-rgb), 0.35);
+  animation: sk-spin-ccw 1.75s linear infinite;
+}
+
+.sk-loader-emblem {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.sk-loader-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sk-loader-brand {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.sk-loader-track {
+  width: 152px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.sk-loader-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  will-change: transform;
+  animation: sk-slide 1.35s var(--ease-out-expo) infinite;
+}
+
+.sk-loader-caption {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+  margin: 0;
+}
+
+@keyframes sk-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sk-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes sk-slide {
+  0% { transform: translateX(-110%); }
+  55% { transform: translateX(135%); }
+  100% { transform: translateX(250%); }
+}
+

@@ -1,0 +1,230 @@
+import React, { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
+import NavBar from '../../components/NavBar'
+import Footer from '../../components/Footer'
+import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
+import CourseCard from '../../components/academy/CourseCard'
+import LanguageSwitch from '../../components/academy/LanguageSwitch'
+import { useAcademy } from '../../context/academyContext'
+import {
+  ACADEMY_CATEGORIES,
+  getCategoryBySlug,
+  getCoursesByCategory,
+  getCourseBySlug,
+  localizeCategory,
+  localizeCourse
+} from '../../data/academy'
+import { getAcademyUi } from '../../data/academy/uiTranslations'
+import csImage from '../../assets/images/academy_cs_systems_1796193950461.jpg'
+
+function LearnCategory({ categorySlug }) {
+  const { language } = useAcademy()
+  const ui = getAcademyUi(language)
+  const rawCategory = getCategoryBySlug(categorySlug)
+  const category = localizeCategory(rawCategory, language)
+  const [query, setQuery] = useState('')
+
+  const courses = useMemo(() => {
+    const base = getCoursesByCategory(categorySlug)
+    if (!query.trim()) return base
+    const q = query.trim().toLowerCase()
+    return base.filter(
+      (c) =>
+        c.title.toLowerCase().includes(q) ||
+        (c.chichewaTitle || '').toLowerCase().includes(q) ||
+        (c.en?.title || '').toLowerCase().includes(q) ||
+        (c.en?.tagline || '').toLowerCase().includes(q) ||
+        c.tagline.toLowerCase().includes(q)
+    )
+  }, [categorySlug, query])
+
+  if (!category) return null
+
+  const canonicalUrl = `https://softkhlome.web.app${category.route}`
+
+  return (
+    <>
+      <Helmet>
+        <title>{`${category.title} – Softkhlome Academy Malawi (Chichewa / English)`}</title>
+        <meta name="description" content={category.displayDescription || category.description} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${category.title} – Softkhlome Academy`} />
+        <meta property="og:description" content={category.displayDescription || category.description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'CollectionPage',
+                '@id': `${canonicalUrl}#webpage`,
+                url: canonicalUrl,
+                name: `${category.title} – Softkhlome Academy`,
+                description: category.description,
+                inLanguage: ['ny-MW', 'en-MW']
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
+                  { '@type': 'ListItem', position: 3, name: category.title, item: canonicalUrl }
+                ]
+              }
+            ]
+          })}
+        </script>
+      </Helmet>
+
+      <NavBar />
+
+      <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+        <section
+          className="py-5"
+          style={{
+            backgroundColor: 'var(--bg-surface-alt)',
+            borderBottom: '1px solid var(--border-subtle)'
+          }}
+        >
+          <div className="container" style={{ maxWidth: '1160px' }}>
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
+              <AcademyBreadcrumbs
+                items={[
+                  { label: 'Home', to: '/' },
+                  { label: 'Academy', to: '/learn' },
+                  { label: language === 'en' ? category.displayTitle : category.title }
+                ]}
+              />
+              <LanguageSwitch />
+            </div>
+
+            <div className="row g-4 align-items-center">
+              <div className="col-lg-8">
+                <span className="section-kicker-orange">{category.title}</span>
+                <h1 className="section-title mb-2">
+                  {language === 'en' ? category.displayTitle : category.chichewaTitle}
+                </h1>
+                <p className="lead mb-3">
+                  {language === 'en' ? category.displayDescription : category.description}
+                </p>
+                <div
+                  className="p-3 rounded-3 mb-3"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    border: '1px solid var(--border-subtle)',
+                    fontSize: '0.9rem',
+                    color: 'var(--text-main)'
+                  }}
+                >
+                  <strong style={{ color: 'var(--color-primary)' }}>
+                    {language === 'en' ? 'Recommended Path: ' : 'Njira Yoyenera Yophunzirira: '}
+                  </strong>
+                  {language === 'en' ? category.displayPathSummary : category.learningPathSummary}
+                </div>
+              </div>
+
+              {categorySlug === 'computer-science' && (
+                <div className="col-lg-4">
+                  <div className="rounded-3 overflow-hidden" style={{ border: '1px solid var(--border-subtle)' }}>
+                    <img
+                      src={csImage}
+                      alt="Computer architecture, Linux, databases, and networks diagram"
+                      className="img-fluid w-100"
+                      style={{ maxHeight: '220px', objectFit: 'cover' }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Recommended Order & Course Cards */}
+        <section className="py-5">
+          <div className="container" style={{ maxWidth: '1160px' }}>
+            <div className="row g-3 align-items-center justify-content-between mb-4">
+              <div className="col-md-7">
+                <h2 className="mb-1" style={{ fontSize: '1.5rem', fontWeight: 800 }}>
+                  {language === 'en' ? `Courses in This Track (${courses.length})` : `Maphunziro M’gululi (${courses.length})`}
+                </h2>
+                <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                  {language === 'en'
+                    ? 'Every course includes Beginner to Senior/Expert mastery tiers, competency guides, and interactive sandboxes.'
+                    : 'Phunziro lirilonse lili ndi zigawo zinayi: Oyamba, Apakati, Apamwamba, ndi Senior Mastery.'}
+                </p>
+              </div>
+              <div className="col-md-5">
+                <input
+                  type="search"
+                  className="form-control"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={language === 'en' ? `Search inside ${category.title}...` : `Fufuzani mkati mwa ${category.title}...`}
+                  aria-label="Search inside track"
+                />
+              </div>
+            </div>
+
+            <div className="row g-4 mb-5">
+              {courses.map((course) => (
+                <div key={course.slug} className="col-md-6 col-lg-4">
+                  <CourseCard course={course} />
+                </div>
+              ))}
+            </div>
+
+            {/* Recommended sequence strip */}
+            <div className="surface-card p-4 mb-4">
+              <h3 className="mb-3" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
+                {ui.recommendedOrderTitle}
+              </h3>
+              <div className="d-flex flex-wrap gap-2">
+                {category.recommendedOrder.map((slug, idx) => {
+                  const target = localizeCourse(getCourseBySlug(slug), language)
+                  if (!target) return null
+                  return (
+                    <Link
+                      key={slug}
+                      to={`/learn/${target.slug}`}
+                      className="btn btn-brand-outline btn-sm py-1 px-2"
+                      style={{ minHeight: '34px', fontSize: '0.82rem' }}
+                    >
+                      <span className="tabular-nums" style={{ color: 'var(--color-accent)', fontWeight: 800 }}>
+                        {idx + 1}.
+                      </span>
+                      <span>{target.title}</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Other Categories Quick Switcher */}
+            <div className="pt-3 hairline-divider">
+              <h4 className="mb-3" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                {ui.otherCategoriesTitle}
+              </h4>
+              <div className="d-flex flex-wrap gap-2">
+                {ACADEMY_CATEGORIES.filter((c) => c.slug !== categorySlug).map((c) => {
+                  const locOther = localizeCategory(c, language)
+                  return (
+                    <Link key={c.slug} to={c.route} className="btn btn-brand-outline btn-sm">
+                      <i className={`bi ${c.icon}`}></i>
+                      <span>{language === 'en' ? locOther.displayTitle : c.title}</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  )
+}
+
+export default LearnCategory

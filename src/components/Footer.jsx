@@ -103,6 +103,8 @@ function Footer() {
             </h6>
             <nav aria-label="Footer navigation" className="d-flex flex-column gap-2" style={{ fontSize: '0.9rem' }}>
               <Link to="/">Home</Link>
+              <Link to="/learn">Academy (Chichewa)</Link>
+              <Link to="/learn/licensing">Sources &amp; Licensing</Link>
               <a href="/#services" onClick={(e) => handleSectionLink(e, 'services')}>
                 Services
               </a>

@@ -1,13 +1,36 @@
 import React from 'react'
-import Brand from "../assets/brand.png"
-function Loader() {
+import Logo from '../assets/logo(2).png'
+
+function Loader({ label = 'Loading experience...' }) {
   return (
-    <div className='loader d-flex justify-content-center bg-primary children-bg-transparent align-items-center'>
-        <div className="content d-flex flex-column justify-content-center align-items-center">
-            <img src={Brand} alt="logo image" className="logo-loader img img-fluid" loading="lazy" />
-            <h4 className='h4 text-warning  text-center'>softkhlome</h4>
-            <h5 className="p  text-light">Loading...</h5>
+    <div className="sk-loader" role="status" aria-live="polite" aria-label="Loading Softkhlome">
+      <div className="sk-loader-ambient" aria-hidden="true" />
+
+      <div className="sk-loader-card">
+        <div className="sk-loader-orbit" aria-hidden="true">
+          <span className="sk-loader-ring-outer" />
+          <span className="sk-loader-ring-inner" />
+          <div className="sk-loader-emblem">
+            <img
+              src={Logo}
+              alt="Softkhlome"
+              className="sk-loader-logo"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
         </div>
+
+        <p className="sk-loader-brand">
+          Softkhlome<span style={{ color: 'var(--color-accent)' }}>.</span>
+        </p>
+
+        <div className="sk-loader-track" aria-hidden="true">
+          <span className="sk-loader-bar" />
+        </div>
+
+        <p className="sk-loader-caption">{label}</p>
+      </div>
     </div>
   )
 }

@@ -4,7 +4,101 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 
+import { ALL_COURSES, ACADEMY_CATEGORIES } from './src/data/academy/index.js'
+
 const BASE_URL = 'https://softkhlome.web.app'
+
+const ACADEMY_STATIC_ROUTES = [
+  {
+    file: 'learn.html',
+    url: `${BASE_URL}/learn`,
+    title: 'Softkhlome Academy – Programming & Computer Science mu Chichewa',
+    description:
+      'Phunzirani Programming (Python, JavaScript, C++, Java), Web Development (HTML, CSS, React, Node.js), SQL Databases, Computer Science, ndi Office Skills mu Chichewa.',
+    ogType: 'website',
+    imageAlt: 'Softkhlome Academy – Chichewa Programming Platform',
+    heading: 'Softkhlome Academy – Phunzirani Programming & Computer Science mu Chichewa',
+    summary:
+      'Maphunziro 54 a ukadaulo wa makompyuta mu Chichewa okhala ndi ma interactive sandboxes, ma quiz, ndi ma certificate.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${BASE_URL}/learn#webpage`,
+          url: `${BASE_URL}/learn`,
+          name: 'Softkhlome Academy – Programming & Computer Science mu Chichewa',
+          inLanguage: ['ny-MW', 'en-MW']
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Academy', item: `${BASE_URL}/learn` }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    file: 'learn/licensing.html',
+    url: `${BASE_URL}/learn/licensing`,
+    title: 'Source & Licensing Registry – Softkhlome Academy Malawi',
+    description:
+      'Verified open-source technical documentation references, attribution notices, and original Chichewa curriculum compliance policy.',
+    ogType: 'website',
+    imageAlt: 'Softkhlome Academy Source & Licensing Registry',
+    heading: 'Source & Licensing Registry – Softkhlome Academy',
+    summary:
+      'Documentation attribution, license compliance status, and original Chichewa authorship statement for Softkhlome Academy.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: `${BASE_URL}/learn/licensing`,
+      name: 'Source & Licensing Registry – Softkhlome Academy Malawi'
+    }
+  },
+  ...ACADEMY_CATEGORIES.map((cat) => ({
+    file: `learn/${cat.slug}.html`,
+    url: `${BASE_URL}${cat.route}`,
+    title: `${cat.title} mu Chichewa – Softkhlome Academy Malawi`,
+    description: cat.description,
+    ogType: 'website',
+    imageAlt: `${cat.title} – Softkhlome Academy`,
+    heading: `${cat.chichewaTitle} (${cat.title})`,
+    summary: cat.description,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      url: `${BASE_URL}${cat.route}`,
+      name: `${cat.title} – Softkhlome Academy`,
+      description: cat.description
+    }
+  })),
+  ...ALL_COURSES.map((course) => ({
+    file: `learn/${course.slug}.html`,
+    url: `${BASE_URL}/learn/${course.slug}`,
+    title: `${course.title} mu Chichewa – Softkhlome Academy Malawi`,
+    description: `${course.chichewaTitle}: ${course.description}`,
+    ogType: 'website',
+    imageAlt: `${course.title} – Softkhlome Academy`,
+    heading: `${course.chichewaTitle} (${course.title})`,
+    summary: course.description,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: course.chichewaTitle || course.title,
+      description: course.description,
+      url: `${BASE_URL}/learn/${course.slug}`,
+      inLanguage: ['ny-MW', 'en-MW'],
+      provider: {
+        '@type': 'Organization',
+        name: 'Softkhlome Academy',
+        sameAs: `${BASE_URL}/learn`
+      }
+    }
+  }))
+]
 
 const STATIC_ROUTES = [
   {
@@ -148,7 +242,8 @@ const STATIC_ROUTES = [
         }
       ]
     }
-  }
+  },
+  ...ACADEMY_STATIC_ROUTES
 ]
 
 function escapeHtml(str) {
@@ -235,14 +330,16 @@ function staticRouteHtmlPlugin() {
           )
           .replace(
             /<noscript>[\s\S]*?<\/noscript>/i,
-            `<noscript><div style="max-width:960px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6"><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.summary)}</p><p><a href="/">Home</a> | <a href="/about">About Softkhlome</a> | <a href="/developer">Developer</a> | <a href="/policy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p></div></noscript>`
+            `<noscript><div style="max-width:960px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6"><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.summary)}</p><p><a href="/">Home</a> | <a href="/learn">Softkhlome Academy (Chichewa)</a> | <a href="/about">About Softkhlome</a> | <a href="/developer">Developer</a> | <a href="/policy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p></div></noscript>`
           )
           .replace(
             /<\/head>/i,
             `${route.extraHead ? `${route.extraHead}\n` : ''}    ${schemaTag}\n  </head>`
           )
 
-        fs.writeFileSync(path.join(distDir, route.file), html, 'utf8')
+        const outPath = path.join(distDir, route.file)
+        fs.mkdirSync(path.dirname(outPath), { recursive: true })
+        fs.writeFileSync(outPath, html, 'utf8')
       }
     }
   }

@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, lazy, Suspense } from "react"
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom"
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import Home from './pages/Home'
@@ -8,10 +8,19 @@ import Policy from './pages/Policy'
 import TermsMod from './components/TermsMod'
 import NavBar from './components/NavBar'
 import Footer from './components/Footer'
+import Loader from './components/Loader'
 import { ToastProvider } from './components/GlobalToast'
+import { AcademyProvider } from './context/AcademyProvider'
 import './index.css'
 import './App.css'
 import "bootstrap-icons/font/bootstrap-icons.css"
+
+const LearnHome = lazy(() => import('./pages/learn/LearnHome'))
+const LearnCategory = lazy(() => import('./pages/learn/LearnCategory'))
+const CoursePage = lazy(() => import('./pages/learn/CoursePage'))
+const ModulePage = lazy(() => import('./pages/learn/ModulePage'))
+const LessonPage = lazy(() => import('./pages/learn/LessonPage'))
+const LicensingRegistry = lazy(() => import('./pages/learn/LicensingRegistry'))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -59,10 +68,15 @@ function NotFound() {
           <p className="section-subtitle mb-4">
             The page you are looking for may have moved or does not exist.
           </p>
-          <Link to="/" className="btn btn-brand-primary">
-            <span>Return to Home</span>
-            <i className="bi bi-arrow-right"></i>
-          </Link>
+          <div className="d-flex flex-wrap justify-content-center gap-2">
+            <Link to="/" className="btn btn-brand-primary">
+              <span>Return to Home</span>
+              <i className="bi bi-arrow-right"></i>
+            </Link>
+            <Link to="/learn" className="btn btn-brand-outline">
+              <span>Visit Academy</span>
+            </Link>
+          </div>
         </div>
       </main>
       <Footer />
@@ -74,22 +88,39 @@ function App() {
   return (
     <HelmetProvider>
       <ToastProvider>
-        <BrowserRouter>
-          <ScrollManager />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/developer" element={<Profile />} />
-            <Route path="/developers" element={<Navigate to="/developer" replace />} />
-            <Route path="/profile" element={<Navigate to="/developer" replace />} />
-            <Route path="/Profile" element={<Navigate to="/developer" replace />} />
-            <Route path="/policy" element={<Policy />} />
-            <Route path="/Policy" element={<Navigate to="/policy" replace />} />
-            <Route path="/terms" element={<TermsMod />} />
-            <Route path="/Terms" element={<Navigate to="/terms" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <AcademyProvider>
+          <BrowserRouter>
+            <ScrollManager />
+            <Suspense fallback={<Loader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/developer" element={<Profile />} />
+                <Route path="/developers" element={<Navigate to="/developer" replace />} />
+                <Route path="/profile" element={<Navigate to="/developer" replace />} />
+                <Route path="/Profile" element={<Navigate to="/developer" replace />} />
+                <Route path="/policy" element={<Policy />} />
+                <Route path="/Policy" element={<Navigate to="/policy" replace />} />
+                <Route path="/terms" element={<TermsMod />} />
+                <Route path="/Terms" element={<Navigate to="/terms" replace />} />
+
+                {/* Softkhlome Chichewa Programming & Computer Science Academy Routes */}
+                <Route path="/learn" element={<LearnHome />} />
+                <Route path="/learn/licensing" element={<LicensingRegistry />} />
+                <Route path="/learn/programming" element={<LearnCategory categorySlug="programming" />} />
+                <Route path="/learn/web-development" element={<LearnCategory categorySlug="web-development" />} />
+                <Route path="/learn/databases" element={<LearnCategory categorySlug="databases" />} />
+                <Route path="/learn/computer-science" element={<LearnCategory categorySlug="computer-science" />} />
+                <Route path="/learn/computer-literacy" element={<LearnCategory categorySlug="computer-literacy" />} />
+                <Route path="/learn/:courseSlug" element={<CoursePage />} />
+                <Route path="/learn/:courseSlug/module/:moduleId" element={<ModulePage />} />
+                <Route path="/learn/:courseSlug/:lessonSlug" element={<LessonPage />} />
+
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </AcademyProvider>
       </ToastProvider>
     </HelmetProvider>
   )

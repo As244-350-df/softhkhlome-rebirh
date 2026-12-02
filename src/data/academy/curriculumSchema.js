@@ -1,0 +1,107 @@
+// Reusable, scalable curriculum schema ensuring every course spans all 4 progressive tiers
+// (Beginner, Intermediate, Advanced, Professional) and every lesson provides all 18 required sections + optional bilingual fields.
+
+export function createLesson({
+  slug,
+  title,
+  titleEn,
+  level = 'Beginner',
+  duration = '20 min',
+  sandboxType = 'javascript',
+  introduction,
+  introEn,
+  objectives = [],
+  objectivesEn,
+  prerequisites = [],
+  prerequisitesEn,
+  explanationSections = [],
+  terminology = [],
+  syntaxNotes = '',
+  syntaxNotesEn,
+  codeExample = '',
+  lineByLine = [],
+  expectedOutput = '',
+  practicalDemo = { scenarioTitle: '', steps: [], code: '' },
+  commonMistakes = [],
+  commonMistakesEn,
+  troubleshooting = [],
+  exercises = [],
+  quiz = [],
+  assessment = { title: '', prompt: '', passingCriteria: [] },
+  furtherReading = [],
+  references = [],
+  hasBinaryVisualizer = false
+}) {
+  return {
+    slug,
+    title,
+    ...(titleEn ? { titleEn } : {}),
+    level,
+    duration,
+    sandboxType,
+    introduction,
+    ...(introEn ? { introEn } : {}),
+    objectives,
+    ...(objectivesEn ? { objectivesEn } : {}),
+    prerequisites,
+    ...(prerequisitesEn ? { prerequisitesEn } : {}),
+    explanationSections,
+    terminology,
+    syntaxNotes,
+    ...(syntaxNotesEn ? { syntaxNotesEn } : {}),
+    codeExample,
+    lineByLine,
+    expectedOutput,
+    practicalDemo,
+    commonMistakes,
+    ...(commonMistakesEn ? { commonMistakesEn } : {}),
+    troubleshooting,
+    exercises,
+    quiz,
+    assessment,
+    furtherReading,
+    references,
+    ...(hasBinaryVisualizer ? { hasBinaryVisualizer } : {})
+  }
+}
+
+export function createCourse({
+  slug,
+  category,
+  title,
+  chichewaTitle,
+  tagline,
+  description,
+  icon = 'bi-code-square',
+  sandboxType = 'javascript',
+  estimatedHours = 18,
+  prerequisites = [],
+  objectives = [],
+  modules = [],
+  capstoneProject = {
+    title: '',
+    scenario: '',
+    requirements: [],
+    deliverables: []
+  },
+  relatedCourses = [],
+  sourceIds = ['mdn']
+}) {
+  return {
+    slug,
+    category,
+    title,
+    chichewaTitle,
+    tagline,
+    description,
+    icon,
+    sandboxType,
+    estimatedHours,
+    prerequisites,
+    objectives,
+    modules,
+    capstoneProject,
+    relatedCourses,
+    sourceIds
+  }
+}
