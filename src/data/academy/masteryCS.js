@@ -81,7 +81,7 @@ for n in items:
       prerequisites: ['Binary Number Systems'],
       capstoneTitle: 'Cache-Friendly Flat Array Benchmark',
       capstoneScenario: 'Contrast contiguous row-major vs strided pointer-chasing access.',
-      capstoneRequirements: ['Spatial locality demo', 'TypedArray layout']
+      capstoneRequirements: ['Spatial locality benchmark', 'TypedArray layout']
     },
     expertPillars: [
       {

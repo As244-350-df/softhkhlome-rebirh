@@ -451,7 +451,7 @@ for gw in gateways:
   ],
   exercises: [
     {
-      prompt: 'Onjezerani class ya `BankTransfer` yokhala ndi `def pay(self, amt):` ku practical demo.',
+      prompt: 'Onjezerani class ya `BankTransfer` yokhala ndi `def pay(self, amt):` ku practical exercise.',
       promptEn: 'Add a third `BankTransfer` class with `pay(self, amt)` to the polymorphic loop.',
       solution: `class BankTransfer:\n    def pay(self, amt):\n        return f"Paid MWK {amt} via Bank"\nprint(BankTransfer().pay(50000))`
     }

@@ -6,7 +6,7 @@ export const ACADEMY_CATEGORIES = [
     chichewaTitle: 'Zilankhulo za Mapulogalamu',
     description:
       'Phunzirani kulemba mapulogalamu kuyambira pachiyambi mpaka luso lapamwamba pogwiritsa ntchito JavaScript, Python, C, C++, Java, PHP, ndi TypeScript.',
-    englishSubtitle: 'Master core software programming languages with Chichewa explanations and live sandboxes.',
+    englishSubtitle: 'Master core software programming languages with Chichewa explanations and live coding labs.',
     icon: 'bi-code-slash',
     accentVar: 'var(--color-primary)',
     recommendedOrder: ['python', 'javascript', 'c', 'cpp', 'java', 'php', 'typescript'],

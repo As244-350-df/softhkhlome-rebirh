@@ -829,7 +829,7 @@ console.log("Pivot Table Result:", pivotSummary);`,
     <li>Olimi 12,000+ ku Central Region</li>
   </ul>
 </section>`,
-        lineByLine: [{ line: 'font-size: 17px (demo) / >=24pt in real deck', meaning: 'Ikusonyeza ma bullet achidule komanso kuwala kwa mawu oyera pa mdima wa buluu.' }],
+        lineByLine: [{ line: 'font-size: 17px (preview) / >=24pt in real deck', meaning: 'Ikusonyeza ma bullet achidule komanso kuwala kwa mawu oyera pa mdima wa buluu.' }],
         expectedOutput: `Slide yokopa yokhala ndi mutu wokulirapo komanso zipolopolo zitatu zazifupi.`,
         practicalDemo: {
           scenarioTitle: 'Kusintha Ndime Yautali Kukhala Bullet Points Ziwiri',

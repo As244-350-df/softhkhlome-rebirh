@@ -85,7 +85,7 @@ const HTML_MEDIA_GRAPHICS = L({
   syntaxNotes: '<svg viewBox="0 0 120 40">...</svg> | <iframe sandbox="allow-scripts" loading="lazy">',
   syntaxNotesEn: 'Always set explicit `viewBox` on inline SVGs so they scale cleanly at any DPI.',
   codeExample: `<div style="font-family:sans-serif;padding:12px;border:1px solid #cbd5e1;border-radius:10px;">
-  <h3 style="margin-top:0;color:#091e47;">Scalable Vector Graphic (SVG) + Canvas Demo</h3>
+  <h3 style="margin-top:0;color:#091e47;">Scalable Vector Graphic (SVG) + Canvas Preview</h3>
   <svg width="220" height="70" viewBox="0 0 220 70" role="img" aria-label="Softkhlome Shield Badge">
     <rect x="2" y="2" width="216" height="66" rx="12" fill="#091e47" stroke="#0d6efd" stroke-width="3"/>
     <circle cx="36" cy="35" r="18" fill="#ff6b00"/>

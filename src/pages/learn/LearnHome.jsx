@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
 import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
+import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import { useAcademy } from '../../context/academyContext'
@@ -15,8 +16,10 @@ import {
   getTotalLessonCount,
   getCoursesByCategory,
   getCourseBySlug,
+  getAllCourseLessons,
   localizeCategory,
-  localizeCourse
+  localizeCourse,
+  localizeLesson
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
 import heroImage from '../../assets/images/academy_hero_malawi_1796193950448.jpg'
@@ -44,6 +47,27 @@ function LearnHome() {
     [state.enrolledCourses]
   )
 
+  const resumeItems = useMemo(() => {
+    return enrolledCourseObjects
+      .map((rawCourse) => {
+        const locCourse = localizeCourse(rawCourse, language)
+        const lessons = getAllCourseLessons(rawCourse)
+        const completed = state.completedLessons[rawCourse.slug] || []
+        const nextRaw = lessons.find((l) => !completed.includes(l.slug)) || lessons[0]
+        const nextLoc = nextRaw ? localizeLesson(nextRaw, language, rawCourse) : null
+        const percent = lessons.length > 0 ? Math.round((completed.length / lessons.length) * 100) : 0
+        return {
+          course: locCourse,
+          nextLesson: nextLoc,
+          completedCount: completed.length,
+          totalLessons: lessons.length,
+          percent
+        }
+      })
+      .filter((item) => item.nextLesson)
+      .slice(0, 3)
+  }, [enrolledCourseObjects, language, state.completedLessons])
+
   const bookmarkedCourseObjects = useMemo(
     () => state.bookmarkedCourses.map((slug) => getCourseBySlug(slug)).filter(Boolean),
     [state.bookmarkedCourses]
@@ -68,7 +92,7 @@ function LearnHome() {
         <meta property="og:title" content="Softkhlome Academy – Bilingual Chichewa &amp; English Tech Platform" />
         <meta
           property="og:description"
-          content="54+ complete courses from beginner to Senior/Expert mastery with live browser sandboxes, quizzes, and certificates."
+          content="54+ complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes, and certificates."
         />
         <meta property="og:url" content="https://softkhlome.web.app/learn" />
         <script type="application/ld+json">
@@ -99,6 +123,8 @@ function LearnHome() {
       <NavBar />
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+        <AcademyNavigator />
+
         {/* Hero Banner */}
         <section
           className="py-5"
@@ -149,7 +175,7 @@ function LearnHome() {
                 <div className="d-flex flex-wrap gap-4 tabular-nums" style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                   <span><i className="bi bi-collection-play text-primary-blue me-1"></i> {ALL_COURSES.length} Full Courses</span>
                   <span><i className="bi bi-journal-code text-accent me-1"></i> {totalLessonsCount}+ Bilingual Lessons</span>
-                  <span><i className="bi bi-terminal text-primary-blue me-1"></i> Browser Sandboxes</span>
+                  <span><i className="bi bi-terminal text-primary-blue me-1"></i> Interactive Code Labs</span>
                 </div>
               </div>
 
@@ -281,8 +307,52 @@ function LearnHome() {
               </form>
             )}
 
-            {(enrolledCourseObjects.length > 0 || bookmarkedCourseObjects.length > 0 || state.learningHistory.length > 0) && (
+            {(resumeItems.length > 0 || bookmarkedCourseObjects.length > 0 || state.learningHistory.length > 0) && (
               <div className="row g-3 mt-2 pt-3 hairline-divider">
+                {resumeItems.length > 0 && (
+                  <div className="col-12">
+                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }} className="mb-2">
+                      {ui.resumeNextBtn.toUpperCase()}
+                    </div>
+                    <div className="row g-2">
+                      {resumeItems.map(({ course, nextLesson, completedCount, totalLessons, percent }) => (
+                        <div key={course.slug} className="col-md-4">
+                          <Link
+                            to={`/learn/${course.slug}/${nextLesson.slug}`}
+                            className="p-3 rounded-3 d-block text-decoration-none h-100"
+                            style={{
+                              backgroundColor: 'var(--bg-surface-soft)',
+                              border: '1px solid var(--border-subtle)'
+                            }}
+                          >
+                            <div className="d-flex justify-content-between align-items-center mb-1">
+                              <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                                {course.title}
+                              </span>
+                              <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                                {percent}% ({completedCount}/{totalLessons})
+                              </span>
+                            </div>
+                            <div className="text-truncate mb-2" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                              <i className="bi bi-play-circle-fill text-accent me-1"></i>
+                              {nextLesson.title}
+                            </div>
+                            <div style={{ height: '4px', borderRadius: '3px', backgroundColor: 'var(--bg-surface)', overflow: 'hidden' }}>
+                              <div
+                                style={{
+                                  width: `${percent}%`,
+                                  height: '100%',
+                                  backgroundColor: percent === 100 ? 'var(--color-accent)' : 'var(--color-primary)'
+                                }}
+                              />
+                            </div>
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {state.learningHistory.length > 0 && (
                   <div className="col-lg-6">
                     <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }} className="mb-2">

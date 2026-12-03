@@ -64,8 +64,8 @@ export function AcademyProvider({ children }) {
         title: normalized === 'en' ? 'Language Switched to English' : 'Chilankhulo Chasinthidwa ku Chichewa',
         message:
           normalized === 'en'
-            ? 'All course materials, explanations, and senior mastery guides are now shown in English.'
-            : 'Zolemba za maphunziro ndi maupangiri a ukadaulo tsopano zikuoneka mu Chichewa.'
+            ? 'All course modules, lessons, and explanations are now shown in English.'
+            : 'Magawo onse a maphunziro ndi zolemba zake tsopano zikuoneka mu Chichewa.'
       })
     },
     [showToast]

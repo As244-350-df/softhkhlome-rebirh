@@ -4,7 +4,10 @@ import { Helmet } from 'react-helmet-async'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
 import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
+import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
+import FormattedText from '../../components/academy/FormattedText'
+import { stripFormatting } from '../../utils/formatText'
 import { useAcademy } from '../../context/academyContext'
 import {
   getCategoryBySlug,
@@ -103,11 +106,11 @@ function ModulePage() {
     <>
       <Helmet>
         <title>{`${modTitle} – ${course.title} | Softkhlome Academy`}</title>
-        <meta name="description" content={modSummary || course.description} />
+        <meta name="description" content={stripFormatting(modSummary || course.description)} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={`${modTitle} (${course.title})`} />
-        <meta property="og:description" content={modSummary || course.description} />
+        <meta property="og:description" content={stripFormatting(modSummary || course.description)} />
         <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -117,7 +120,7 @@ function ModulePage() {
                 '@type': 'LearningResource',
                 '@id': `${canonicalUrl}#module`,
                 name: modTitle,
-                description: modSummary || course.description,
+                description: stripFormatting(modSummary || course.description),
                 educationalLevel: rawModule.tier,
                 inLanguage: ['ny-MW', 'en-MW'],
                 isPartOf: `https://softkhlome.web.app/learn/${course.slug}`
@@ -140,6 +143,7 @@ function ModulePage() {
       <NavBar />
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+        <AcademyNavigator activeCategorySlug={rawCourse.category} activeCourseSlug={course.slug} />
         <section
           className="py-5"
           style={{
@@ -182,7 +186,11 @@ function ModulePage() {
                 </div>
 
                 <h1 className="section-title mb-2">{modTitle}</h1>
-                {modSummary && <p className="lead mb-4">{modSummary}</p>}
+                {modSummary && (
+                  <div className="lead mb-4">
+                    <FormattedText text={modSummary} />
+                  </div>
+                )}
 
                 <div className="d-flex flex-wrap align-items-center gap-2">
                   {firstPendingLesson && (
@@ -248,9 +256,9 @@ function ModulePage() {
                     <div>
                       <strong style={{ color: 'var(--text-main)' }}>Environment:</strong>{' '}
                       {course.sandboxType === 'sql'
-                        ? 'SQLite SQL Sandbox'
+                        ? 'Relational SQL Query Engine'
                         : ['html', 'css', 'bootstrap', 'react'].includes(course.sandboxType)
-                        ? 'Live DOM Sandbox'
+                        ? 'Live Browser Preview'
                         : `${course.sandboxType} Runtime`}
                     </div>
                   </div>
@@ -300,13 +308,13 @@ function ModulePage() {
                                   {lesson.title}
                                 </Link>
                               </h3>
-                              <p className="mb-2" style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
-                                {lesson.introduction}
-                              </p>
+                              <div className="mb-2" style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                                <FormattedText text={lesson.introduction} />
+                              </div>
                               {lesson.objectives?.length > 0 && (
                                 <ul className="ps-3 mb-0" style={{ fontSize: '0.82rem', color: 'var(--text-subtle)' }}>
                                   {lesson.objectives.slice(0, 2).map((obj, oIdx) => (
-                                    <li key={oIdx}>{obj}</li>
+                                    <li key={oIdx}><FormattedText text={obj} inline /></li>
                                   ))}
                                 </ul>
                               )}

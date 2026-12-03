@@ -3,6 +3,20 @@ import { WEBDEV_MASTERY } from './masteryWebDev.js'
 import { DATABASE_MASTERY } from './masteryDatabases.js'
 import { CS_MASTERY } from './masteryCS.js'
 import { LITERACY_MASTERY } from './masteryLiteracy.js'
+import { expandCourseModulesToMinimum } from './curriculumExpander60.js'
+import { TOPICS_60_PROGRAMMING } from './topics60Programming.js'
+import { TOPICS_60_WEBDEV } from './topics60WebDev.js'
+import { TOPICS_60_DATABASES } from './topics60Databases.js'
+import { TOPICS_60_CS } from './topics60CS.js'
+import { TOPICS_60_LITERACY } from './topics60Literacy.js'
+
+export const ALL_TOPIC_PACKS_60 = {
+  ...TOPICS_60_PROGRAMMING,
+  ...TOPICS_60_WEBDEV,
+  ...TOPICS_60_DATABASES,
+  ...TOPICS_60_CS,
+  ...TOPICS_60_LITERACY
+}
 
 export const MASTERY_REGISTRY = {
   ...PROGRAMMING_MASTERY,
@@ -160,13 +174,18 @@ export function enrichAllCourses(rawCourses) {
       titleEn: mod.titleEn || TIER_TITLES_EN[mod.tier] || `Module: ${mod.tier}`
     }))
 
-    const addedHours = addedLessonCount * 2
+    // Expand every course cleanly to at least 60 progressive modules using curated domain packs
+    const courseTopicPack = ALL_TOPIC_PACKS_60[course.slug] || []
+    const expandedModules = expandCourseModulesToMinimum(course, normalizedModules, courseTopicPack, 60)
+    const expandedAddedCount = Math.max(0, expandedModules.length - normalizedModules.length)
+
+    const addedHours = addedLessonCount * 2 + Math.round(expandedAddedCount * 0.4)
     const expertPillars = Array.isArray(mastery.expertPillars) ? mastery.expertPillars : []
 
     return {
       ...course,
       estimatedHours: course.estimatedHours + addedHours,
-      modules: normalizedModules,
+      modules: expandedModules,
       en: mastery.en || null,
       expertPillars
     }

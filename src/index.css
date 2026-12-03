@@ -502,3 +502,149 @@ body.dark .form-check-input:checked {
   border-color: var(--color-primary);
 }
 
+/* ========================================================
+   Academy Rich HTML Lesson Formatting
+   ======================================================== */
+.lesson-rich-text {
+  line-height: 1.72;
+}
+
+.lesson-rich-text .lesson-p {
+  margin: 0 0 0.65rem;
+}
+
+.lesson-rich-text .lesson-p:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-rich-text .lesson-strong {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.lesson-rich-text .lesson-em {
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.lesson-rich-text .lesson-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background-color: rgba(var(--color-primary-rgb), 0.08);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.18);
+  color: var(--color-primary-hover);
+  word-break: break-word;
+}
+
+body.dark .lesson-rich-text .lesson-inline-code {
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+.lesson-rich-text .lesson-mark {
+  background-color: rgba(var(--color-accent-rgb), 0.14);
+  color: var(--text-main);
+  padding: 0.06rem 0.36rem;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.lesson-rich-text .lesson-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 5px;
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.lesson-rich-text .lesson-list {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.lesson-rich-text .lesson-list:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-rich-text .lesson-list li {
+  line-height: 1.65;
+}
+
+.lesson-rich-text .lesson-list li::marker {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.lesson-rich-text .lesson-subhead {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 0.85rem 0 0.35rem;
+}
+
+/* ========================================================
+   Academy Course Navigation Controls
+   ======================================================== */
+.sk-track-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.sk-track-link:hover {
+  background-color: var(--bg-surface-soft);
+  color: var(--text-main);
+}
+
+.sk-track-link.active {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-accent);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.sk-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.sk-jump-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--bg-surface);
+}
+

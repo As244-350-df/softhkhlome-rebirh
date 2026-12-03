@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useAcademy } from '../../context/academyContext'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
+import FormattedText from './FormattedText'
 
 function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
   const { state, language, saveQuizResult } = useAcademy()
@@ -64,7 +65,7 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                   className="mb-2"
                   style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-main)' }}
                 >
-                  {qIdx + 1}. {q.question}
+                  {qIdx + 1}. <FormattedText text={q.question} inline />
                 </legend>
 
                 <div className="d-flex flex-column gap-2">
@@ -100,7 +101,7 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                           fontWeight: isSelected ? 600 : 400
                         }}
                       >
-                        <span>{opt}</span>
+                        <span><FormattedText text={opt} inline /></span>
                         {submitted && isCorrect && (
                           <i className="bi bi-check-circle-fill" style={{ color: 'var(--color-primary)' }}></i>
                         )}
@@ -113,9 +114,9 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                 </div>
 
                 {submitted && q.explanation && (
-                  <p className="mt-2 mb-0" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    <strong>{ui.explanationLabel}</strong> {q.explanation}
-                  </p>
+                  <div className="mt-2 mb-0" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                    <strong>{ui.explanationLabel}</strong> <FormattedText text={q.explanation} inline />
+                  </div>
                 )}
               </fieldset>
             )

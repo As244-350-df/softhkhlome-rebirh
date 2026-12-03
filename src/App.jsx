@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from "react"
+import { useEffect, Component } from "react"
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom"
 import { Helmet, HelmetProvider } from 'react-helmet-async'
 import Home from './pages/Home'
@@ -8,19 +8,65 @@ import Policy from './pages/Policy'
 import TermsMod from './components/TermsMod'
 import NavBar from './components/NavBar'
 import Footer from './components/Footer'
-import Loader from './components/Loader'
+import LearnHome from './pages/learn/LearnHome'
+import LearnCategory from './pages/learn/LearnCategory'
+import CoursePage from './pages/learn/CoursePage'
+import ModulePage from './pages/learn/ModulePage'
+import LessonPage from './pages/learn/LessonPage'
+import LicensingRegistry from './pages/learn/LicensingRegistry'
 import { ToastProvider } from './components/GlobalToast'
 import { AcademyProvider } from './context/AcademyProvider'
 import './index.css'
 import './App.css'
 import "bootstrap-icons/font/bootstrap-icons.css"
 
-const LearnHome = lazy(() => import('./pages/learn/LearnHome'))
-const LearnCategory = lazy(() => import('./pages/learn/LearnCategory'))
-const CoursePage = lazy(() => import('./pages/learn/CoursePage'))
-const ModulePage = lazy(() => import('./pages/learn/ModulePage'))
-const LessonPage = lazy(() => import('./pages/learn/LessonPage'))
-const LicensingRegistry = lazy(() => import('./pages/learn/LicensingRegistry'))
+class AppErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <>
+          <NavBar />
+          <main
+            className="py-5 d-flex align-items-center justify-content-center"
+            style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '65vh' }}
+          >
+            <div className="container text-center" style={{ maxWidth: '540px' }}>
+              <span className="section-kicker-orange">Navigation Notice</span>
+              <h1 className="section-title mb-3">Unable to Render Page</h1>
+              <p className="section-subtitle mb-4">
+                A temporary loading issue occurred. Reload this page or return to the Academy catalog.
+              </p>
+              <div className="d-flex flex-wrap justify-content-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="btn btn-brand-primary"
+                >
+                  <span>Reload Page</span>
+                  <i className="bi bi-arrow-clockwise"></i>
+                </button>
+                <a href="/learn" className="btn btn-brand-outline">
+                  <span>Open Academy</span>
+                </a>
+              </div>
+            </div>
+          </main>
+          <Footer />
+        </>
+      )
+    }
+    return this.props.children
+  }
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -91,7 +137,7 @@ function App() {
         <AcademyProvider>
           <BrowserRouter>
             <ScrollManager />
-            <Suspense fallback={<Loader />}>
+            <AppErrorBoundary>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
@@ -118,7 +164,7 @@ function App() {
 
                 <Route path="*" element={<NotFound />} />
               </Routes>
-            </Suspense>
+            </AppErrorBoundary>
           </BrowserRouter>
         </AcademyProvider>
       </ToastProvider>

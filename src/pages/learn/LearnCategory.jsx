@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
 import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
+import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import { useAcademy } from '../../context/academyContext'
@@ -81,6 +82,7 @@ function LearnCategory({ categorySlug }) {
       <NavBar />
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+        <AcademyNavigator activeCategorySlug={categorySlug} />
         <section
           className="py-5"
           style={{
@@ -151,8 +153,8 @@ function LearnCategory({ categorySlug }) {
                 </h2>
                 <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
                   {language === 'en'
-                    ? 'Every course includes Beginner to Senior/Expert mastery tiers, competency guides, and interactive sandboxes.'
-                    : 'Phunziro lirilonse lili ndi zigawo zinayi: Oyamba, Apakati, Apamwamba, ndi Senior Mastery.'}
+                    ? 'Every course progresses step-by-step from Beginner to Expert with structured modules, quizzes, and interactive coding labs.'
+                    : 'Phunziro lirilonse lili ndi magawo oyambira mpaka ukadaulo wapamwamba, ma quiz, ndi ma coding lab.'}
                 </p>
               </div>
               <div className="col-md-5">

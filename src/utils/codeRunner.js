@@ -1857,7 +1857,7 @@ export function runCompiledOrServerLangSimulated(code, language) {
     if (logs.length === 0) {
       logs.push({
         type: 'info',
-        text: `[${language.toUpperCase()} Sandbox] Code yapimidwa bwino (syntax checks passed). Gwiritsani ntchito print/cout/printf/echo kuona zotsatira.`
+        text: `[${language.toUpperCase()} Runtime] Code yapimidwa bwino (syntax checks passed). Gwiritsani ntchito print/cout/printf/echo kuona zotsatira.`
       })
     }
 
@@ -1931,7 +1931,7 @@ export function buildHtmlPreviewDoc(code, mode = 'html') {
   ${consoleHook}
 </head>
 <body>
-  <div class="preview-banner">React &amp; Interactive UI Sandbox Preview</div>
+  <div class="preview-banner">React &amp; Interactive UI Live Preview</div>
   <div id="preview-root"></div>
   <script>
     const root = document.getElementById('preview-root');

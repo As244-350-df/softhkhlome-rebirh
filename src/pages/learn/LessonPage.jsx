@@ -4,10 +4,13 @@ import { Helmet } from 'react-helmet-async'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
 import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
+import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CodePlayground from '../../components/academy/CodePlayground'
 import QuizWidget from '../../components/academy/QuizWidget'
 import BinaryVisualizer from '../../components/academy/BinaryVisualizer'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
+import FormattedText from '../../components/academy/FormattedText'
+import { stripFormatting } from '../../utils/formatText'
 import { useAcademy } from '../../context/academyContext'
 import {
   getCategoryBySlug,
@@ -22,6 +25,36 @@ function LessonPage() {
   const { courseSlug, lessonSlug } = useParams()
   const resolved = useMemo(() => getLessonBySlug(courseSlug, lessonSlug), [courseSlug, lessonSlug])
   const [revealedExercises, setRevealedExercises] = useState({})
+  const [outlineUi, setOutlineUi] = useState({
+    courseSlug,
+    lessonSlug,
+    sidebarFilter: '',
+    mobileOutlineOpen: false,
+    overrides: {}
+  })
+
+  const sidebarFilter = outlineUi.courseSlug === courseSlug ? outlineUi.sidebarFilter : ''
+  const mobileOutlineOpen =
+    outlineUi.courseSlug === courseSlug && outlineUi.lessonSlug === lessonSlug ? outlineUi.mobileOutlineOpen : false
+  const moduleOverrides = outlineUi.courseSlug === courseSlug ? outlineUi.overrides : {}
+
+  const setSidebarFilter = (val) =>
+    setOutlineUi((prev) => ({
+      courseSlug,
+      lessonSlug,
+      sidebarFilter: val,
+      mobileOutlineOpen: prev.courseSlug === courseSlug && prev.lessonSlug === lessonSlug ? prev.mobileOutlineOpen : false,
+      overrides: prev.courseSlug === courseSlug ? prev.overrides : {}
+    }))
+
+  const setMobileOutlineOpen = (open) =>
+    setOutlineUi((prev) => ({
+      courseSlug,
+      lessonSlug,
+      sidebarFilter: prev.courseSlug === courseSlug ? prev.sidebarFilter : '',
+      mobileOutlineOpen: open,
+      overrides: prev.courseSlug === courseSlug ? prev.overrides : {}
+    }))
 
   const {
     state,
@@ -85,20 +118,132 @@ function LessonPage() {
   const completedInCourse = state.completedLessons[course.slug] || []
   const isCompleted = completedInCourse.includes(lesson.slug)
   const isBookmarked = state.bookmarkedLessons.includes(`${course.slug}/${lesson.slug}`)
+  const coursePercent = totalLessons > 0 ? Math.round((completedInCourse.length / totalLessons) * 100) : 0
   const showBinarySim =
     course.slug === 'binary-number-systems' || lesson.slug.includes('binary') || lesson.slug.includes('data-representation')
+
+  const normalizedSidebarQuery = sidebarFilter.trim().toLowerCase()
+  const sectionAnchors = [
+    { id: 'sec-explanation', label: language === 'en' ? 'Explanation' : 'Kufotokoza', show: Boolean(lesson.explanationSections?.length) },
+    { id: 'sec-syntax', label: language === 'en' ? 'Syntax' : 'Syntax', show: Boolean(lesson.syntaxNotes) },
+    { id: 'sec-codelab', label: language === 'en' ? 'Code Lab' : 'Code Lab', show: Boolean(lesson.codeExample) },
+    { id: 'sec-exercises', label: language === 'en' ? 'Exercises' : 'Zoyeserera', show: Boolean(lesson.exercises?.length) },
+    { id: 'sec-quiz', label: 'Quiz', show: Boolean(lesson.quiz?.length) },
+    { id: 'sec-references', label: language === 'en' ? 'References' : 'Magwero', show: Boolean(lesson.references?.length || lesson.furtherReading?.length) }
+  ].filter((a) => a.show)
+
+  const renderSidebarModules = (closeOnSelect = false) =>
+    course.modules.map((mod, mIdx) => {
+      const modLessons = (mod.lessons || []).map((rawItem) => localizeLesson(rawItem, language, rawCourse))
+      const visibleLessons = normalizedSidebarQuery
+        ? modLessons.filter(
+            (item) =>
+              stripFormatting(item.title).toLowerCase().includes(normalizedSidebarQuery) ||
+              item.slug.toLowerCase().includes(normalizedSidebarQuery)
+          )
+        : modLessons
+
+      if (normalizedSidebarQuery && visibleLessons.length === 0) return null
+
+      const isCurrentModule = mod.id === rawLesson.moduleId
+      const hasOverride = Object.prototype.hasOwnProperty.call(moduleOverrides, mod.id)
+      const isExpanded = Boolean(normalizedSidebarQuery || (hasOverride ? moduleOverrides[mod.id] : isCurrentModule))
+      const doneInMod = modLessons.filter((l) => completedInCourse.includes(l.slug)).length
+
+      return (
+        <div key={mod.id}>
+          <div className="d-flex align-items-center justify-content-between gap-1 px-1 mb-1">
+            <button
+              type="button"
+              onClick={() =>
+                setOutlineUi((prev) => {
+                  const baseOverrides = prev.courseSlug === courseSlug ? prev.overrides : {}
+                  return {
+                    courseSlug,
+                    lessonSlug,
+                    sidebarFilter: prev.courseSlug === courseSlug ? prev.sidebarFilter : '',
+                    mobileOutlineOpen:
+                      prev.courseSlug === courseSlug && prev.lessonSlug === lessonSlug ? prev.mobileOutlineOpen : false,
+                    overrides: { ...baseOverrides, [mod.id]: !isExpanded }
+                  }
+                })
+              }
+              className="border-0 bg-transparent p-0 text-start d-flex align-items-center gap-1 tabular-nums"
+              style={{
+                fontSize: '0.73rem',
+                fontWeight: 800,
+                color: isCurrentModule ? 'var(--color-accent)' : 'var(--text-subtle)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.02em',
+                cursor: 'pointer'
+              }}
+            >
+              <i className={`bi ${isExpanded ? 'bi-chevron-down' : 'bi-chevron-right'}`} aria-hidden="true"></i>
+              <span>
+                {ui.moduleLabel} {mIdx + 1} · {doneInMod}/{modLessons.length}
+              </span>
+            </button>
+            <Link
+              to={`/learn/${course.slug}/module/${mod.id}`}
+              onClick={closeOnSelect ? () => setMobileOutlineOpen(false) : undefined}
+              style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-primary)', textDecoration: 'none' }}
+              title={mod.title}
+            >
+              {mod.tier}
+            </Link>
+          </div>
+
+          {isExpanded && (
+            <div className="d-flex flex-column gap-1">
+              {visibleLessons.map((item) => {
+                const active = item.slug === lesson.slug
+                const done = completedInCourse.includes(item.slug)
+                const courseIndex = allLessons.findIndex((al) => al.slug === item.slug)
+                return (
+                  <Link
+                    key={item.slug}
+                    to={`/learn/${course.slug}/${item.slug}`}
+                    onClick={closeOnSelect ? () => setMobileOutlineOpen(false) : undefined}
+                    className="p-2 rounded-2 text-decoration-none d-flex align-items-start gap-2"
+                    style={{
+                      backgroundColor: active ? 'var(--bg-surface-alt)' : 'transparent',
+                      border: active ? '1px solid var(--border-accent)' : '1px solid transparent',
+                      color: active ? 'var(--color-primary)' : 'var(--text-muted)',
+                      fontSize: '0.82rem',
+                      fontWeight: active ? 700 : 500
+                    }}
+                  >
+                    <i
+                      className={`bi ${done ? 'bi-check-circle-fill' : 'bi-circle'}`}
+                      style={{
+                        color: done ? 'var(--color-primary)' : 'var(--text-subtle)',
+                        marginTop: '2px',
+                        flexShrink: 0
+                      }}
+                    ></i>
+                    <span>
+                      {courseIndex + 1}. {item.title}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+        </div>
+      )
+    })
 
   const canonicalUrl = `https://softkhlome.web.app/learn/${course.slug}/${lesson.slug}`
 
   return (
     <>
       <Helmet>
-        <title>{`${lesson.title} – ${course.title} | Softkhlome Academy`}</title>
-        <meta name="description" content={lesson.introduction} />
+        <title>{`${stripFormatting(lesson.title)} – ${course.title} | Softkhlome Academy`}</title>
+        <meta name="description" content={stripFormatting(lesson.introduction)} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={`${lesson.title} (${course.title})`} />
-        <meta property="og:description" content={lesson.introduction} />
+        <meta property="og:title" content={`${stripFormatting(lesson.title)} (${course.title})`} />
+        <meta property="og:description" content={stripFormatting(lesson.introduction)} />
         <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -107,8 +252,8 @@ function LessonPage() {
               {
                 '@type': 'LearningResource',
                 '@id': `${canonicalUrl}#lesson`,
-                name: lesson.title,
-                description: lesson.introduction,
+                name: stripFormatting(lesson.title),
+                description: stripFormatting(lesson.introduction),
                 educationalLevel: lesson.level,
                 inLanguage: ['ny-MW', 'en-MW'],
                 isPartOf: `https://softkhlome.web.app/learn/${course.slug}`
@@ -119,7 +264,7 @@ function LessonPage() {
                   { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
                   { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
                   { '@type': 'ListItem', position: 3, name: course.title, item: `https://softkhlome.web.app/learn/${course.slug}` },
-                  { '@type': 'ListItem', position: 4, name: lesson.title, item: canonicalUrl }
+                  { '@type': 'ListItem', position: 4, name: stripFormatting(lesson.title), item: canonicalUrl }
                 ]
               }
             ]
@@ -130,8 +275,10 @@ function LessonPage() {
       <NavBar />
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+        <AcademyNavigator activeCategorySlug={course.category} activeCourseSlug={course.slug} />
+
         <div className="container py-4 py-lg-5" style={{ maxWidth: '1200px' }}>
-          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
             <AcademyBreadcrumbs
               items={[
                 { label: 'Home', to: '/' },
@@ -142,94 +289,175 @@ function LessonPage() {
                   label: `${ui.moduleLabel} ${rawLesson.moduleOrder || 1}`,
                   to: `/learn/${course.slug}/module/${rawLesson.moduleId}`
                 },
-                { label: lesson.title }
+                { label: stripFormatting(lesson.title) }
               ]}
             />
             <LanguageSwitch />
           </div>
 
-          <div className="row g-4 align-items-start">
-            {/* Sidebar Course Outline */}
-            <aside className="col-lg-3 order-2 order-lg-1">
-              <div
-                className="surface-card p-3"
-                style={{ position: 'sticky', top: '5.5rem', maxHeight: 'calc(100vh - 6.5rem)', overflowY: 'auto' }}
+          {/* Top Workspace Bar: Mobile Course Outline Trigger + Direct Top Prev/Next */}
+          <div
+            className="surface-card p-2 px-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2"
+          >
+            <div className="d-flex align-items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileOutlineOpen(true)}
+                className="btn btn-brand-outline btn-sm py-1 px-2 d-lg-none"
+                style={{ minHeight: '34px', fontSize: '0.8rem' }}
               >
-                <div className="d-flex align-items-center justify-content-between mb-2 pb-2 hairline-divider">
+                <i className="bi bi-list-ul" aria-hidden="true"></i>
+                <span>{ui.courseOutlineBtn}</span>
+              </button>
+              <span className="tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                {ui.lessonLabel} {lessonNumber}/{totalLessons} · {coursePercent}% {ui.completedStat}
+              </span>
+            </div>
+
+            <div className="d-flex align-items-center gap-2">
+              {prevLesson && (
+                <Link
+                  to={`/learn/${course.slug}/${prevLesson.slug}`}
+                  className="btn btn-brand-outline btn-sm py-1 px-2"
+                  style={{ minHeight: '34px', fontSize: '0.8rem' }}
+                  title={prevLesson.title}
+                >
+                  <i className="bi bi-arrow-left" aria-hidden="true"></i>
+                  <span>{ui.prevLesson}</span>
+                </Link>
+              )}
+              {nextLesson ? (
+                <Link
+                  to={`/learn/${course.slug}/${nextLesson.slug}`}
+                  className="btn btn-brand-primary btn-sm py-1 px-2"
+                  style={{ minHeight: '34px', fontSize: '0.8rem' }}
+                  title={nextLesson.title}
+                >
+                  <span>{ui.nextLesson}</span>
+                  <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                </Link>
+              ) : (
+                <Link
+                  to={`/learn/${course.slug}`}
+                  className="btn btn-brand-accent btn-sm py-1 px-2"
+                  style={{ minHeight: '34px', fontSize: '0.8rem' }}
+                >
+                  <i className="bi bi-award" aria-hidden="true"></i>
+                  <span>{ui.certCapstoneBtn}</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile/Tablet Slide-Over Course Outline Drawer */}
+          {mobileOutlineOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={ui.courseOutlineBtn}
+              className="d-lg-none position-fixed top-0 start-0 w-100 h-100 d-flex"
+              style={{ zIndex: 1080, backgroundColor: 'rgba(15, 23, 42, 0.55)' }}
+              onClick={() => setMobileOutlineOpen(false)}
+            >
+              <div
+                className="h-100 p-3 d-flex flex-column"
+                style={{
+                  width: 'min(340px, 88vw)',
+                  backgroundColor: 'var(--bg-surface)',
+                  borderRight: '1px solid var(--border-subtle)',
+                  overflowY: 'auto'
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="d-flex align-items-center justify-content-between pb-2 mb-2 hairline-divider">
                   <Link
                     to={`/learn/${course.slug}`}
+                    onClick={() => setMobileOutlineOpen(false)}
                     className="text-decoration-none"
                     style={{ fontWeight: 800, fontSize: '0.96rem', color: 'var(--text-main)' }}
                   >
                     {course.title}
                   </Link>
-                  <span className="tabular-nums" style={{ fontSize: '0.76rem', color: 'var(--text-subtle)' }}>
+                  <button
+                    type="button"
+                    onClick={() => setMobileOutlineOpen(false)}
+                    className="btn btn-brand-outline btn-sm py-1 px-2"
+                    style={{ minHeight: '30px', fontSize: '0.78rem' }}
+                    aria-label={ui.closeOutlineBtn}
+                  >
+                    <i className="bi bi-x-lg" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <div className="input-group input-group-sm mb-3">
+                  <span
+                    className="input-group-text"
+                    style={{ backgroundColor: 'var(--bg-surface-soft)', borderColor: 'var(--border-strong)', color: 'var(--text-subtle)' }}
+                  >
+                    <i className="bi bi-search" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    type="search"
+                    className="form-control form-control-sm"
+                    value={sidebarFilter}
+                    onChange={(e) => setSidebarFilter(e.target.value)}
+                    placeholder={ui.filterLessonsPlaceholder}
+                    aria-label={ui.filterLessonsPlaceholder}
+                  />
+                </div>
+
+                <div className="d-flex flex-column gap-3">{renderSidebarModules(true)}</div>
+              </div>
+            </div>
+          )}
+
+          <div className="row g-4 align-items-start">
+            {/* Desktop Sticky Course Outline Sidebar */}
+            <aside className="col-lg-3 d-none d-lg-block">
+              <div
+                className="surface-card p-3"
+                style={{ position: 'sticky', top: '5.5rem', maxHeight: 'calc(100vh - 6.5rem)', overflowY: 'auto' }}
+              >
+                <div className="d-flex align-items-center justify-content-between mb-1">
+                  <Link
+                    to={`/learn/${course.slug}`}
+                    className="text-decoration-none"
+                    style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-main)' }}
+                  >
+                    {course.title}
+                  </Link>
+                  <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
                     {completedInCourse.length}/{totalLessons}
                   </span>
                 </div>
 
-                <div className="mb-3 d-flex justify-content-between align-items-center">
-                  <LanguageSwitch compact />
+                <div className="mb-2" style={{ height: '4px', borderRadius: '3px', backgroundColor: 'var(--bg-surface-soft)', overflow: 'hidden' }}>
+                  <div
+                    style={{
+                      width: `${coursePercent}%`,
+                      height: '100%',
+                      backgroundColor: coursePercent === 100 ? 'var(--color-accent)' : 'var(--color-primary)'
+                    }}
+                  />
                 </div>
 
-                <div className="d-flex flex-column gap-3">
-                  {course.modules.map((mod, mIdx) => (
-                    <div key={mod.id}>
-                      <Link
-                        to={`/learn/${course.slug}/module/${mod.id}`}
-                        className="d-block text-decoration-none px-1 mb-1 tabular-nums"
-                        style={{
-                          fontSize: '0.73rem',
-                          fontWeight: 800,
-                          color: mod.id === rawLesson.moduleId ? 'var(--color-accent)' : 'var(--text-subtle)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.02em'
-                        }}
-                      >
-                        {ui.moduleLabel} {mIdx + 1} · {mod.tier}
-                      </Link>
-                      <div className="d-flex flex-column gap-1">
-                        {(mod.lessons || []).map((rawItem) => {
-                          const item = localizeLesson(rawItem, language, rawCourse)
-                          const active = item.slug === lesson.slug
-                          const done = completedInCourse.includes(item.slug)
-                          const courseIndex = allLessons.findIndex((al) => al.slug === item.slug)
-                          return (
-                            <Link
-                              key={item.slug}
-                              to={`/learn/${course.slug}/${item.slug}`}
-                              className="p-2 rounded-2 text-decoration-none d-flex align-items-start gap-2"
-                              style={{
-                                backgroundColor: active ? 'var(--bg-surface-alt)' : 'transparent',
-                                border: active ? '1px solid var(--border-accent)' : '1px solid transparent',
-                                color: active ? 'var(--color-primary)' : 'var(--text-muted)',
-                                fontSize: '0.83rem',
-                                fontWeight: active ? 700 : 500
-                              }}
-                            >
-                              <i
-                                className={`bi ${done ? 'bi-check-circle-fill' : 'bi-circle'}`}
-                                style={{
-                                  color: done ? 'var(--color-primary)' : 'var(--text-subtle)',
-                                  marginTop: '2px',
-                                  flexShrink: 0
-                                }}
-                              ></i>
-                              <span>
-                                {courseIndex + 1}. {item.title}
-                              </span>
-                            </Link>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  ))}
+                <div className="mb-2">
+                  <input
+                    type="search"
+                    className="form-control form-control-sm"
+                    value={sidebarFilter}
+                    onChange={(e) => setSidebarFilter(e.target.value)}
+                    placeholder={ui.filterLessonsPlaceholder}
+                    aria-label={ui.filterLessonsPlaceholder}
+                  />
                 </div>
+
+                <div className="d-flex flex-column gap-3">{renderSidebarModules(false)}</div>
               </div>
             </aside>
 
             {/* Main 18-Element Bilingual Lesson Content */}
-            <article className="col-lg-9 order-1 order-lg-2">
+            <article className="col-lg-9">
               {/* 1. Title & Header Meta */}
               <header className="surface-card p-4 mb-4">
                 <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
@@ -273,16 +501,24 @@ function LessonPage() {
                 </div>
 
                 <h1 className="mb-3" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', fontWeight: 800 }}>
-                  {lesson.title}
+                  <FormattedText text={lesson.title} inline />
                 </h1>
 
-                <p className="lead mb-0">{lesson.introduction}</p>
+                <div className="lead mb-3">
+                  <FormattedText text={lesson.introduction} />
+                </div>
 
-                {language === 'en' && lesson.isFoundationalBilingualFallback && (
-                  <p className="mt-3 mb-0 p-2 rounded-2" style={{ fontSize: '0.84rem', backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
-                    <i className="bi bi-translate me-1" style={{ color: 'var(--color-primary)' }}></i>
-                    Bilingual Study Mode: English headings, objectives, terminology, and code sandboxes are active alongside the original Chichewa foundational notes below. Advanced/Senior modules contain full parallel English essays.
-                  </p>
+                {sectionAnchors.length > 0 && (
+                  <div className="pt-2 hairline-divider d-flex flex-wrap align-items-center gap-1">
+                    <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-subtle)', marginRight: '0.25rem' }}>
+                      {ui.jumpInLessonLabel}
+                    </span>
+                    {sectionAnchors.map((sec) => (
+                      <a key={sec.id} href={`#${sec.id}`} className="sk-jump-link">
+                        {sec.label}
+                      </a>
+                    ))}
+                  </div>
                 )}
               </header>
 
@@ -295,7 +531,7 @@ function LessonPage() {
                     </h2>
                     <ul className="ps-3 mb-0 d-flex flex-column gap-1" style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                       {lesson.objectives.map((obj, idx) => (
-                        <li key={idx}>{obj}</li>
+                        <li key={idx}><FormattedText text={obj} inline /></li>
                       ))}
                     </ul>
                   </section>
@@ -307,7 +543,7 @@ function LessonPage() {
                     </h2>
                     <ul className="ps-3 mb-0 d-flex flex-column gap-1" style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                       {lesson.prerequisites.map((pre, idx) => (
-                        <li key={idx}>{pre}</li>
+                        <li key={idx}><FormattedText text={pre} inline /></li>
                       ))}
                     </ul>
                   </section>
@@ -315,7 +551,7 @@ function LessonPage() {
               </div>
 
               {/* 5. Detailed Explanation */}
-              <section className="surface-card p-4 mb-4">
+              <section id="sec-explanation" className="surface-card p-4 mb-4">
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-3">
                   {ui.detailedExplHeading}
                 </h2>
@@ -323,11 +559,11 @@ function LessonPage() {
                   {lesson.explanationSections.map((sec, idx) => (
                     <div key={idx}>
                       <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-primary)' }} className="mb-1">
-                        {sec.heading}
+                        <FormattedText text={sec.heading} inline />
                       </h3>
-                      <p className="mb-0" style={{ color: 'var(--text-muted)' }}>
-                        {sec.body}
-                      </p>
+                      <div className="mb-0" style={{ color: 'var(--text-muted)' }}>
+                        <FormattedText text={sec.body} />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -351,9 +587,9 @@ function LessonPage() {
                       <tbody>
                         {lesson.terminology.map((t, idx) => (
                           <tr key={idx}>
-                            <td style={{ fontWeight: 700, color: 'var(--color-primary)' }}>{t.term}</td>
-                            <td>{t.english}</td>
-                            <td>{t.chichewa}</td>
+                            <td style={{ fontWeight: 700, color: 'var(--color-primary)' }}><FormattedText text={t.term} inline /></td>
+                            <td><FormattedText text={t.english} inline /></td>
+                            <td><FormattedText text={t.chichewa} inline /></td>
                           </tr>
                         ))}
                       </tbody>
@@ -364,13 +600,13 @@ function LessonPage() {
 
               {/* 7. Syntax Rules & Language Notes */}
               {lesson.syntaxNotes && (
-                <section className="surface-card-alt p-4 mb-4">
+                <section id="sec-syntax" className="surface-card-alt p-4 mb-4">
                   <h2 style={{ fontSize: '1.1rem', fontWeight: 800 }} className="mb-2">
                     {ui.syntaxHeading}
                   </h2>
-                  <p className="mb-0" style={{ fontFamily: 'ui-monospace, monospace', fontSize: '0.88rem', color: 'var(--text-main)' }}>
-                    {lesson.syntaxNotes}
-                  </p>
+                  <div className="mb-0" style={{ fontFamily: 'ui-monospace, monospace', fontSize: '0.88rem', color: 'var(--text-main)' }}>
+                    <FormattedText text={lesson.syntaxNotes} />
+                  </div>
                 </section>
               )}
 
@@ -379,7 +615,7 @@ function LessonPage() {
 
               {/* 8. Code Examples + Integrated Live Sandbox */}
               {lesson.codeExample && (
-                <section className="mb-4">
+                <section id="sec-codelab" className="mb-4">
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-2">
                     {ui.sandboxSectionHeading}
                   </h2>
@@ -387,7 +623,7 @@ function LessonPage() {
                     key={`${course.slug}-${lesson.slug}-main`}
                     initialCode={lesson.codeExample}
                     sandboxType={lesson.sandboxType || course.sandboxType}
-                    title={`${language === 'en' ? 'Try Live Code' : 'Yesezani Code'}: ${lesson.title}`}
+                    title={`${language === 'en' ? 'Try Live Code' : 'Yesezani Code'}: ${stripFormatting(lesson.title)}`}
                     solutionCode={lesson.exercises?.[0]?.solution || ''}
                   />
                 </section>
@@ -412,7 +648,7 @@ function LessonPage() {
                               {item.line}
                             </code>
                             <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                              {item.meaning}
+                              <FormattedText text={item.meaning} inline />
                             </div>
                           </div>
                         ))}
@@ -443,26 +679,26 @@ function LessonPage() {
                 )}
               </div>
 
-              {/* 11. Practical Demonstration */}
+              {/* 11. Applied Practice Lab */}
               {lesson.practicalDemo?.scenarioTitle && (
                 <section className="surface-card p-4 mb-4">
                   <span className="section-kicker-orange mb-1">{ui.practicalDemoKicker}</span>
                   <h2 style={{ fontSize: '1.2rem', fontWeight: 800 }} className="mb-2">
-                    {lesson.practicalDemo.scenarioTitle}
+                    <FormattedText text={lesson.practicalDemo.scenarioTitle} inline />
                   </h2>
                   {lesson.practicalDemo.steps?.length > 0 && (
                     <ol className="ps-3 mb-3" style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                       {lesson.practicalDemo.steps.map((st, idx) => (
-                        <li key={idx}>{st}</li>
+                        <li key={idx}><FormattedText text={st} inline /></li>
                       ))}
                     </ol>
                   )}
                   {lesson.practicalDemo.code && (
                     <CodePlayground
-                      key={`${course.slug}-${lesson.slug}-demo`}
+                      key={`${course.slug}-${lesson.slug}-practice`}
                       initialCode={lesson.practicalDemo.code}
                       sandboxType={lesson.sandboxType || course.sandboxType}
-                      title={language === 'en' ? 'Practical Sandbox Demo' : 'Yesezani Practical Demo Pano'}
+                      title={language === 'en' ? 'Applied Engineering Practice' : 'Yesezani Ntchito Yeniyeni Pano'}
                     />
                   )}
                 </section>
@@ -478,7 +714,7 @@ function LessonPage() {
                       </h2>
                       <ul className="ps-3 mb-0 d-flex flex-column gap-2" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
                         {lesson.commonMistakes.map((m, idx) => (
-                          <li key={idx}>{m}</li>
+                          <li key={idx}><FormattedText text={m} inline /></li>
                         ))}
                       </ul>
                     </section>
@@ -498,9 +734,9 @@ function LessonPage() {
                             className="p-2 rounded-2"
                             style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)', fontSize: '0.86rem' }}
                           >
-                            <div><strong style={{ color: 'var(--color-accent)' }}>{language === 'en' ? 'Issue:' : 'Vuto:'}</strong> {tr.symptom}</div>
-                            <div><strong>{language === 'en' ? 'Cause:' : 'Chomwe Chayambitsa:'}</strong> {tr.cause}</div>
-                            <div><strong style={{ color: 'var(--color-primary)' }}>{language === 'en' ? 'Fix:' : 'Njira Yokonza:'}</strong> {tr.fix}</div>
+                            <div><strong style={{ color: 'var(--color-accent)' }}>{language === 'en' ? 'Issue:' : 'Vuto:'}</strong> <FormattedText text={tr.symptom} inline /></div>
+                            <div><strong>{language === 'en' ? 'Cause:' : 'Chomwe Chayambitsa:'}</strong> <FormattedText text={tr.cause} inline /></div>
+                            <div><strong style={{ color: 'var(--color-primary)' }}>{language === 'en' ? 'Fix:' : 'Njira Yokonza:'}</strong> <FormattedText text={tr.fix} inline /></div>
                           </div>
                         ))}
                       </div>
@@ -511,7 +747,7 @@ function LessonPage() {
 
               {/* 14. Practice Exercises */}
               {lesson.exercises?.length > 0 && (
-                <section className="surface-card p-4 mb-4">
+                <section id="sec-exercises" className="surface-card p-4 mb-4">
                   <h2 style={{ fontSize: '1.2rem', fontWeight: 800 }} className="mb-3">
                     {ui.exercisesHeading}
                   </h2>
@@ -526,7 +762,7 @@ function LessonPage() {
                           style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}
                         >
                           <p className="mb-2" style={{ fontWeight: 600, color: 'var(--text-main)' }}>
-                            {language === 'en' ? 'Exercise' : 'Ntchito'} {idx + 1}: {ex.prompt}
+                            {language === 'en' ? 'Exercise' : 'Ntchito'} {idx + 1}: <FormattedText text={ex.prompt} inline />
                           </p>
                           <button
                             type="button"
@@ -552,51 +788,27 @@ function LessonPage() {
               )}
 
               {/* 15. Interactive Quiz */}
-              <QuizWidget key={`${course.slug}-${lesson.slug}-quiz`} courseSlug={course.slug} lessonSlug={lesson.slug} questions={lesson.quiz} />
+              <div id="sec-quiz">
+                <QuizWidget key={`${course.slug}-${lesson.slug}-quiz`} courseSlug={course.slug} lessonSlug={lesson.slug} questions={lesson.quiz} />
+              </div>
 
               {/* 16. Assessment / Mini-Challenge */}
               {lesson.assessment?.title && (
                 <section className="surface-card-alt p-4 mb-4">
                   <span className="section-kicker mb-1">Mini-Project Assessment</span>
                   <h2 style={{ fontSize: '1.15rem', fontWeight: 800 }} className="mb-2">
-                    {lesson.assessment.title}
+                    <FormattedText text={lesson.assessment.title} inline />
                   </h2>
-                  <p className="mb-2" style={{ color: 'var(--text-muted)' }}>
-                    {lesson.assessment.prompt}
-                  </p>
+                  <div className="mb-2" style={{ color: 'var(--text-muted)' }}>
+                    <FormattedText text={lesson.assessment.prompt} />
+                  </div>
                   {lesson.assessment.passingCriteria?.length > 0 && (
                     <ul className="ps-3 mb-0" style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
                       {lesson.assessment.passingCriteria.map((c, idx) => (
-                        <li key={idx}>{c}</li>
+                        <li key={idx}><FormattedText text={c} inline /></li>
                       ))}
                     </ul>
                   )}
-                </section>
-              )}
-
-              {/* Senior / Expert Architecture Matrix Reference Strip inside Lesson */}
-              {course.localizedPillars?.length > 0 && (
-                <section className="surface-card p-4 mb-4">
-                  <span className="section-kicker-orange mb-1">{ui.expertMapKicker}</span>
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: 800 }} className="mb-3">
-                    {ui.seniorPillarsHeading} ({course.title})
-                  </h2>
-                  <div className="row g-3">
-                    {course.localizedPillars.map((pillar, pIdx) => (
-                      <div key={pIdx} className={course.localizedPillars.length > 1 ? 'col-md-6' : 'col-12'}>
-                        <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                          <h3 style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--color-primary)' }} className="mb-2">
-                            {pillar.title}
-                          </h3>
-                          <ul className="ps-3 mb-0" style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                            {pillar.topics.map((t, ti) => (
-                              <li key={ti}>{t}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
                 </section>
               )}
 
@@ -637,7 +849,7 @@ function LessonPage() {
               </div>
 
               {/* 17. Further Reading & 18. Verified References / Citations */}
-              <section className="surface-card p-4">
+              <section id="sec-references" className="surface-card p-4">
                 <div className="row g-3">
                   {lesson.furtherReading?.length > 0 && (
                     <div className="col-md-6">

@@ -12,6 +12,8 @@ function CourseCard({ course }) {
   const lessons = getAllCourseLessons(course)
   const progress = getCourseProgress(course)
   const isBookmarked = state.bookmarkedCourses.includes(course.slug)
+  const completedSlugs = state.completedLessons[course.slug] || []
+  const nextIncompleteLesson = lessons.find((l) => !completedSlugs.includes(l.slug)) || lessons[0] || null
 
   return (
     <article className="surface-card p-4 h-100 d-flex flex-column justify-content-between">
@@ -60,6 +62,8 @@ function CourseCard({ course }) {
         >
           <span>{category?.displayTitle || category?.title}</span>
           <span> · </span>
+          <span>{course.modules.length} {ui.modulesLabel}</span>
+          <span> · </span>
           <span>{lessons.length} {ui.lessonsLabel}</span>
           <span> · </span>
           <span>{course.estimatedHours} {language === 'en' ? 'hrs' : 'hrs'}</span>
@@ -76,7 +80,7 @@ function CourseCard({ course }) {
         </h3>
 
         <p className="mb-2" style={{ fontSize: '0.82rem', color: 'var(--color-primary)', fontWeight: 600 }}>
-          {localizedCourse.title} · {language === 'en' ? 'Beginner to Senior Mastery' : 'Oyamba mpaka Senior Mastery'}
+          {localizedCourse.title} · {language === 'en' ? 'Beginner to Expert' : 'Oyamba mpaka Ukadaulo'}
         </p>
 
         <p className="mb-3" style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.58 }}>
@@ -115,24 +119,46 @@ function CourseCard({ course }) {
           </div>
         )}
 
-        <div className="d-flex align-items-center justify-content-between pt-2 hairline-divider">
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
+        <div className="d-flex align-items-center justify-content-between pt-2 hairline-divider gap-2">
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }} className="text-truncate">
             <i className="bi bi-terminal me-1"></i>
             {course.sandboxType === 'sql'
-              ? 'SQL Sandbox'
+              ? 'SQL Query Lab'
               : ['html', 'css', 'bootstrap', 'react'].includes(course.sandboxType)
               ? 'Live Preview'
-              : 'Interactive Sandbox'}
+              : 'Code Lab'}
           </span>
 
-          <Link
-            to={`/learn/${course.slug}`}
-            className="d-inline-flex align-items-center gap-1 text-decoration-none"
-            style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--color-primary)' }}
-          >
-            <span>{progress.completedCount > 0 ? ui.continueBtn : ui.openBtn}</span>
-            <i className="bi bi-arrow-right"></i>
-          </Link>
+          <div className="d-flex align-items-center gap-3 flex-shrink-0">
+            {progress.completedCount > 0 && !progress.isCompleted && nextIncompleteLesson ? (
+              <>
+                <Link
+                  to={`/learn/${course.slug}`}
+                  className="text-decoration-none"
+                  style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-subtle)' }}
+                >
+                  {language === 'en' ? 'Syllabus' : 'Magawo'}
+                </Link>
+                <Link
+                  to={`/learn/${course.slug}/${nextIncompleteLesson.slug}`}
+                  className="d-inline-flex align-items-center gap-1 text-decoration-none"
+                  style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--color-accent)' }}
+                >
+                  <span>{ui.continueBtn}</span>
+                  <i className="bi bi-arrow-right"></i>
+                </Link>
+              </>
+            ) : (
+              <Link
+                to={`/learn/${course.slug}`}
+                className="d-inline-flex align-items-center gap-1 text-decoration-none"
+                style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--color-primary)' }}
+              >
+                <span>{progress.completedCount > 0 ? ui.continueBtn : ui.openBtn}</span>
+                <i className="bi bi-arrow-right"></i>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </article>

@@ -846,17 +846,17 @@ const PY_ML_CLASSIFICATION_EVAL = createLesson({
   duration: '36 min',
   sandboxType: 'python',
   introduction:
-    'Pitilizani ML mpaka pamlingo wapamwamba: **Logistic Regression**, **Decision Trees**, **K-Nearest Neighbors (KNN)**, **Categorical Data** (One-Hot Encoding), **Confusion Matrix**, **AUC-ROC Curve**, **Cross Validation (k-fold)**, **Grid Search** hyperparameter tuning, **Bootstrap Aggregation (Bagging)**, ndi Unsupervised Learning (**K-Means** & **Hierarchical Clustering**).',
+    '<p>Pitilizani Machine Learning mpaka pamlingo wapamwamba popanga ma models odalirika:</p><ul><li><strong>Classification &amp; Encoding:</strong> <strong>Logistic Regression</strong>, <strong>Decision Trees</strong>, <strong>K-Nearest Neighbors (KNN)</strong>, ndi <strong>One-Hot Encoding</strong> ya Categorical Data.</li><li><strong>Evaluation &amp; Ensembles:</strong> <strong>Confusion Matrix</strong> (<code>TP, FP, TN, FN</code>), <strong>AUC-ROC Curve</strong>, <strong>K-Fold Cross Validation</strong>, <strong>Grid Search</strong>, ndi <strong>Bootstrap Aggregation (Bagging)</strong>.</li><li><strong>Unsupervised Learning:</strong> <strong>K-Means</strong> ndi <strong>Hierarchical Clustering</strong>.</li></ul>',
   introEn:
-    'Master supervised classification, model selection, and unsupervised clustering in Python: Logistic Regression (sigmoid), Decision Trees (Gini/entropy), KNN, One-Hot Categorical Encoding, Confusion Matrix (Precision/Recall/F1), AUC-ROC curves, K-Fold Cross Validation, GridSearchCV, Bootstrap Aggregation (Bagging), K-Means, and Hierarchical Clustering.',
+    '<p>Master supervised classification, rigorous model evaluation, and unsupervised clustering in Python:</p><ul><li><strong>Classification &amp; Encoding:</strong> <strong>Logistic Regression</strong> (sigmoid), <strong>Decision Trees</strong> (Gini/entropy), <strong>KNN</strong>, and <strong>One-Hot Categorical Encoding</strong>.</li><li><strong>Evaluation &amp; Ensembles:</strong> <strong>Confusion Matrix</strong> (Precision/Recall/F1), <strong>AUC-ROC</strong>, <strong>K-Fold Cross Validation</strong>, <code>GridSearchCV</code>, and <strong>Bootstrap Aggregation (Bagging)</strong>.</li><li><strong>Clustering:</strong> <strong>K-Means</strong> and <strong>Hierarchical Clustering</strong>.</li></ul>',
   objectives: [
-    'Kuwerengera Precision, Recall, ndi Accuracy kuchokera ku Confusion Matrix (`TP, FP, TN, FN`).',
+    'Kuwerengera Precision, Recall, ndi Accuracy kuchokera ku Confusion Matrix (<code>TP, FP, TN, FN</code>).',
     'Kusiyanitsa Classification (Logistic Regression, Decision Tree, KNN) vs Clustering (K-Means, Hierarchical).',
     'Kukweza kudalirika kwa model ndi K-Fold Cross Validation, Grid Search, ndi Bagging.'
   ],
   objectivesEn: [
     'Evaluate classifiers rigorously beyond raw Accuracy via Confusion Matrix, Precision, Recall, and AUC-ROC.',
-    'Explain One-Hot Encoding, KNN distance voting, Bagging ensembles, and GridSearchCV.',
+    'Explain One-Hot Encoding, KNN distance voting, Bagging ensembles, and <code>GridSearchCV</code>.',
     'Cluster unlabeled records using K-Means centroids and Hierarchical linkage.'
   ],
   prerequisites: ['Machine Learning 1: Statistics & Regression'],
@@ -864,16 +864,16 @@ const PY_ML_CLASSIFICATION_EVAL = createLesson({
     {
       heading: 'Classification Algorithms, One-Hot Encoding & Ensembles',
       headingEn: 'Logistic Regression, Decision Trees, KNN, One-Hot & Bagging',
-      body: '**Logistic Regression** imagwiritsa ntchito sigmoid curve kulosera probability (0 mpaka 1). **Decision Tree** imagawa deta m’mafuko (splits) pogwiritsa ntchito Gini Impurity. **KNN** imayang’ana anansi K apafupi kwambiri. **Categorical Data** monga `["Lilongwe", "Mzuzu"]` amasinthidwa kukhala binary columns (`One-Hot Encoding`) popewa fake numeric ordering (`0 < 1 < 2`). **Bootstrap Aggregation (Bagging)** imaphunzitsa models zambiri pa random bootstrap subsets (monga Random Forest) kuti ichepetse variance!',
+      body: '<ul><li><strong>Logistic Regression:</strong> Imagwiritsa ntchito <em>sigmoid curve</em> kulosera probability (<code>0</code> mpaka <code>1</code>).</li><li><strong>Decision Tree:</strong> Imagawa deta m’mafuko pogwiritsa ntchito <em>Gini Impurity</em>.</li><li><strong>KNN:</strong> Imayang’ana anansi <code>K</code> apafupi kwambiri (yatsimikizirani feature scaling poyamba).</li><li><strong>Categorical Data:</strong> Mizinda monga <code>["Lilongwe", "Mzuzu"]</code> amasinthidwa kukhala binary columns (<strong>One-Hot Encoding</strong>) popewa fake numeric ordering.</li><li><strong>Bootstrap Aggregation (Bagging):</strong> Imaphunzitsa models zambiri pa random subsets (monga <em>Random Forest</em>) kuti ichepetse variance.</li></ul>',
       bodyEn:
-        'Logistic Regression outputs calibrated probabilities via Sigmoid; Decision Trees partition feature spaces recursively by minimizing Gini Impurity; KNN classifies by majority vote among the K nearest Euclidean/Manhattan neighbors (requires scaled features!). Encode nominal text categories with One-Hot Encoding (`pd.get_dummies` / `OneHotEncoder`), and combine resampled trees via Bootstrap Aggregation (Bagging) to cut variance.'
+        '<ul><li><strong>Logistic Regression:</strong> Outputs calibrated probabilities (<code>0..1</code>) via Sigmoid.</li><li><strong>Decision Trees:</strong> Partition feature spaces recursively by minimizing Gini Impurity.</li><li><strong>KNN:</strong> Classifies by majority vote among the <code>K</code> nearest neighbors (requires scaled features!).</li><li><strong>One-Hot Encoding:</strong> Converts nominal categories cleanly via <code>pd.get_dummies</code> or <code>OneHotEncoder</code>.</li><li><strong>Bagging Ensembles:</strong> Train multiple resampled trees in parallel to reduce variance dramatically.</li></ul>'
     },
     {
       heading: 'Evaluation & Clustering: Confusion Matrix, AUC-ROC, Cross-Val, Grid Search & K-Means',
       headingEn: 'Metrics (Confusion Matrix, AUC-ROC), K-Fold, Grid Search & K-Means',
-      body: '**Confusion Matrix**: TP, FP, TN, FN (`Precision = TP/(TP+FP)`, `Recall = TP/(TP+FN)`). **AUC-ROC**: imayesa mmene model imasiyanitsira positive vs negative pa thresholds zonse (`1.0 = perfect`, `0.5 = random coin`). **K-Fold Cross Validation**: imagawa deta m’magawo K (5 kapena 10) kuti isunge score yolondola. **Grid Search**: imayesa hyperparameter combinations zonse (`C`, `max_depth`). **K-Means & Hierarchical Clustering** zimapeza magulu obisika m’deta yopanda ma labels (`Elbow Method` kusankha K).',
+      body: '<ul><li><strong>Confusion Matrix:</strong> <code>TP, FP, TN, FN</code> — <code>Precision = TP/(TP+FP)</code>, <code>Recall = TP/(TP+FN)</code>.</li><li><strong>AUC-ROC:</strong> Imayesa mmene model imasiyanitsira positive vs negative pa thresholds zonse (<code>1.0</code> = perfect, <code>0.5</code> = random guess).</li><li><strong>K-Fold Cross Validation &amp; Grid Search:</strong> Imagawa deta m’magawo <code>K</code> (5 kapena 10) ndikuyesa hyperparameter combinations zonse (<code>C</code>, <code>max_depth</code>).</li><li><strong>K-Means &amp; Hierarchical Clustering:</strong> Zimapeza magulu obisika m’deta yopanda ma labels pogwiritsa ntchito <em>Elbow Method</em>.</li></ul>',
       bodyEn:
-        'Never trust Accuracy alone on imbalanced data—inspect the Confusion Matrix (TP/FP/TN/FN), Precision, Recall, F1, and AUC-ROC threshold ranking. Run K-Fold Cross Validation inside `GridSearchCV` to tune hyperparameters without overfitting the test split. For unlabeled data, use K-Means (minimize inertia via Elbow Method) or Agglomerative Hierarchical Clustering (dendrograms).'
+        '<ul><li><strong>Confusion Matrix &amp; AUC-ROC:</strong> Inspect <code>TP/FP/TN/FN</code>, Precision, Recall, F1, and threshold-independent ROC ranking rather than trusting raw Accuracy on skewed datasets.</li><li><strong>K-Fold CV &amp; GridSearchCV:</strong> Tune hyperparameters safely across rotated validation folds without touching the hold-out test split.</li><li><strong>Clustering:</strong> Discover hidden structure in unlabeled data using <strong>K-Means</strong> (Elbow inertia) or <strong>Hierarchical Clustering</strong> dendrograms.</li></ul>'
     }
   ],
   terminology: [
@@ -883,7 +883,7 @@ const PY_ML_CLASSIFICATION_EVAL = createLesson({
   ],
   syntaxNotes: 'Precision = TP / (TP + FP) | Recall = TP / (TP + FN) | GridSearchCV + k-fold CV',
   syntaxNotesEn: 'Always pass scaled features into distance-based algorithms (KNN, K-Means, Logistic Regression).',
-  codeExample: `# Pure Python Confusion Matrix + KNN Distance Classifier Demo
+  codeExample: `# Pure Python Confusion Matrix + KNN Distance Classifier
 actual =    [1, 1, 0, 1, 0, 0, 1, 0]
 predicted = [1, 0, 0, 1, 0, 1, 1, 0]
 
@@ -971,34 +971,34 @@ const PY_DSA_STRUCTURES = createLesson({
   duration: '38 min',
   sandboxType: 'python',
   introduction:
-    'Kukhala senior engineer kapena kupambana ma technical interviews kumafuna kudziwa **Data Structures**: Lists/Arrays, **Stacks** (LIFO), **Queues** (FIFO), **Linked Lists**, **Hash Tables** (O(1) buckets + collisions), **Trees**, **Binary Trees**, **Binary Search Trees (BST)**, self-balancing **AVL Trees** (LL/RR/LR/RL rotations), ndi **Graphs** (Adjacency Lists, BFS & DFS traversals).',
+    '<p>Kuti mukhale <strong>Senior Engineer</strong> kapena mupambane ma <em>technical interviews</em>, muyenera kudziwa bwino kapangidwe ka <strong>Data Structures</strong>:</p><ul><li><strong>Linear Collections:</strong> Dynamic <code>Lists/Arrays</code>, <strong>Stacks</strong> (<mark>LIFO</mark>), <strong>Queues</strong> (<mark>FIFO</mark>), ndi <strong>Linked Lists</strong>.</li><li><strong>Hashing &amp; Hierarchies:</strong> <strong>Hash Tables</strong> (<code>O(1)</code> buckets + collisions), <strong>Trees</strong>, <strong>Binary Trees</strong>, <strong>Binary Search Trees (BST)</strong>, ndi self-balancing <strong>AVL Trees</strong> (<code>LL/RR/LR/RL</code> rotations).</li><li><strong>Networked Data:</strong> <strong>Graphs</strong> pogwiritsa ntchito <em>Adjacency Lists</em>, <code>BFS</code> ndi <code>DFS</code> traversals.</li></ul>',
   introEn:
-    'Complete Python Data Structures curriculum: Dynamic Lists/Arrays, LIFO Stacks, FIFO Queues (`deque`), Singly & Doubly Linked Lists, Hash Tables with Chaining/Probing, Trees, Binary Tree traversals (Pre/In/Post/Level order), Binary Search Trees (BST), AVL Self-Balancing Trees (balance factor & rotations), and Graphs (Adjacency Lists, BFS, DFS).',
+    '<p>Build production performance and pass senior engineering interviews by mastering Python <strong>Data Structures</strong>:</p><ul><li><strong>Linear Structures:</strong> Dynamic <code>Lists/Arrays</code>, <mark>LIFO</mark> <strong>Stacks</strong>, <mark>FIFO</mark> <strong>Queues</strong> (<code>collections.deque</code>), and Singly/Doubly <strong>Linked Lists</strong>.</li><li><strong>Hashing &amp; Trees:</strong> <strong>Hash Tables</strong> (chaining &amp; probing), <strong>Binary Trees</strong>, <strong>Binary Search Trees (BST)</strong>, and self-balancing <strong>AVL Trees</strong> (<code>LL/RR/LR/RL</code> rotations).</li><li><strong>Graphs:</strong> Adjacency Lists, shortest-path <code>BFS</code>, and depth-first <code>DFS</code> traversals.</li></ul>',
   objectives: [
-    'Kumanga Stack (LIFO), Queue (FIFO), Linked List, ndi Binary Search Tree (BST) mu Python.',
-    'Kumvetsa Hash Table collisions ndi O(log n) guarantee ya AVL Tree rotations.',
-    'Kuyendera Graphs pogwiritsa ntchito Breadth-First Search (BFS) ndi Depth-First Search (DFS).'
+    'Kumanga <strong>Stack (LIFO)</strong>, <strong>Queue (FIFO)</strong>, <strong>Linked List</strong>, ndi <strong>Binary Search Tree (BST)</strong> mu Python.',
+    'Kumvetsa <strong>Hash Table</strong> collisions ndi <code>O(log n)</code> guarantee ya <strong>AVL Tree</strong> rotations.',
+    'Kuyendera <strong>Graphs</strong> pogwiritsa ntchito Breadth-First Search (<code>BFS</code>) ndi Depth-First Search (<code>DFS</code>).'
   ],
   objectivesEn: [
-    'Implement Stacks, Queues, Linked Lists, and BST nodes/insertions in Python.',
-    'Explain Hash Table collision resolution and AVL Tree height balancing (|BF| <= 1).',
-    'Traverse Graphs systematically with BFS (Queue) and DFS (Recursion/Stack).'
+    'Implement <strong>Stacks</strong>, <strong>Queues</strong>, <strong>Linked Lists</strong>, and <strong>BST</strong> nodes cleanly in Python.',
+    'Explain Hash Table collision handling and AVL Tree height balancing (<code>|BF| &lt;= 1</code>).',
+    'Traverse Graphs systematically with <code>BFS</code> (Queue) and <code>DFS</code> (Recursion/Stack).'
   ],
   prerequisites: ['Python OOP & Recursion'],
   explanationSections: [
     {
       heading: 'Linear Structures & Hash Tables',
       headingEn: 'Lists/Arrays, Stacks, Queues, Linked Lists & Hash Tables',
-      body: '**Array/List**: O(1) index access, O(n) middle insert. **Stack** (`append`/`pop`): LIFO (`Undo`, bracket matching). **Queue** (`collections.deque.popleft()`): FIFO (`print jobs`, BFS — musagwiritse `list.pop(0)` chifukwa ndi O(n)!). **Linked List**: Nodes zokhala ndi `data` ndi `next` pointer (O(1) head insert). **Hash Table**: `hash(key) % capacity` imapeza bucket mu O(1); collisions zimakonzedwa ndi Separate Chaining (buckets) kapena Open Addressing.',
+      body: '<ul><li><strong>Array / Python List:</strong> <code>O(1)</code> index access ndi <code>O(n)</code> middle insert.</li><li><strong>Stack (LIFO):</strong> Imagwiritsa ntchito <code>append()</code> ndi <code>pop()</code> pa <em>Undo</em> ndi bracket validation.</li><li><strong>Queue (FIFO):</strong> Gwiritsani ntchito <code>collections.deque.popleft()</code> pa print jobs ndi BFS — musagwiritse <code>list.pop(0)</code> chifukwa ndi <code>O(n)</code>!</li><li><strong>Linked List:</strong> Ma nodes okhala ndi <code>data</code> ndi <code>next</code> pointer (<code>O(1)</code> head insert).</li><li><strong>Hash Table:</strong> <code>hash(key) % capacity</code> imapeza bucket mu <code>O(1)</code>; collisions zimakonzedwa ndi <em>Separate Chaining</em> kapena <em>Open Addressing</em>.</li></ul>',
       bodyEn:
-        'Dynamic Arrays give O(1) random indexing; Stacks enforce Last-In-First-Out (`append()`/`pop()`); Queues enforce First-In-First-Out (always prefer `collections.deque` for O(1) `popleft()` rather than O(n) `list.pop(0)`). Linked Lists link heap nodes via `next`/`prev` pointers. Hash Tables map keys via hash functions into buckets, resolving collisions via chaining or probing for O(1) average lookup.'
+        '<ul><li><strong>Dynamic Array / List:</strong> <code>O(1)</code> random indexing; <code>O(n)</code> middle shifts.</li><li><strong>Stack (LIFO):</strong> Last-In-First-Out via <code>append()</code> and <code>pop()</code>.</li><li><strong>Queue (FIFO):</strong> Always use <code>collections.deque</code> for <code>O(1)</code> <code>popleft()</code> instead of <code>O(n)</code> <code>list.pop(0)</code>.</li><li><strong>Linked List:</strong> Connects heap nodes via <code>next</code> / <code>prev</code> pointers.</li><li><strong>Hash Table:</strong> Maps keys into buckets via hash functions, resolving collisions via chaining or probing for <code>O(1)</code> average lookup.</li></ul>'
     },
     {
       heading: 'Trees, Binary Trees, BST, AVL Trees & Graphs',
       headingEn: 'Trees, BST, Self-Balancing AVL Trees & Graph Traversals',
-      body: '**Binary Tree**: Node iliyonse ili ndi ana osapitilira 2 (`left`, `right`). **Binary Search Tree (BST)**: `left < node < right` (In-order traversal imatulutsa sorted values!). Ngati muika manambala olembedwa motsatizana (`1,2,3,4,5`), BST imasanduka chain ya O(n). **AVL Tree** imakonza izi ndi rotations (`LL, RR, LR, RL`) kuti `|height(left) - height(right)| <= 1` nthawi zonse (strict O(log n)!). **Graph**: Nodes (Vertices) ndi Edges; **BFS** imagwiritsa Queue kupeza shortest unweighted path, **DFS** imagwiritsa Stack/Recursion kufufuza cycles ndi components.',
+      body: '<ul><li><strong>Binary Tree:</strong> Node iliyonse ili ndi ana osapitilira 2 (<code>left</code>, <code>right</code>).</li><li><strong>Binary Search Tree (BST):</strong> <code>left &lt; node &lt; right</code> (<em>In-order traversal</em> imatulutsa sorted values!). Ngati muika manambala motsatizana (<code>1,2,3,4,5</code>), BST imasanduka chain ya <code>O(n)</code>.</li><li><strong>AVL Tree:</strong> Imakonza kusalinganika ndi rotations (<code>LL, RR, LR, RL</code>) kuti <code>|height(left) - height(right)| &lt;= 1</code> nthawi zonse (strict <code>O(log n)</code>!).</li><li><strong>Graph Traversals:</strong> <strong>BFS</strong> imagwiritsa <code>Queue</code> kupeza shortest unweighted path; <strong>DFS</strong> imagwiritsa <code>Stack/Recursion</code> kufufuza cycles ndi reachability.</li></ul>',
       bodyEn:
-        'In a BST, every left subtree key is smaller and every right subtree key is larger, yielding sorted values on In-Order traversal. Unbalanced skewed inserts degrade BSTs to O(n); AVL Trees enforce `|balance_factor| <= 1` via single (LL/RR) and double (LR/RL) rotations guaranteeing worst-case O(log n). Graphs connect vertices via Adjacency Lists; use BFS for unweighted shortest paths and DFS for cycle detection and reachability.'
+        '<ul><li><strong>Binary Tree &amp; BST:</strong> Enforces <code>left &lt; node &lt; right</code>, yielding sorted keys on In-Order traversal.</li><li><strong>AVL Self-Balancing Trees:</strong> Unbalanced sequential inserts degrade BSTs to <code>O(n)</code>; AVL Trees restore <code>|balance_factor| &lt;= 1</code> via single (<code>LL/RR</code>) and double (<code>LR/RL</code>) rotations for guaranteed <code>O(log n)</code>.</li><li><strong>Graphs:</strong> Connect vertices via Adjacency Lists; use <strong>BFS</strong> for shortest unweighted paths and <strong>DFS</strong> for cycle detection and connected components.</li></ul>'
     }
   ],
   terminology: [
@@ -1121,17 +1121,17 @@ const PY_DSA_SEARCH_SORT = createLesson({
   duration: '38 min',
   sandboxType: 'python',
   introduction:
-    'Phunzirani algorithms zonse za Search ndi Sorting m’maphunziro a Computer Science mu Python: **Linear Search**, **Binary Search**, **Bubble Sort**, **Selection Sort**, **Insertion Sort**, **Quick Sort**, **Counting Sort**, **Radix Sort**, ndi **Merge Sort** — ndi nthawi yomwe iliyonse imapambana!',
+    '<p>Phunzirani algorithms zonse za <strong>Search</strong> ndi <strong>Sorting</strong> m’maphunziro a Computer Science mu Python:</p><ul><li><strong>Searching:</strong> <strong>Linear Search</strong> (<code>O(n)</code>) ndi <strong>Binary Search</strong> (<code>O(log n)</code>).</li><li><strong>Quadratic Sorts:</strong> <strong>Bubble Sort</strong>, <strong>Selection Sort</strong>, ndi <strong>Insertion Sort</strong>.</li><li><strong>Fast Divide &amp; Conquer &amp; Linear Sorts:</strong> <strong>Quick Sort</strong>, <strong>Merge Sort</strong> (<code>O(n log n)</code>), <strong>Counting Sort</strong>, ndi <strong>Radix Sort</strong> (<code>O(n + k)</code>).</li></ul>',
   introEn:
-    'Master every core DSA Search & Sort algorithm in Python: Linear Search O(n), Binary Search O(log n), quadratic comparison sorts (Bubble, Selection, Insertion), fast O(n log n) Divide & Conquer sorts (Merge Sort & Quick Sort), and O(n + k) non-comparison integer sorts (Counting Sort & Radix Sort).',
+    '<p>Master every core DSA Search &amp; Sort algorithm in Python:</p><ul><li><strong>Search:</strong> <strong>Linear Search</strong> (<code>O(n)</code>) and <strong>Binary Search</strong> (<code>O(log n)</code>).</li><li><strong>Comparison Sorts:</strong> <strong>Bubble</strong>, <strong>Selection</strong>, <strong>Insertion</strong>, <strong>Merge Sort</strong>, and <strong>Quick Sort</strong>.</li><li><strong>Linear Non-Comparison Sorts:</strong> <strong>Counting Sort</strong> and <strong>Radix Sort</strong> (<code>O(n + k)</code>).</li></ul>',
   objectives: [
-    'Kulemba Linear Search ndi Binary Search (`O(log n)`) mu Python.',
-    'Kumvetsa Bubble, Selection, ndi Insertion Sort (`O(n^2)`) ndi nthawi yomwe Insertion Sort ili yofulumira (nearly-sorted!).',
-    'Kulemba Quick Sort, Merge Sort (`O(n log n)`), Counting Sort, ndi Radix Sort (`O(nk)`).'
+    'Kulemba Linear Search ndi Binary Search (<code>O(log n)</code>) mu Python.',
+    'Kumvetsa Bubble, Selection, ndi Insertion Sort (<code>O(n^2)</code>) ndi nthawi yomwe Insertion Sort ili yofulumira (nearly-sorted!).',
+    'Kulemba Quick Sort, Merge Sort (<code>O(n log n)</code>), Counting Sort, ndi Radix Sort (<code>O(nk)</code>).'
   ],
   objectivesEn: [
     'Implement Binary Search without off-by-one infinite loops.',
-    'Compare O(n²) sorts (Bubble, Selection, Insertion) against O(n log n) Quick & Merge Sort.',
+    'Compare <code>O(n²)</code> sorts (Bubble, Selection, Insertion) against <code>O(n log n)</code> Quick &amp; Merge Sort.',
     'Implement non-comparison linear-time Counting Sort and Radix Sort for bounded integers.'
   ],
   prerequisites: ['Python DSA 1 & Recursion'],
@@ -1139,16 +1139,16 @@ const PY_DSA_SEARCH_SORT = createLesson({
     {
       heading: 'Search & Quadratic Sorts (Linear, Binary, Bubble, Selection, Insertion)',
       headingEn: 'Searching & Quadratic Comparison Sorts',
-      body: '**Linear Search**: O(n), imagwira pa unsorted arrays. **Binary Search**: O(log n), imafuna sorted array. **Bubble Sort**: imasinthana zoyandikira O(n²). **Selection Sort**: imapeza yochepa kwambiri ndikuyika kutsogolo (minimum swaps!). **Insertion Sort**: O(n²) worst case koma **O(n)** pa ma arrays otsala pang’ono kukonzedwa — Python’s built-in `Timsort` imagwiritsa ntchito Insertion Sort pa subarrays zazing’ono!',
+      body: '<ul><li><strong>Linear Search:</strong> <code>O(n)</code>, imagwira pa unsorted arrays.</li><li><strong>Binary Search:</strong> <code>O(log n)</code>, imafuna sorted array.</li><li><strong>Bubble &amp; Selection Sort:</strong> <code>O(n²)</code>; Selection Sort imachepetsa writes.</li><li><strong>Insertion Sort:</strong> <code>O(n²)</code> worst case koma <mark>O(n)</mark> pa ma arrays otsala pang’ono kukonzedwa — <em>Python Timsort</em> imagwiritsa ntchito Insertion Sort pa subarrays zazing’ono!</li></ul>',
       bodyEn:
-        'Linear Search scans sequentially O(n); Binary Search halves sorted search spaces in O(log n). Among O(n²) sorts: Bubble Sort swaps adjacent inversions; Selection Sort minimizes total writes (at most n swaps); Insertion Sort inserts each element into its sorted left prefix—reaching O(n) on nearly sorted inputs.'
+        '<ul><li><strong>Linear vs Binary Search:</strong> Sequential <code>O(n)</code> scan vs halving sorted ranges in <code>O(log n)</code>.</li><li><strong>Bubble &amp; Selection Sort:</strong> Quadratic <code>O(n²)</code> passes (Selection Sort minimizes total swaps).</li><li><strong>Insertion Sort:</strong> Reaches <mark>O(n)</mark> on nearly sorted data and powers Python <code>Timsort</code> on small runs.</li></ul>'
     },
     {
       heading: 'Divide-and-Conquer & Non-Comparison Sorts (Merge, Quick, Counting, Radix)',
       headingEn: 'Merge Sort, Quick Sort, Counting Sort & Radix Sort',
-      body: '**Merge Sort**: O(n log n) nthawi zonse, stable, imagwiritsa ntchito O(n) extra memory. **Quick Sort**: O(n log n) average, in-place, imasankha `pivot` ndikugawa zochepa kumanzere ndi zazikulu kumanja (worst case O(n²) ngati pivot ili yolakwika). **Counting Sort**: O(n + k) popanda kuyerekeza (`<` / `>`) pogwiritsa ntchito frequency array ya ma integers aang’ono. **Radix Sort**: imasankha digit ndi digit kuyambira ones -> tens -> hundreds pogwiritsa ntchito Counting Sort (O(d * (n + 10))).',
+      body: '<ul><li><strong>Merge Sort:</strong> <code>O(n log n)</code> nthawi zonse, stable, imagwiritsa ntchito <code>O(n)</code> extra memory.</li><li><strong>Quick Sort:</strong> <code>O(n log n)</code> average, in-place partition kuzungulira <code>pivot</code>.</li><li><strong>Counting Sort:</strong> <code>O(n + k)</code> popanda kuyerekeza (<code>&lt;</code> / <code>&gt;</code>) pogwiritsa ntchito frequency array.</li><li><strong>Radix Sort:</strong> Imasankha digit ndi digit kuyambira <em>ones &rarr; tens &rarr; hundreds</em> pogwiritsa ntchito stable Counting Sort (<code>O(d * (n + 10))</code>).</li></ul>',
       bodyEn:
-        'Merge Sort splits arrays in half recursively and merges sorted halves cleanly in guaranteed O(n log n) time (stable, O(n) space). Quick Sort partitions around a pivot in O(n log n) average time with strong cache locality. Breaking the n*log(n) comparison lower bound: Counting Sort tallies frequencies for small integer ranges in O(n+k), and Radix Sort runs stable Counting Sort pass-by-pass across decimal digits from least to most significant digit.'
+        '<ul><li><strong>Merge Sort:</strong> Guaranteed <code>O(n log n)</code>, stable, <code>O(n)</code> auxiliary buffer.</li><li><strong>Quick Sort:</strong> Cache-friendly in-place pivot partitioning (<code>O(n log n)</code> average).</li><li><strong>Counting &amp; Radix Sort:</strong> Break the <code>n log n</code> comparison floor by tallying integer frequencies digit-by-digit in linear time.</li></ul>'
     }
   ],
   terminology: [
@@ -1264,34 +1264,34 @@ const PY_DATABASES = createLesson({
   duration: '36 min',
   sandboxType: 'python',
   introduction:
-    'Python imalumikizana mosavuta ndi databases zikulu zitatu: **SQLite** (built-in `sqlite3`: Create Table, Insert, Select, Where, Order By, Update, Delete, Save to File, Project), **MySQL** (`mysql.connector`: Create DB/Table, Insert, Select, Where, Order By, Delete, Drop Table, Update, Limit, Join), ndi **MongoDB** (`pymongo`: Create DB/Collection, Insert, Find, Query, Sort, Delete, Drop Collection, Update, Limit).',
+    '<p>Python imalumikizana mosavuta ndi ma databases akulu atatu:</p><ul><li><strong>SQLite (<code>sqlite3</code>):</strong> Create Table, Insert, Select, Where, Order By, Update, Delete, Save to File, ndi Project workflows.</li><li><strong>MySQL (<code>mysql.connector</code>):</strong> Create DB/Table, Insert, Select, Where, Order By, Delete, Drop Table, Update, Limit, ndi Join.</li><li><strong>MongoDB (<code>pymongo</code>):</strong> Create DB/Collection, Insert, Find, Query, Sort, Delete, Drop Collection, Update, ndi Limit.</li></ul>',
   introEn:
-    'Complete Python database engineering across SQLite, MySQL, and MongoDB: `sqlite3` connection & persistence, MySQL `mysql.connector` CRUD + `LIMIT`/`JOIN`/`DROP TABLE`, MongoDB `pymongo` document collections (`insert_one`, `find`, `sort`, `update_one`, `delete_many`, `drop`), and ironclad parameterized query hygiene preventing SQL/NoSQL injection.',
+    '<p>Complete Python database engineering across three major engines:</p><ul><li><strong>SQLite (<code>sqlite3</code>):</strong> Persistent local files, parameterized CRUD, and schema migrations.</li><li><strong>MySQL (<code>mysql.connector</code>):</strong> Full CRUD, <code>LIMIT</code>, <code>JOIN</code>, and <code>DROP TABLE IF EXISTS</code>.</li><li><strong>MongoDB (<code>pymongo</code>):</strong> Document collections with <code>insert_one</code>, <code>find</code>, <code>sort</code>, <code>update_one</code>, and <code>delete_many</code>.</li></ul>',
   objectives: [
-    'Kuyendetsa `sqlite3` (`connect`, `cursor.execute`, `commit`, parameterized `?`) popanga CRUD complete apps.',
-    'Kumvetsa `mysql.connector` (`%s` placeholders, `LIMIT`, `INNER JOIN`, `DROP TABLE IF EXISTS`).',
-    'Kuyendetsa MongoDB documents ndi `pymongo` (`insert_one`, `find`, `sort`, `update_one`, `delete_one`).'
+    'Kuyendetsa <code>sqlite3</code> (<code>connect</code>, <code>cursor.execute</code>, <code>commit</code>, parameterized <code>?</code>) popanga CRUD apps.',
+    'Kumvetsa <code>mysql.connector</code> (<code>%s</code> placeholders, <code>LIMIT</code>, <code>INNER JOIN</code>, <code>DROP TABLE IF EXISTS</code>).',
+    'Kuyendetsa MongoDB documents ndi <code>pymongo</code> (<code>insert_one</code>, <code>find</code>, <code>sort</code>, <code>update_one</code>, <code>delete_one</code>).'
   ],
   objectivesEn: [
-    'Execute safe parameterized SQLite queries (`?`) and MySQL queries (`%s`) with proper `.commit()` handling.',
+    'Execute safe parameterized SQLite queries (<code>?</code>) and MySQL queries (<code>%s</code>) with proper <code>.commit()</code> handling.',
     'Perform full CRUD, sorting, limiting, joins, and table cleanup across SQLite and MySQL.',
-    'Model and query JSON-like MongoDB collections cleanly using `pymongo`.'
+    'Model and query JSON-like MongoDB collections cleanly using <code>pymongo</code>.'
   ],
   prerequisites: ['Python Dictionaries, JSON & SQL Fundamentals'],
   explanationSections: [
     {
       heading: 'Python SQLite (`sqlite3`) & MySQL (`mysql.connector`) Complete Operations',
       headingEn: 'SQLite & MySQL Complete CRUD, Joins & Safety',
-      body: '**SQLite** imabwera mkati mwa Python (`import sqlite3`): `conn = sqlite3.connect("shop.db")`, `cur = conn.cursor()`, `cur.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT, city TEXT)")`. **Insert**: `cur.execute("INSERT INTO users (name, city) VALUES (?, ?)", ("Chisomo", "Lilongwe"))`, kenako `conn.commit()` kuti isungidwe pa disk! **Select/Where/Order/Update/Delete**: zonse zimagwiritsa ntchito `?` mu SQLite kapena `%s` mu **MySQL** (`mysql.connector`), kuphatikiza `LIMIT 5`, `INNER JOIN`, ndi `DROP TABLE IF EXISTS`.',
+      body: '<ul><li><strong>SQLite Connection:</strong> Imabwera mkati mwa Python (<code>import sqlite3</code>): <code>conn = sqlite3.connect("shop.db")</code>, <code>cur = conn.cursor()</code>.</li><li><strong>Create &amp; Insert:</strong> <code>cur.execute("INSERT INTO users (name, city) VALUES (?, ?)", ("Chisomo", "Lilongwe"))</code>, kenako <code>conn.commit()</code> kuti isungidwe pa disk.</li><li><strong>MySQL &amp; Querying:</strong> <code>Select/Where/Order/Update/Delete</code> zonse zimagwiritsa ntchito <code>?</code> mu SQLite kapena <code>%s</code> mu <strong>MySQL</strong> (<code>mysql.connector</code>), kuphatikiza <code>LIMIT</code>, <code>INNER JOIN</code>, ndi <code>DROP TABLE IF EXISTS</code>.</li></ul>',
       bodyEn:
-        'SQLite (`import sqlite3`) requires zero external server setup: open `sqlite3.connect("app.db")`, create tables, run parameterized inserts/selects/updates/deletes with `?` placeholders, and call `conn.commit()` to save changes to disk! MySQL (`mysql.connector.connect(...)`) mirrors this DB-API 2.0 pattern using `%s` placeholders, adding `CREATE DATABASE`, `LIMIT n`, `JOIN`, and `DROP TABLE IF EXISTS`.'
+        '<ul><li><strong>SQLite (<code>sqlite3</code>):</strong> Open <code>sqlite3.connect("app.db")</code>, run parameterized DDL/DML with <code>?</code> placeholders, and call <code>conn.commit()</code> to persist writes.</li><li><strong>MySQL (<code>mysql.connector</code>):</strong> Mirrors DB-API 2.0 using <code>%s</code> placeholders alongside <code>CREATE DATABASE</code>, <code>LIMIT n</code>, <code>JOIN</code>, and <code>DROP TABLE IF EXISTS</code>.</li></ul>'
     },
     {
       heading: 'Python MongoDB (`pymongo`) Document Operations',
       headingEn: 'MongoDB Document Collections with pymongo',
-      body: 'Mu **MongoDB**, deta imasungidwa ngati BSON/JSON documents m’malo mwa tables. `client = pymongo.MongoClient("mongodb://localhost:27017/")`; `db = client["malawi_shop"]`; `col = db["orders"]`. **Insert**: `col.insert_one(...)` kapena `insert_many([...])`. **Find & Query**: `col.find({"city": "Blantyre"}, {"_id": 0})`. **Sort & Limit**: `col.find().sort("amount", -1).limit(5)`. **Update**: `col.update_one({"id": 1}, {"$set": {"status": "PAID"}})`. **Delete & Drop**: `col.delete_one(...)`, `col.drop()`.',
+      body: '<p>Mu <strong>MongoDB</strong>, deta imasungidwa ngati BSON/JSON documents m’malo mwa tables:</p><ul><li><strong>Connect:</strong> <code>client = pymongo.MongoClient("mongodb://localhost:27017/")</code>; <code>col = client["malawi_shop"]["orders"]</code>.</li><li><strong>Insert &amp; Find:</strong> <code>col.insert_one(...)</code> / <code>insert_many([...])</code> ndi <code>col.find({"city": "Blantyre"}, {"_id": 0})</code>.</li><li><strong>Sort, Update &amp; Delete:</strong> <code>col.find().sort("amount", -1).limit(5)</code>, <code>col.update_one({"id": 1}, {"$set": {"status": "PAID"}})</code>, <code>col.delete_one(...)</code>, ndi <code>col.drop()</code>.</li></ul>',
       bodyEn:
-        'In MongoDB (`pymongo`), Databases hold Collections of JSON/BSON documents (lazy-created on first insert!). Key operations: `insert_one`/`insert_many`, `find(query, projection)`, `.sort("field", -1).limit(n)`, `update_one(filter, {"$set": ...})`, `delete_one`/`delete_many`, and `collection.drop()`.'
+        '<p>In MongoDB (<code>pymongo</code>), Databases hold Collections of JSON/BSON documents (lazy-created on first insert):</p><ul><li><strong>Write:</strong> <code>insert_one</code> / <code>insert_many</code>, <code>update_one(filter, {"$set": ...})</code>, <code>delete_one</code> / <code>delete_many</code>, and <code>collection.drop()</code>.</li><li><strong>Query:</strong> <code>find(query, projection).sort("field", -1).limit(n)</code>.</li></ul>'
     }
   ],
   terminology: [

@@ -11,24 +11,24 @@ import { useAcademy } from '../../context/academyContext'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
 
 const SANDBOX_LABELS = {
-  javascript: 'JavaScript (Web Worker Sandbox)',
-  typescript: 'TypeScript (Compiled + Web Worker)',
-  python: 'Python 3 Sandbox',
-  sql: 'Relational SQL Sandbox',
+  javascript: 'JavaScript Runtime',
+  typescript: 'TypeScript Runtime',
+  python: 'Python 3 Runtime',
+  sql: 'Relational SQL Engine',
   html: 'HTML5 Live Preview',
   css: 'CSS3 Live Preview',
   bootstrap: 'Bootstrap 5 Live Preview',
   react: 'React UI Preview',
-  c: 'C99 Educational Sandbox',
-  cpp: 'C++20 Educational Sandbox',
-  java: 'Java Educational Sandbox',
-  php: 'PHP 8 Educational Sandbox'
+  c: 'C99 Runtime',
+  cpp: 'C++20 Runtime',
+  java: 'Java Runtime',
+  php: 'PHP 8 Runtime'
 }
 
 function CodePlayground({
   initialCode = '',
   sandboxType = 'javascript',
-  title = 'Yesezani Kulemba Code Pano (Interactive Sandbox)',
+  title = 'Yesezani Kulemba Code Pano (Interactive Code Lab)',
   solutionCode = ''
 }) {
   const [code, setCode] = useState(initialCode)
