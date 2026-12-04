@@ -84,7 +84,7 @@ function Contact() {
   }
 
   return (
-    <section className="py-5" id="contact" style={{ background: 'var(--bg-canvas)' }}>
+    <section className="py-5" id="contact" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
       <div className="container py-4" style={{ maxWidth: '1120px' }}>
         {/* Header */}
         <div className="row justify-content-center">
@@ -107,12 +107,7 @@ function Contact() {
           {/* Form Column */}
           <div className="col-lg-7">
             <motion.div
-              className="card surface-card h-100 p-4 p-md-5"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '18px'
-              }}
+              className="card h-100 p-4 p-md-5"
               initial={{ opacity: 0, x: -18 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -185,7 +180,7 @@ function Contact() {
 
                 <motion.button
                   type="submit"
-                  className="btn btn-brand-accent btn-lg w-100"
+                  className="btn btn-accent btn-lg w-100"
                   disabled={submitting}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -208,63 +203,58 @@ function Contact() {
           {/* Direct Channels Column (Clean Hairline Rows, No Nested Cards) */}
           <div className="col-lg-5">
             <motion.div
-              className="card surface-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '18px'
-              }}
+              className="card h-100 p-4 p-md-5 d-flex flex-column justify-content-between"
               initial={{ opacity: 0, x: 18 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5 }}
             >
               <div>
-                <h4 style={{ margin: '0 0 4px', fontWeight: 800, color: 'var(--text-main)', fontSize: '1.3rem' }}>
+                <h4 style={{ margin: '0 0 4px', fontWeight: 800, color: 'var(--bs-body-color)', fontSize: '1.3rem' }}>
                   Direct Channels
                 </h4>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+                <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
                   Prefer an immediate conversation? Reach our studio directly.
                 </p>
 
                 <div className="d-flex flex-column mb-4">
-                  <div className="py-3 d-flex align-items-center gap-3" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                  <div className="py-3 d-flex align-items-center gap-3" style={{ borderBottom: '1px solid var(--bs-border-color)' }}>
                     <div
                       className="d-flex align-items-center justify-content-center flex-shrink-0"
                       style={{
                         width: '40px',
                         height: '40px',
                         borderRadius: '10px',
-                        backgroundColor: 'rgba(var(--color-primary-rgb), 0.1)',
-                        color: 'var(--color-primary)',
+                        backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)',
+                        color: 'var(--bs-link-color)',
                         fontSize: '1.15rem'
                       }}
                     >
                       <i className="bi bi-geo-alt-fill"></i>
                     </div>
                     <div>
-                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-main)' }}>Studio Address</strong>
-                      <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>26 Bunda Mitundu, Lilongwe, Malawi</span>
+                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--bs-body-color)' }}>Studio Address</strong>
+                      <span style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)' }}>26 Bunda Mitundu, Lilongwe, Malawi</span>
                     </div>
                   </div>
 
-                  <div className="py-3 d-flex align-items-center gap-3" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                  <div className="py-3 d-flex align-items-center gap-3" style={{ borderBottom: '1px solid var(--bs-border-color)' }}>
                     <div
                       className="d-flex align-items-center justify-content-center flex-shrink-0"
                       style={{
                         width: '40px',
                         height: '40px',
                         borderRadius: '10px',
-                        backgroundColor: 'rgba(var(--color-primary-rgb), 0.1)',
-                        color: 'var(--color-primary)',
+                        backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)',
+                        color: 'var(--bs-link-color)',
                         fontSize: '1.15rem'
                       }}
                     >
                       <i className="bi bi-envelope-fill"></i>
                     </div>
                     <div>
-                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-main)' }}>Email</strong>
-                      <a href="mailto:softkhlome@gmail.com" style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: 600 }}>
+                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--bs-body-color)' }}>Email</strong>
+                      <a href="mailto:softkhlome@gmail.com" style={{ fontSize: '0.88rem', color: 'var(--bs-link-color)', fontWeight: 600 }}>
                         softkhlome@gmail.com
                       </a>
                     </div>
@@ -277,16 +267,16 @@ function Contact() {
                         width: '40px',
                         height: '40px',
                         borderRadius: '10px',
-                        backgroundColor: 'rgba(var(--color-accent-rgb), 0.12)',
-                        color: 'var(--color-accent)',
+                        backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)',
+                        color: 'var(--bs-link-color)',
                         fontSize: '1.15rem'
                       }}
                     >
                       <i className="bi bi-telephone-fill"></i>
                     </div>
                     <div>
-                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--text-main)' }}>Phone & WhatsApp</strong>
-                      <a href="tel:+265886522243" className="tabular-nums" style={{ fontSize: '0.88rem', color: 'var(--color-primary)', fontWeight: 600 }}>
+                      <strong style={{ display: 'block', fontSize: '0.88rem', color: 'var(--bs-body-color)' }}>Phone &amp; WhatsApp</strong>
+                      <a href="tel:+265886522243" className="tabular-nums" style={{ fontSize: '0.88rem', color: 'var(--bs-link-color)', fontWeight: 600 }}>
                         +265 886 522 243
                       </a>
                     </div>

@@ -90,6 +90,10 @@ function ModulePage() {
   const category = localizeCategory(getCategoryBySlug(rawCourse.category), language)
   const modTitle = language === 'en' ? rawModule.titleEn || rawModule.title : rawModule.title
   const modSummary = language === 'en' ? rawModule.summaryEn || rawModule.summary : rawModule.summary || rawModule.summaryEn
+  const modSectionTitle =
+    language === 'en'
+      ? rawModule.sectionTitleEn || rawModule.sectionTitle
+      : rawModule.sectionTitle || rawModule.sectionTitleEn
   const moduleLessons = (rawModule.lessons || []).map((l) => localizeLesson(l, language, rawCourse))
 
   const completedInCourse = state.completedLessons[course.slug] || []
@@ -144,13 +148,7 @@ function ModulePage() {
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
         <AcademyNavigator activeCategorySlug={rawCourse.category} activeCourseSlug={course.slug} />
-        <section
-          className="py-5"
-          style={{
-            backgroundColor: 'var(--bg-surface-alt)',
-            borderBottom: '1px solid var(--border-subtle)'
-          }}
-        >
+        <section className="sk-page-hero py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
               <AcademyBreadcrumbs
@@ -168,11 +166,17 @@ function ModulePage() {
             <div className="row g-4 align-items-start">
               <div className="col-lg-8">
                 <div
-                  className="d-flex flex-wrap align-items-center gap-2 mb-2 tabular-nums"
-                  style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-accent)' }}
+                  className="hero-meta-strip d-flex flex-wrap align-items-center gap-2 mb-2 tabular-nums"
+                  style={{ fontSize: '0.84rem', fontWeight: 700 }}
                 >
                   <i className={`bi ${course.icon || 'bi-book'}`}></i>
                   <span>{course.title}</span>
+                  {modSectionTitle && (
+                    <>
+                      <span>·</span>
+                      <span>{modSectionTitle}</span>
+                    </>
+                  )}
                   <span>·</span>
                   <span>
                     {ui.moduleLabel} {moduleNumber} / {totalModules}
@@ -197,7 +201,7 @@ function ModulePage() {
                     <Link
                       to={`/learn/${course.slug}/${firstPendingLesson.slug}`}
                       onClick={() => enrollCourse(course.slug, course.title)}
-                      className="btn btn-brand-accent"
+                      className="btn btn-accent"
                     >
                       <i className="bi bi-play-circle-fill"></i>
                       <span>
@@ -210,7 +214,7 @@ function ModulePage() {
                     </Link>
                   )}
 
-                  <Link to={`/learn/${course.slug}`} className="btn btn-brand-outline">
+                  <Link to={`/learn/${course.slug}`} className="btn btn-brand-outline-light">
                     <i className="bi bi-arrow-left"></i>
                     <span>{ui.backToCourseBtn}</span>
                   </Link>
@@ -388,35 +392,65 @@ function ModulePage() {
                   <h3 className="mb-3" style={{ fontSize: '1.05rem', fontWeight: 800 }}>
                     {ui.allModulesHeading}
                   </h3>
-                  <div className="d-flex flex-column gap-2">
-                    {allModules.map((modEntry) => {
-                      const isActive = modEntry.id === rawModule.id
-                      const doneInMod = modEntry.lessons.filter((l) => completedInCourse.includes(l.slug)).length
-                      return (
-                        <Link
-                          key={modEntry.id}
-                          to={modEntry.route}
-                          className="p-3 rounded-3 text-decoration-none d-block"
-                          style={{
-                            backgroundColor: isActive ? 'var(--bg-surface-alt)' : 'var(--bg-surface-soft)',
-                            border: isActive ? '1px solid var(--border-accent)' : '1px solid var(--border-subtle)',
-                            color: 'var(--text-main)'
-                          }}
-                        >
-                          <div className="d-flex justify-content-between align-items-center mb-1 tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700, color: isActive ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
-                            <span>
-                              {ui.moduleLabel} {modEntry.order} · {modEntry.tier}
-                            </span>
-                            <span>
-                              {doneInMod}/{modEntry.lessonCount}
-                            </span>
-                          </div>
-                          <div style={{ fontSize: '0.88rem', fontWeight: isActive ? 800 : 600, color: isActive ? 'var(--color-primary)' : 'var(--text-main)' }}>
-                            {language === 'en' ? modEntry.titleEn : modEntry.title}
-                          </div>
-                        </Link>
-                      )
-                    })}
+                  <div className="d-flex flex-column gap-2" style={{ maxHeight: '620px', overflowY: 'auto' }}>
+                    {(() => {
+                      let lastSecId = null
+                      const sidebarNodes = []
+                      for (const modEntry of allModules) {
+                        const secId = modEntry.sectionId || 'general'
+                        if (secId !== lastSecId) {
+                          lastSecId = secId
+                          const secHeading =
+                            language === 'en'
+                              ? modEntry.sectionTitleEn || modEntry.sectionTitle
+                              : modEntry.sectionTitle || modEntry.sectionTitleEn
+                          if (secHeading) {
+                            sidebarNodes.push(
+                              <div
+                                key={`sec-${secId}`}
+                                className="pt-2 pb-1 px-1"
+                                style={{
+                                  fontSize: '0.73rem',
+                                  fontWeight: 800,
+                                  color: 'var(--color-primary)',
+                                  borderBottom: '1px solid var(--border-subtle)'
+                                }}
+                              >
+                                {secHeading}
+                              </div>
+                            )
+                          }
+                        }
+
+                        const isActive = modEntry.id === rawModule.id
+                        const doneInMod = modEntry.lessons.filter((l) => completedInCourse.includes(l.slug)).length
+                        sidebarNodes.push(
+                          <Link
+                            key={modEntry.id}
+                            to={modEntry.route}
+                            className="p-3 rounded-3 text-decoration-none d-block"
+                            style={{
+                              backgroundColor: isActive ? 'var(--bg-surface-alt)' : 'var(--bg-surface-soft)',
+                              border: isActive ? '1px solid var(--border-accent)' : '1px solid var(--border-subtle)',
+                              color: 'var(--text-main)'
+                            }}
+                          >
+                            <div className="d-flex justify-content-between align-items-center mb-1 tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700, color: isActive ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
+                              <span>
+                                {ui.moduleLabel} {modEntry.order} · {modEntry.tier}
+                              </span>
+                              <span>
+                                {doneInMod}/{modEntry.lessonCount}
+                              </span>
+                            </div>
+                            <div style={{ fontSize: '0.88rem', fontWeight: isActive ? 800 : 600, color: isActive ? 'var(--color-primary)' : 'var(--text-main)' }}>
+                              {language === 'en' ? modEntry.titleEn : modEntry.title}
+                            </div>
+                          </Link>
+                        )
+                      }
+                      return sidebarNodes
+                    })()}
                   </div>
                 </div>
 

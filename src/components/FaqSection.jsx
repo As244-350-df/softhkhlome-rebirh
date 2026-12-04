@@ -14,9 +14,9 @@ function FaqSection() {
       className="py-5"
       id="faq"
       style={{
-        backgroundColor: 'var(--bg-surface-alt)',
-        borderTop: '1px solid var(--border-subtle)',
-        borderBottom: '1px solid var(--border-subtle)'
+        backgroundColor: 'var(--bs-body-bg)',
+        borderTop: '1px solid var(--bs-border-color)',
+        borderBottom: '1px solid var(--bs-border-color)'
       }}
     >
       <div className="container py-4" style={{ maxWidth: '920px' }}>
@@ -45,11 +45,9 @@ function FaqSection() {
             return (
               <div
                 key={item.question}
-                className="surface-card overflow-hidden"
+                className="card overflow-hidden"
                 style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  border: `1px solid ${isOpen ? 'var(--border-accent)' : 'var(--border-subtle)'}`,
-                  borderRadius: '14px'
+                  borderColor: isOpen ? 'var(--border-accent)' : undefined
                 }}
               >
                 <h3 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700 }}>
@@ -64,7 +62,7 @@ function FaqSection() {
                       border: 'none',
                       backgroundColor: 'transparent',
                       padding: '1.15rem 1.35rem',
-                      color: isOpen ? 'var(--color-primary)' : 'var(--text-main)',
+                      color: isOpen ? 'var(--bs-link-color)' : 'var(--bs-body-color)',
                       fontFamily: 'Manrope, system-ui, sans-serif',
                       fontWeight: 700,
                       fontSize: '1rem',
@@ -75,7 +73,7 @@ function FaqSection() {
                     <i
                       className={`bi ${isOpen ? 'bi-dash-lg' : 'bi-plus-lg'} flex-shrink-0`}
                       style={{
-                        color: isOpen ? 'var(--color-accent)' : 'var(--color-primary)',
+                        color: isOpen ? 'var(--brand-accent)' : 'var(--bs-link-color)',
                         fontSize: '1rem'
                       }}
                     ></i>
@@ -89,10 +87,10 @@ function FaqSection() {
                     aria-labelledby={buttonId}
                     style={{
                       padding: '0 1.35rem 1.2rem',
-                      borderTop: '1px solid var(--border-subtle)'
+                      borderTop: '1px solid var(--bs-border-color)'
                     }}
                   >
-                    <p style={{ margin: '0.85rem 0 0', fontSize: '0.93rem', color: 'var(--text-muted)', lineHeight: 1.68 }}>
+                    <p style={{ margin: '0.85rem 0 0', fontSize: '0.93rem', color: 'var(--bs-secondary-color)', lineHeight: 1.68 }}>
                       {item.answer}
                     </p>
                   </div>

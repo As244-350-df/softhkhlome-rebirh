@@ -23,28 +23,28 @@ function Status(props) {
         aria-hidden="true"
       >
         <div className="modal-dialog modal-dialog-centered">
-          <div 
+          <div
             className="modal-content"
             style={{
-              backgroundColor: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-main)',
+              backgroundColor: 'var(--bs-secondary-bg)',
+              border: '1px solid var(--bs-border-color)',
+              color: 'var(--bs-body-color)',
               borderRadius: '16px'
             }}
           >
-            <div className="modal-header" style={{ borderBottomColor: 'var(--border-subtle)' }}>
+            <div className="modal-header" style={{ borderBottomColor: 'var(--bs-border-color)' }}>
               <h5 className={`modal-title fw-bold ${responses?.success ? 'text-success' : 'text-danger'}`} id="exampleModalLabel">
                 {responses?.success ? "✓ Message Received" : "Notice"}
               </h5>
-              <button 
-                type="button" 
-                className="btn-close btn-close-white" 
-                data-bs-dismiss="modal" 
+              <button
+                type="button"
+                className="btn-close"
+                data-bs-dismiss="modal"
                 aria-label="Close"
               ></button>
             </div>
             <div className="modal-body text-center py-4">
-              <div 
+              <div
                 className="mx-auto mb-3 d-flex align-items-center justify-content-center"
                 style={{
                   width: '56px',
@@ -57,12 +57,12 @@ function Status(props) {
               >
                 <i className={`bi ${responses?.success ? 'bi-check-lg' : 'bi-exclamation-triangle'}`}></i>
               </div>
-              <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--bs-secondary-color)', margin: 0, fontSize: '0.95rem' }}>
                 {responses?.message || "Your request has been processed."}
               </p>
             </div>
-            <div className="modal-footer justify-content-center" style={{ borderTopColor: 'var(--border-subtle)' }}>
-              <button type="button" className="btn btn-brand-primary btn-sm px-4" data-bs-dismiss="modal">
+            <div className="modal-footer justify-content-center" style={{ borderTopColor: 'var(--bs-border-color)' }}>
+              <button type="button" className="btn btn-primary btn-sm px-4" data-bs-dismiss="modal">
                 Continue
               </button>
             </div>

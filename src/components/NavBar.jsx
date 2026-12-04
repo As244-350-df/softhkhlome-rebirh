@@ -15,13 +15,23 @@ function NavBar() {
     } catch {
       // Ignore storage failures
     }
-    return typeof document !== 'undefined' && document.body.classList.contains('dark')
+    return (
+      typeof document !== 'undefined' &&
+      (document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+        document.body.classList.contains('dark'))
+    )
   })
 
   useEffect(() => {
+    const nextTheme = isDark ? 'dark' : 'light'
+    document.documentElement.setAttribute('data-bs-theme', nextTheme)
     document.body.classList.toggle('dark', isDark)
+    const themeMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#060913' : '#004CF6')
+    }
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light')
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
     } catch {
       // Ignore storage failures
     }
@@ -150,14 +160,14 @@ function NavBar() {
             >
               <i
                 className={`bi ${isDark ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`}
-                style={{ color: isDark ? 'var(--color-accent)' : 'var(--color-primary)' }}
+                style={{ color: isDark ? 'var(--brand-accent)' : 'var(--bs-link-color)' }}
               ></i>
               <span>{isDark ? 'Light' : 'Dark'}</span>
             </button>
 
             <Link
               to="/developer"
-              className="btn btn-brand-primary btn-sm"
+              className="btn btn-primary btn-sm"
               onClick={closeMobileMenu}
             >
               <i className="bi bi-person-badge"></i>

@@ -125,14 +125,8 @@ function LearnHome() {
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
         <AcademyNavigator />
 
-        {/* Hero Banner */}
-        <section
-          className="py-5"
-          style={{
-            backgroundColor: 'var(--bg-surface-alt)',
-            borderBottom: '1px solid var(--border-subtle)'
-          }}
-        >
+        {/* Hero Banner (.sk-page-hero: #004CF6 Light / #060913 + radial cobalt Dark) */}
+        <section className="sk-page-hero py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
               <AcademyBreadcrumbs
@@ -146,10 +140,10 @@ function LearnHome() {
 
             <div className="row g-4 align-items-center">
               <div className="col-lg-7">
-                <span className="section-kicker-orange">{ui.heroKicker}</span>
+                <span className="section-kicker">{ui.heroKicker}</span>
                 <h1 className="section-title mb-3">
                   {ui.heroTitlePrefix}{' '}
-                  <span className="text-primary-blue">{ui.heroTitleAccent}</span>
+                  <span className="highlight-white">{ui.heroTitleAccent}</span>
                 </h1>
                 <p className="lead mb-4" style={{ maxWidth: '58ch' }}>
                   {language === 'en'
@@ -158,24 +152,24 @@ function LearnHome() {
                 </p>
 
                 <div className="d-flex flex-wrap gap-3 mb-4">
-                  <a href="#course-catalog" className="btn btn-brand-accent">
+                  <a href="#course-catalog" className="btn btn-accent">
                     <span>{ui.browseCoursesCta}</span>
                     <i className="bi bi-arrow-down-right"></i>
                   </a>
-                  <Link to="/learn/programming" className="btn btn-brand-outline">
+                  <Link to="/learn/programming" className="btn btn-brand-outline-light">
                     <i className="bi bi-code-slash"></i>
                     <span>{ui.startCodingCta}</span>
                   </Link>
-                  <Link to="/learn/computer-literacy" className="btn btn-brand-outline">
+                  <Link to="/learn/computer-literacy" className="btn btn-brand-outline-light">
                     <i className="bi bi-laptop"></i>
                     <span>{ui.officeSkillsCta}</span>
                   </Link>
                 </div>
 
-                <div className="d-flex flex-wrap gap-4 tabular-nums" style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  <span><i className="bi bi-collection-play text-primary-blue me-1"></i> {ALL_COURSES.length} Full Courses</span>
-                  <span><i className="bi bi-journal-code text-accent me-1"></i> {totalLessonsCount}+ Bilingual Lessons</span>
-                  <span><i className="bi bi-terminal text-primary-blue me-1"></i> Interactive Code Labs</span>
+                <div className="hero-meta-strip d-flex flex-wrap gap-4 tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
+                  <span><i className="bi bi-collection-play me-1"></i> {ALL_COURSES.length} Full Courses</span>
+                  <span><i className="bi bi-journal-code me-1"></i> {totalLessonsCount}+ Bilingual Lessons</span>
+                  <span><i className="bi bi-terminal me-1"></i> Interactive Code Labs</span>
                 </div>
               </div>
 
@@ -183,7 +177,7 @@ function LearnHome() {
                 <div
                   className="rounded-4 overflow-hidden"
                   style={{
-                    border: '1px solid var(--border-subtle)',
+                    border: '1px solid rgba(255, 255, 255, 0.22)',
                     boxShadow: 'var(--shadow-lg)'
                   }}
                 >
@@ -507,8 +501,64 @@ function LearnHome() {
           </div>
         </section>
 
+        {/* Full-Bleed #004CF6 Electric Cobalt Mastery Band */}
+        <section className="sk-cobalt-band py-5">
+          <div className="container py-2" style={{ maxWidth: '1160px' }}>
+            <div className="row g-4 align-items-center justify-content-between">
+              <div className="col-lg-7">
+                <span className="section-kicker">
+                  {language === 'en' ? 'Built for Zero-to-Senior Mastery' : 'Kuyambira Pachiyambi Mpaka Ukadaulo'}
+                </span>
+                <h2 className="section-title mb-2" style={{ fontSize: 'clamp(1.65rem, 3vw, 2.3rem)' }}>
+                  {language === 'en'
+                    ? 'Learn Real Engineering With Live Sandboxes & Chichewa Guidance'
+                    : 'Phunzirani Ukadaulo Weniweni Ndi Ma Code Labs & Chichewa'}
+                </h2>
+                <p className="cobalt-lead mb-0" style={{ fontSize: '0.96rem', maxWidth: '58ch' }}>
+                  {language === 'en'
+                    ? 'Every subject spans 60+ structured modules with in-browser code execution, SQL engines, quizzes, and printable completion certificates—zero setup required.'
+                    : 'Phunziro lirilonse lili ndi ma module 60+, mabokosi oyesera ma code, mafunso, ndi ziphaso zosindikiza zomwe zimatheka pa foni kapena kompyuta.'}
+                </p>
+              </div>
+              <div className="col-lg-5">
+                <div className="sk-cobalt-glass p-4">
+                  <div className="row g-3 text-center mb-3">
+                    <div className="col-4">
+                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
+                        60+
+                      </span>
+                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Modules / Course</span>
+                    </div>
+                    <div className="col-4">
+                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
+                        {totalLessonsCount.toLocaleString()}
+                      </span>
+                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Live Lessons</span>
+                    </div>
+                    <div className="col-4">
+                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
+                        EN / NY
+                      </span>
+                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Bilingual Switch</span>
+                    </div>
+                  </div>
+                  <div className="d-flex flex-wrap gap-2">
+                    <a href="#course-catalog" className="btn btn-accent flex-grow-1">
+                      <span>{language === 'en' ? 'Browse All Courses' : 'Onani Maphunziro Onse'}</span>
+                      <i className="bi bi-arrow-down-short"></i>
+                    </a>
+                    <Link to="/learn/python" className="btn btn-brand-outline-light">
+                      <span>Python</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Full Searchable Course Catalog */}
-        <section id="course-catalog" className="py-5" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
+        <section id="course-catalog" className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="row g-3 align-items-end mb-4">
               <div className="col-lg-6">

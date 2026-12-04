@@ -8,6 +8,7 @@ import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CodePlayground from '../../components/academy/CodePlayground'
 import QuizWidget from '../../components/academy/QuizWidget'
 import BinaryVisualizer from '../../components/academy/BinaryVisualizer'
+import ConceptDiagram from '../../components/academy/ConceptDiagram'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import FormattedText from '../../components/academy/FormattedText'
 import { stripFormatting } from '../../utils/formatText'
@@ -124,6 +125,7 @@ function LessonPage() {
 
   const normalizedSidebarQuery = sidebarFilter.trim().toLowerCase()
   const sectionAnchors = [
+    { id: 'sec-visual-guide', label: language === 'en' ? 'Visual Guide' : 'Chithunzi', show: Boolean(lesson.beginnerGuide) },
     { id: 'sec-explanation', label: language === 'en' ? 'Explanation' : 'Kufotokoza', show: Boolean(lesson.explanationSections?.length) },
     { id: 'sec-syntax', label: language === 'en' ? 'Syntax' : 'Syntax', show: Boolean(lesson.syntaxNotes) },
     { id: 'sec-codelab', label: language === 'en' ? 'Code Lab' : 'Code Lab', show: Boolean(lesson.codeExample) },
@@ -132,8 +134,11 @@ function LessonPage() {
     { id: 'sec-references', label: language === 'en' ? 'References' : 'Magwero', show: Boolean(lesson.references?.length || lesson.furtherReading?.length) }
   ].filter((a) => a.show)
 
-  const renderSidebarModules = (closeOnSelect = false) =>
-    course.modules.map((mod, mIdx) => {
+  const renderSidebarModules = (closeOnSelect = false) => {
+    let lastSecId = null
+    const sidebarNodes = []
+
+    course.modules.forEach((mod, mIdx) => {
       const modLessons = (mod.lessons || []).map((rawItem) => localizeLesson(rawItem, language, rawCourse))
       const visibleLessons = normalizedSidebarQuery
         ? modLessons.filter(
@@ -143,14 +148,39 @@ function LessonPage() {
           )
         : modLessons
 
-      if (normalizedSidebarQuery && visibleLessons.length === 0) return null
+      if (normalizedSidebarQuery && visibleLessons.length === 0) return
+
+      const currentSecId = mod.sectionId || 'general'
+      if (currentSecId !== lastSecId) {
+        lastSecId = currentSecId
+        const secLabel =
+          language === 'en'
+            ? mod.sectionTitleEn || mod.sectionTitle
+            : mod.sectionTitle || mod.sectionTitleEn
+        if (secLabel) {
+          sidebarNodes.push(
+            <div
+              key={`sidebar-sec-${currentSecId}`}
+              className="pt-2 pb-1 px-1"
+              style={{
+                fontSize: '0.72rem',
+                fontWeight: 800,
+                color: 'var(--color-primary)',
+                borderBottom: '1px solid var(--border-subtle)'
+              }}
+            >
+              {secLabel}
+            </div>
+          )
+        }
+      }
 
       const isCurrentModule = mod.id === rawLesson.moduleId
       const hasOverride = Object.prototype.hasOwnProperty.call(moduleOverrides, mod.id)
       const isExpanded = Boolean(normalizedSidebarQuery || (hasOverride ? moduleOverrides[mod.id] : isCurrentModule))
       const doneInMod = modLessons.filter((l) => completedInCourse.includes(l.slug)).length
 
-      return (
+      sidebarNodes.push(
         <div key={mod.id}>
           <div className="d-flex align-items-center justify-content-between gap-1 px-1 mb-1">
             <button
@@ -232,6 +262,9 @@ function LessonPage() {
         </div>
       )
     })
+
+    return sidebarNodes
+  }
 
   const canonicalUrl = `https://softkhlome.web.app/learn/${course.slug}/${lesson.slug}`
 
@@ -473,6 +506,14 @@ function LessonPage() {
                     >
                       {ui.moduleLabel} {rawLesson.moduleOrder || 1}
                     </Link>
+                    {(rawLesson.sectionTitle || rawLesson.sectionTitleEn) && (
+                      <>
+                        <span>·</span>
+                        <span style={{ color: 'var(--text-muted)' }}>
+                          {language === 'en' ? rawLesson.sectionTitleEn || rawLesson.sectionTitle : rawLesson.sectionTitle || rawLesson.sectionTitleEn}
+                        </span>
+                      </>
+                    )}
                     <span>·</span>
                     <span>{lesson.level}</span>
                     <span>·</span>
@@ -549,6 +590,65 @@ function LessonPage() {
                   </section>
                 </div>
               </div>
+
+              {/* 4b. Simple Beginner Guide & Interactive Visual Flow Diagram */}
+              {lesson.beginnerGuide && (
+                <section id="sec-visual-guide" className="surface-card p-4 mb-4">
+                  <div className="mb-3">
+                    <span className="section-kicker">{ui.visualFigureLabel}</span>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-0">
+                      {ui.beginnerGuideHeading}
+                    </h2>
+                  </div>
+
+                  <div className="row g-3 mb-3">
+                    <div className="col-md-6">
+                      <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
+                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-primary)' }} className="mb-1">
+                          {ui.whatIsItLabel}
+                        </div>
+                        <div style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+                          <FormattedText text={lesson.beginnerGuide.whatIsIt} />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
+                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-accent)' }} className="mb-1">
+                          {ui.analogyLabel}
+                        </div>
+                        <div style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+                          <FormattedText text={lesson.beginnerGuide.realLifeAnalogy} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {lesson.beginnerGuide.howItWorksSteps?.length > 0 && (
+                    <div className="mb-3">
+                      <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-subtle)' }} className="mb-2">
+                        {ui.howItWorksLabel}
+                      </div>
+                      <div className="row g-2">
+                        {lesson.beginnerGuide.howItWorksSteps.map((stepText, idx) => (
+                          <div key={idx} className="col-md-4">
+                            <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bs-body-bg)', border: '1px solid var(--bs-border-color)' }}>
+                              <div className="tabular-nums mb-1" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-primary)' }}>
+                                {language === 'en' ? `STEP ${idx + 1}` : `SITEPE ${idx + 1}`}
+                              </div>
+                              <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                                <FormattedText text={stepText} inline />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <ConceptDiagram guide={lesson.beginnerGuide} language={language} />
+                </section>
+              )}
 
               {/* 5. Detailed Explanation */}
               <section id="sec-explanation" className="surface-card p-4 mb-4">

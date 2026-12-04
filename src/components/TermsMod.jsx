@@ -130,32 +130,42 @@ function TermsMod() {
 
       <NavBar />
 
-      <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '80vh' }} className="py-5" inert={modalOpen ? "" : undefined} ref={sectionRef}>
-        <div className="container py-4">
+      <div style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '80vh' }} inert={modalOpen ? "" : undefined} ref={sectionRef}>
+        <section className="sk-page-hero py-5">
+          <div className="container py-2 text-center terms-animate">
+            <span className="section-kicker">Service Agreement</span>
+            <h1 className="section-title mb-3">Terms and Conditions</h1>
+            <p className="section-subtitle mb-4">
+              Please review our standard engagement terms and guidelines. Your acceptance confirms your agreement to the operational and service policies for Softkhlome.
+            </p>
+            <button
+              className="btn btn-accent btn-lg"
+              data-bs-toggle="modal"
+              data-bs-target="#termsModal"
+            >
+              <i className="bi bi-file-earmark-text"></i>
+              <span>Review Full Terms</span>
+            </button>
+          </div>
+        </section>
+
+        <div className="container py-5">
           <div className="row justify-content-center">
             <div className="col-12 col-lg-8">
-              <div 
-                className="card surface-card p-4 p-md-5 text-center terms-animate"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '20px'
-                }}
-              >
-                <span className="section-kicker">Service Agreement</span>
-                <h1 className="section-title mb-3 terms-animate">Terms and Conditions</h1>
-                <p className="section-subtitle mb-4 terms-animate" style={{ fontSize: '0.95rem' }}>
-                  Please review our standard engagement terms and guidelines. Your acceptance confirms your agreement to the operational and service policies for Softkhlome.
+              <div className="card p-4 p-md-5 text-center terms-animate">
+                <h2 className="h4 fw-bold mb-2">Agreement Summary &amp; Status</h2>
+                <p className="mb-4" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.95rem' }}>
+                  Open the full operational agreement to inspect our service scope, intellectual property clauses, and liability limitations.
                 </p>
 
                 <div className="d-flex justify-content-center gap-3 flex-wrap terms-animate mb-3">
                   <button
-                    className="btn btn-brand-primary btn-lg"
+                    className="btn btn-primary btn-lg"
                     data-bs-toggle="modal"
                     data-bs-target="#termsModal"
                   >
-                    <i className="bi bi-file-earmark-text me-1"></i>
-                    <span>Review Full Terms</span>
+                    <i className="bi bi-file-earmark-text"></i>
+                    <span>Open Agreement</span>
                   </button>
                   <button
                     className="btn btn-brand-outline btn-lg"
@@ -168,29 +178,29 @@ function TermsMod() {
 
                 <div className="mt-3 terms-animate">
                   {accepted ? (
-                    <div 
+                    <div
                       className="p-3 rounded-3"
                       style={{
                         backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                        color: '#059669',
+                        color: '#10b981',
                         fontWeight: 600,
                         fontSize: '0.9rem',
                         border: '1px solid rgba(16, 185, 129, 0.25)'
                       }}
                     >
-                      ✓ Thank you! You have accepted Softkhlome's Terms of Service.
+                      ✓ Thank you! You have accepted Softkhlome&apos;s Terms of Service.
                     </div>
                   ) : (
-                    <div 
+                    <div
                       className="p-3 rounded-3"
                       style={{
-                        backgroundColor: 'var(--bg-surface-alt)',
-                        color: 'var(--text-muted)',
+                        backgroundColor: 'var(--bs-body-bg)',
+                        color: 'var(--bs-secondary-color)',
                         fontSize: '0.88rem',
-                        border: '1px solid var(--border-subtle)'
+                        border: '1px solid var(--bs-border-color)'
                       }}
                     >
-                      Please click <strong>Review Full Terms</strong> to read and accept the conditions.
+                      Please click <strong>Review Full Terms</strong> above to read and accept the conditions.
                     </div>
                   )}
                 </div>
@@ -202,45 +212,45 @@ function TermsMod() {
         {/* Bootstrap Modal */}
         <div className="modal fade" id="termsModal" tabIndex="-1" aria-labelledby="termsModalLabel">
           <div className="modal-dialog modal-xl modal-dialog-centered">
-            <div 
-              className="modal-content shadow-lg" 
+            <div
+              className="modal-content shadow-lg"
               ref={modalRef}
               style={{
-                backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
+                backgroundColor: 'var(--bs-secondary-bg)',
+                border: '1px solid var(--bs-border-color)',
                 borderRadius: '18px'
               }}
             >
-              <div className="modal-header border-bottom terms-modal-animate" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="modal-header border-bottom terms-modal-animate" style={{ borderColor: 'var(--bs-border-color)' }}>
                 <div>
-                  <h5 className="modal-title fw-bold terms-modal-animate" id="termsModalLabel" style={{ color: 'var(--color-primary)' }}>
+                  <h5 className="modal-title fw-bold terms-modal-animate" id="termsModalLabel" style={{ color: 'var(--bs-link-color)' }}>
                     Terms and Conditions of Service
                   </h5>
-                  <p className="text-muted mb-0 terms-modal-animate" style={{ fontSize: '0.85rem' }}>
+                  <p className="mb-0 terms-modal-animate" style={{ fontSize: '0.85rem', color: 'var(--bs-secondary-color)' }}>
                     Please read the following operational agreement before accepting.
                   </p>
                 </div>
                 <button type="button" className="btn-close terms-modal-animate" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <div className="modal-body terms-modal-animate p-4" style={{ maxHeight: '65vh', overflowY: 'auto' }}>
-                <p className="mb-4 text-muted terms-modal-animate" style={{ lineHeight: 1.7 }}>
+                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
                   By using Softkhlome, you agree that you have read, understood, and accepted these Terms and Conditions, including our Privacy Policy and any other policies published on the site. You agree to use the service responsibly and lawfully, to avoid any action that could harm the website, interfere with other users, or violate applicable regulations. Softkhlome retains the right to update, modify, or discontinue any part of the service at any time without notice. Continued access after such changes constitutes your acceptance of the revised terms.
                 </p>
-                <p className="mb-4 text-muted terms-modal-animate" style={{ lineHeight: 1.7 }}>
+                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
                   You acknowledge that all content, text, images, logos, trademarks, and software presented on Softkhlome are owned by Softkhlome or its licensors. These materials are provided for your personal, non-commercial use only. Reproduction, distribution, adaptation, or republication without express written permission is prohibited. You are responsible for maintaining the confidentiality of your account credentials and for all activity occurring under your account.
                 </p>
-                <p className="mb-4 text-muted terms-modal-animate" style={{ lineHeight: 1.7 }}>
+                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
                   Softkhlome makes no warranty that the service will be uninterrupted, error-free, or secure. We are not liable for any direct, indirect, incidental, special, or consequential damages that may arise from your use of the website, to the extent permitted by law. You agree that any disputes will be governed by applicable law and that our liability is limited to the fullest extent allowed.
                 </p>
-                <p className="mb-4 text-muted terms-modal-animate" style={{ lineHeight: 1.7 }}>
+                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
                   This section describes our general terms and is not a substitute for legal advice. If you have any questions or require clarification, please contact us before accepting. Acceptance indicates your consent to these terms and your agreement to abide by the policies and guidelines described here.
                 </p>
               </div>
-              <div className="modal-footer border-top terms-modal-animate" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="modal-footer border-top terms-modal-animate" style={{ borderColor: 'var(--bs-border-color)' }}>
                 <button type="button" className="btn btn-brand-outline terms-modal-animate" data-bs-dismiss="modal">
                   Close
                 </button>
-                <button type="button" className="btn btn-brand-accent terms-modal-animate" onClick={handleAccept}>
+                <button type="button" className="btn btn-accent terms-modal-animate" onClick={handleAccept}>
                   Accept Terms
                 </button>
               </div>

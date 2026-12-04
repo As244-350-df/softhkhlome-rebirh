@@ -75,44 +75,47 @@ function Policy() {
         </script>
       </Helmet>
       <NavBar />
-      <div className="py-5" style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '80vh' }} ref={pageRef}>
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-12 col-lg-10 col-xl-8">
-              {/* Header Section */}
-              <div className="text-center mb-5 policy-animate">
-                <span className="section-kicker">Compliance & Trust</span>
-                <h1 className="section-title">Privacy Policy</h1>
-                <p className="section-subtitle">
-                  Your privacy is important to us. This policy outlines how Softkhlome collects, uses, and safeguards your data.
-                </p>
-                <small style={{ color: 'var(--text-subtle)', fontWeight: 500 }}>Last Updated: April 14, 2026</small>
-              </div>
+      <div ref={pageRef} style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '80vh' }}>
+        <section className="sk-page-hero py-5">
+          <div className="container py-2 text-center policy-animate">
+            <span className="section-kicker">Compliance &amp; Trust</span>
+            <h1 className="section-title mb-3">Privacy Policy</h1>
+            <p className="section-subtitle mb-3">
+              Your privacy is important to us. This policy outlines how Softkhlome collects, uses, and safeguards your data.
+            </p>
+            <div className="d-flex flex-wrap justify-content-center align-items-center gap-3 hero-meta-strip mb-4" style={{ fontSize: '0.88rem' }}>
+              <span>Last Updated: April 14, 2026</span>
+              <span>•</span>
+              <span>Lilongwe, Malawi</span>
+            </div>
+            <a href="#privacy-contact" className="btn btn-accent">
+              <span>Contact Privacy Team</span>
+              <i className="bi bi-arrow-down-short"></i>
+            </a>
+          </div>
+        </section>
 
-              {/* Introduction Card */}
-              <div 
-                className="card surface-card mb-4 policy-animate p-4"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '16px'
-                }}
-              >
-                <div>
-                  <h2 style={{ fontWeight: 700, fontSize: '1.25rem', color: 'var(--color-primary)', marginBottom: '0.75rem' }}>
-                    Introduction
-                  </h2>
-                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                    Welcome to Softkhlome! We are committed to protecting your privacy and ensuring the security of your personal information.
-                    This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit our website,
-                    use our services, or interact with us.
-                  </p>
-                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, margin: 0 }}>
-                    By using our services, you agree to the collection and use of information in accordance with this policy.
-                    If you do not agree with our policies and practices, please do not use our services.
-                  </p>
+        <div className="py-5">
+          <div className="container">
+            <div className="row justify-content-center">
+              <div className="col-12 col-lg-10 col-xl-8">
+                {/* Introduction Card */}
+                <div className="card shadow-sm mb-4 policy-animate p-4">
+                  <div>
+                    <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--bs-link-color)' }}>
+                      Introduction
+                    </h2>
+                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, marginBottom: '1rem' }}>
+                      Welcome to Softkhlome! We are committed to protecting your privacy and ensuring the security of your personal information.
+                      This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit our website,
+                      use our services, or interact with us.
+                    </p>
+                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, margin: 0 }}>
+                      By using our services, you agree to the collection and use of information in accordance with this policy.
+                      If you do not agree with our policies and practices, please do not use our services.
+                    </p>
+                  </div>
                 </div>
-              </div>
 
               {/* Information We Collect */}
               <div className="card shadow-sm mb-4 policy-animate">
@@ -421,7 +424,7 @@ function Policy() {
               </div>
 
               {/* Contact Information */}
-              <div className="card shadow-sm mb-5">
+              <div id="privacy-contact" className="card shadow-sm mb-5">
                 <div className="card-body">
                   <h2 className="h4 card-title text-primary mb-3">Contact Us</h2>
                   <p className="card-text mb-3">
@@ -440,7 +443,7 @@ function Policy() {
 
                       <h6 className="text-secondary">Phone</h6>
                       <p className="mb-2">
-                        <a href="tel:+265886522243" style={{ color: 'var(--color-primary)' }}>
+                        <a href="tel:+265886522243" className="text-decoration-none">
                           +265 886 522 243
                         </a>
                       </p>
@@ -450,7 +453,7 @@ function Policy() {
                     </div>
                     <div className="col-md-6">
                       <h6 className="text-secondary">Address</h6>
-                      <address className="mb-0" style={{ color: 'var(--text-muted)' }}>
+                      <address className="mb-0" style={{ color: 'var(--bs-secondary-color)' }}>
                         Softkhlome<br />
                         26 Bunda Mitundu<br />
                         Lilongwe, Malawi
@@ -458,6 +461,7 @@ function Policy() {
                     </div>
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>

@@ -4,6 +4,9 @@ import { DATABASE_MASTERY } from './masteryDatabases.js'
 import { CS_MASTERY } from './masteryCS.js'
 import { LITERACY_MASTERY } from './masteryLiteracy.js'
 import { expandCourseModulesToMinimum } from './curriculumExpander60.js'
+import { organizeCourseIntoChapters } from './courseChapterEngine.js'
+import { FOUNDATIONAL_EN_PATCHES } from './foundationalEnglishPatches.js'
+import { buildBeginnerGuideAndDiagram } from './beginnerExplainerEngine.js'
 import { TOPICS_60_PROGRAMMING } from './topics60Programming.js'
 import { TOPICS_60_WEBDEV } from './topics60WebDev.js'
 import { TOPICS_60_DATABASES } from './topics60Databases.js'
@@ -177,7 +180,10 @@ export function enrichAllCourses(rawCourses) {
     // Expand every course cleanly to at least 60 progressive modules using curated domain packs
     const courseTopicPack = ALL_TOPIC_PACKS_60[course.slug] || []
     const expandedModules = expandCourseModulesToMinimum(course, normalizedModules, courseTopicPack, 60)
-    const expandedAddedCount = Math.max(0, expandedModules.length - normalizedModules.length)
+
+    // Group modules into progressive beginner-to-senior Chapters & ensure Section 1 starts from zero
+    const chapterOrganizedModules = organizeCourseIntoChapters(course, expandedModules)
+    const expandedAddedCount = Math.max(0, chapterOrganizedModules.length - normalizedModules.length)
 
     const addedHours = addedLessonCount * 2 + Math.round(expandedAddedCount * 0.4)
     const expertPillars = Array.isArray(mastery.expertPillars) ? mastery.expertPillars : []
@@ -185,7 +191,7 @@ export function enrichAllCourses(rawCourses) {
     return {
       ...course,
       estimatedHours: course.estimatedHours + addedHours,
-      modules: expandedModules,
+      modules: chapterOrganizedModules,
       en: mastery.en || null,
       expertPillars
     }
@@ -249,88 +255,134 @@ export function localizeCourse(course, language = 'ny') {
 
 export function localizeLesson(lesson, language = 'ny', course = null) {
   if (!lesson) return null
-  if (language !== 'en') return lesson
 
+  if (language !== 'en') {
+    const beginnerGuide = buildBeginnerGuideAndDiagram(lesson, course, 'ny')
+    return {
+      ...lesson,
+      beginnerGuide
+    }
+  }
+
+  const patch = (course?.slug && FOUNDATIONAL_EN_PATCHES[`${course.slug}/${lesson.slug}`]) || null
   const enCourse = course?.en || {}
   const termsSummary = (lesson.terminology || [])
     .slice(0, 3)
     .map((t) => `${t.term} (${t.english})`)
     .join(', ')
 
-  const englishFallbackIntro =
+  const resolvedTitle = patch?.titleEn || lesson.titleEn || lesson.title
+  const resolvedIntro =
+    patch?.introEn ||
     lesson.introEn ||
-    `${lesson.titleEn || lesson.title}: Master ${enCourse.title || course?.title || 'this topic'} concepts with practical runnable code, structured syntax rules, and production engineering context.${termsSummary ? ` Key concepts covered: ${termsSummary}.` : ''}`
+    `${resolvedTitle}: Understand ${enCourse.title || course?.title || 'this topic'} step by step with plain explanations, runnable examples, and clear checks.${termsSummary ? ` Key ideas: ${termsSummary}.` : ''}`
 
-  const localizedSections = (lesson.explanationSections || []).map((sec) => ({
-    ...sec,
-    heading: sec.headingEn || sec.heading,
-    body: sec.bodyEn || sec.body,
-    hasChichewaParallelNote: !sec.bodyEn
-  }))
+  const localizedSections = (lesson.explanationSections || []).map((sec, idx) => {
+    const pSec = patch?.explanationSectionsEn?.[idx]
+    const heading = pSec?.headingEn || sec.headingEn || sec.heading
+    const body = pSec?.bodyEn || sec.bodyEn || sec.body
+    return {
+      ...sec,
+      heading,
+      body,
+      hasChichewaParallelNote: !(pSec?.bodyEn || sec.bodyEn)
+    }
+  })
 
   const localizedObjectives =
-    lesson.objectivesEn && lesson.objectivesEn.length > 0
+    patch?.objectivesEn?.length > 0
+      ? patch.objectivesEn
+      : lesson.objectivesEn && lesson.objectivesEn.length > 0
       ? lesson.objectivesEn
       : lesson.terminology?.length > 0
-      ? lesson.terminology.map((t) => `Understand and apply ${t.term} (${t.english}) cleanly in code.`)
+      ? lesson.terminology.map((t) => `Understand and apply ${t.term} (${t.english}) clearly in practice.`)
       : enCourse.objectives?.slice(0, 3) || lesson.objectives
 
-  const localizedLineByLine = (lesson.lineByLine || []).map((item) => ({
-    ...item,
-    meaning: item.meaningEn || item.meaning
-  }))
+  const localizedLineByLine = (lesson.lineByLine || []).map((item, idx) => {
+    const pLine = patch?.lineByLineEn?.[idx]
+    const pMeaning = typeof pLine === 'string' ? pLine : pLine?.meaningEn
+    return {
+      ...item,
+      meaning: pMeaning || item.meaningEn || item.meaning
+    }
+  })
 
   const localizedPracticalDemo = lesson.practicalDemo
     ? {
         ...lesson.practicalDemo,
-        scenarioTitle: lesson.practicalDemo.scenarioTitleEn || lesson.practicalDemo.scenarioTitle,
-        steps: lesson.practicalDemo.stepsEn || lesson.practicalDemo.steps
+        scenarioTitle:
+          patch?.practicalDemoEn?.scenarioTitleEn ||
+          lesson.practicalDemo.scenarioTitleEn ||
+          lesson.practicalDemo.scenarioTitle,
+        steps:
+          patch?.practicalDemoEn?.stepsEn ||
+          lesson.practicalDemo.stepsEn ||
+          lesson.practicalDemo.steps
       }
     : undefined
 
-  const localizedTroubleshooting = (lesson.troubleshooting || []).map((tr) => ({
-    ...tr,
-    symptom: tr.symptomEn || tr.symptom,
-    cause: tr.causeEn || tr.cause,
-    fix: tr.fixEn || tr.fix
-  }))
+  const localizedTroubleshooting = (lesson.troubleshooting || []).map((tr, idx) => {
+    const pTr = patch?.troubleshootingEn?.[idx]
+    return {
+      ...tr,
+      symptom: pTr?.symptomEn || tr.symptomEn || tr.symptom,
+      cause: pTr?.causeEn || tr.causeEn || tr.cause,
+      fix: pTr?.fixEn || tr.fixEn || tr.fix
+    }
+  })
 
-  const localizedExercises = (lesson.exercises || []).map((ex) => ({
-    ...ex,
-    prompt: ex.promptEn || ex.prompt
-  }))
+  const localizedExercises = (lesson.exercises || []).map((ex, idx) => {
+    const pEx = patch?.exercisesEn?.[idx]
+    const pPrompt = typeof pEx === 'string' ? pEx : pEx?.promptEn
+    return {
+      ...ex,
+      prompt: pPrompt || ex.promptEn || ex.prompt
+    }
+  })
 
-  const localizedQuiz = (lesson.quiz || []).map((q) => ({
-    ...q,
-    question: q.questionEn || q.question,
-    options: q.optionsEn || q.options,
-    explanation: q.explanationEn || q.explanation
-  }))
+  const localizedQuiz = (lesson.quiz || []).map((q, idx) => {
+    const pQ = patch?.quizEn?.[idx]
+    return {
+      ...q,
+      question: pQ?.questionEn || q.questionEn || q.question,
+      options: pQ?.optionsEn || q.optionsEn || q.options,
+      explanation: pQ?.explanationEn || q.explanationEn || q.explanation
+    }
+  })
 
   const localizedAssessment = lesson.assessment
     ? {
         ...lesson.assessment,
-        title: lesson.assessment.titleEn || lesson.assessment.title,
-        prompt: lesson.assessment.promptEn || lesson.assessment.prompt,
-        passingCriteria: lesson.assessment.passingCriteriaEn || lesson.assessment.passingCriteria
+        title: patch?.assessmentEn?.titleEn || lesson.assessment.titleEn || lesson.assessment.title,
+        prompt: patch?.assessmentEn?.promptEn || lesson.assessment.promptEn || lesson.assessment.prompt,
+        passingCriteria:
+          patch?.assessmentEn?.passingCriteriaEn ||
+          lesson.assessment.passingCriteriaEn ||
+          lesson.assessment.passingCriteria
       }
     : undefined
 
-  return {
+  const localizedLesson = {
     ...lesson,
-    title: lesson.titleEn || lesson.title,
-    introduction: englishFallbackIntro,
+    title: resolvedTitle,
+    titleEn: resolvedTitle,
+    introduction: resolvedIntro,
     objectives: localizedObjectives,
-    prerequisites: lesson.prerequisitesEn || lesson.prerequisites,
+    prerequisites: patch?.prerequisitesEn || lesson.prerequisitesEn || lesson.prerequisites,
     explanationSections: localizedSections,
-    syntaxNotes: lesson.syntaxNotesEn || lesson.syntaxNotes,
+    syntaxNotes: patch?.syntaxNotesEn || lesson.syntaxNotesEn || lesson.syntaxNotes,
     lineByLine: localizedLineByLine,
     ...(localizedPracticalDemo ? { practicalDemo: localizedPracticalDemo } : {}),
-    commonMistakes: lesson.commonMistakesEn || lesson.commonMistakes,
+    commonMistakes: patch?.commonMistakesEn || lesson.commonMistakesEn || lesson.commonMistakes,
     troubleshooting: localizedTroubleshooting,
     exercises: localizedExercises,
     quiz: localizedQuiz,
     ...(localizedAssessment ? { assessment: localizedAssessment } : {}),
-    isFoundationalBilingualFallback: !lesson.introEn
+    isFoundationalBilingualFallback: !(patch?.introEn || lesson.introEn)
+  }
+
+  return {
+    ...localizedLesson,
+    beginnerGuide: buildBeginnerGuideAndDiagram(localizedLesson, course, 'en')
   }
 }

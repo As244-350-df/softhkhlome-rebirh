@@ -57,7 +57,11 @@ export function getAllCourseLessons(course) {
       moduleRoute: `/learn/${course.slug}/module/${mod.id}`,
       moduleTitle: mod.title,
       moduleTitleEn: mod.titleEn,
-      moduleTier: mod.tier
+      moduleTier: mod.tier,
+      sectionId: mod.sectionId || '',
+      sectionOrder: mod.sectionOrder || 1,
+      sectionTitle: mod.sectionTitle || '',
+      sectionTitleEn: mod.sectionTitleEn || mod.sectionTitle || ''
     }))
   )
 }

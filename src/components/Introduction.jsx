@@ -84,7 +84,7 @@ function Introduction() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Image Carousel */}
+      {/* Background Image Carousel (Preserved Signature Homepage Hero) */}
       <div className="hero-carousel-layer" aria-hidden="true">
         <AnimatePresence mode="sync">
           <motion.img
@@ -101,7 +101,7 @@ function Introduction() {
         </AnimatePresence>
       </div>
 
-      {/* Signature Royal Blue Gradient Scrim */}
+      {/* Electric Cobalt / Deep Obsidian Gradient Scrim */}
       <div className="hero-gradient-overlay" aria-hidden="true" />
 
       <div className="navbar-intro-cont">
@@ -117,20 +117,16 @@ function Introduction() {
                 >
                   <motion.p
                     variants={itemVariants}
-                    className="mb-3"
-                    style={{
-                      color: '#ff9e44',
-                      fontFamily: 'Manrope, sans-serif',
-                      fontSize: '0.88rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.06em'
-                    }}
+                    className="hero-kicker d-inline-flex align-items-center justify-content-center gap-2 mb-3"
                   >
-                    Web Development Company · Lilongwe, Malawi · {HERO_SLIDES[currentSlide].caption}
+                    <span className="hero-status-dot" aria-hidden="true" />
+                    <span>
+                      Web Development Company · Lilongwe, Malawi · {HERO_SLIDES[currentSlide].caption}
+                    </span>
                   </motion.p>
 
                   <motion.h1 variants={itemVariants} className="mb-4 text-white mx-auto" style={{ maxWidth: '18ch' }}>
-                    Custom <span className="highlight-orange">Web Development</span> &amp; Design in <span className="highlight-white">Malawi</span>.
+                    Custom Web Development &amp; Design in <span className="highlight-white">Malawi</span>.
                   </motion.h1>
 
                   <motion.p variants={itemVariants} className="lead mb-4">
@@ -143,7 +139,7 @@ function Introduction() {
                   >
                     <motion.a
                       href="#contact"
-                      className="btn btn-brand-accent btn-lg"
+                      className="btn btn-accent btn-lg"
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
                     >
@@ -173,9 +169,9 @@ function Introduction() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '50%',
-                        border: '1px solid rgba(255, 255, 255, 0.35)',
-                        backgroundColor: 'rgba(7, 23, 57, 0.45)',
-                        color: '#ffffff',
+                        border: '1px solid rgba(255, 255, 255, 0.38)',
+                        backgroundColor: 'rgba(6, 9, 19, 0.45)',
+                        color: '#FFFFFF',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -203,7 +199,7 @@ function Introduction() {
                               borderRadius: '999px',
                               border: 'none',
                               padding: 0,
-                              backgroundColor: isActive ? '#ff9e44' : 'rgba(255, 255, 255, 0.4)',
+                              backgroundColor: isActive ? 'var(--brand-accent)' : 'rgba(255, 255, 255, 0.42)',
                               cursor: 'pointer',
                               transition: 'width 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease'
                             }}
@@ -220,9 +216,9 @@ function Introduction() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '50%',
-                        border: '1px solid rgba(255, 255, 255, 0.35)',
-                        backgroundColor: 'rgba(7, 23, 57, 0.45)',
-                        color: '#ffffff',
+                        border: '1px solid rgba(255, 255, 255, 0.38)',
+                        backgroundColor: 'rgba(6, 9, 19, 0.45)',
+                        color: '#FFFFFF',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',

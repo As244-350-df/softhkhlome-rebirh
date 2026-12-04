@@ -85,15 +85,9 @@ function About() {
       
       <NavBar pageName={pageName} />
       
-      <div style={{ background: 'var(--bg-canvas)' }}>
+      <div style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         {/* Hero Section */}
-        <section
-          className="pt-5 pb-0 overflow-hidden"
-          style={{
-            background: 'linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-canvas) 100%)',
-            borderBottom: '1px solid var(--border-subtle)'
-          }}
-        >
+        <section className="sk-page-hero pt-5 pb-0 overflow-hidden">
           <div className="container pt-4" style={{ maxWidth: '1120px' }}>
             <div className="row align-items-end g-4 g-lg-5">
               <div className="col-lg-6 pb-4 pb-lg-5 mb-lg-3">
@@ -111,7 +105,6 @@ function About() {
 
                 <motion.p
                   className="lead mb-4"
-                  style={{ color: 'var(--text-muted)' }}
                   initial="hidden"
                   animate="visible"
                   variants={fadeInUp}
@@ -126,7 +119,7 @@ function About() {
                   variants={fadeInUp}
                   custom={2}
                 >
-                  <a href="#contact" className="btn btn-brand-accent btn-lg">
+                  <a href="#contact" className="btn btn-accent btn-lg">
                     <span>Collaborate With Us</span>
                     <i className="bi bi-arrow-right"></i>
                   </a>
@@ -159,34 +152,29 @@ function About() {
         </section>
 
         {/* Origin and About Section */}
-        <section className="py-5" style={{ background: 'var(--bg-canvas)' }}>
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
           <div className="container py-3">
             <div className="row g-4 justify-content-center">
               <div className="col-lg-6">
-                <motion.div 
-                  className="card surface-card h-100 overflow-hidden"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                <motion.div
+                  className="card h-100 overflow-hidden"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -4 }}
                 >
-                  <div 
+                  <div
                     className="p-3 px-4 d-flex align-items-center gap-2"
-                    style={{ backgroundColor: 'var(--bg-surface-elevated)', borderBottom: '1px solid var(--border-subtle)' }}
+                    style={{ backgroundColor: 'var(--bg-surface-soft)', borderBottom: '1px solid var(--bs-border-color)' }}
                   >
-                    <i className="bi bi-lightbulb" style={{ color: 'var(--color-primary)', fontSize: '1.2rem' }}></i>
-                    <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                    <i className="bi bi-lightbulb" style={{ color: 'var(--bs-link-color)', fontSize: '1.2rem' }}></i>
+                    <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: 'var(--bs-body-color)' }}>
                       Our Origin
                     </h4>
                   </div>
                   <div className="card-body p-4">
-                    <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
+                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
                       Softkhlome was founded in 2024 by <strong>Brian Kamwera</strong>. What began as a personal showcase of web engineering capabilities quickly evolved into a full-scale digital studio. Passionate about software architecture and modern UI standards, Brian created Softkhlome to bring world-class responsive development to businesses and individuals throughout Malawi.
                     </p>
                   </div>
@@ -194,30 +182,25 @@ function About() {
               </div>
 
               <div className="col-lg-6">
-                <motion.div 
-                  className="card surface-card h-100 overflow-hidden"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                <motion.div
+                  className="card h-100 overflow-hidden"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -4 }}
                 >
-                  <div 
+                  <div
                     className="p-3 px-4 d-flex align-items-center gap-2"
-                    style={{ backgroundColor: 'var(--bg-surface-elevated)', borderBottom: '1px solid var(--border-subtle)' }}
+                    style={{ backgroundColor: 'var(--bg-surface-soft)', borderBottom: '1px solid var(--bs-border-color)' }}
                   >
-                    <i className="bi bi-shield-check" style={{ color: 'var(--color-accent)', fontSize: '1.2rem' }}></i>
-                    <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                    <i className="bi bi-shield-check" style={{ color: 'var(--bs-link-color)', fontSize: '1.2rem' }}></i>
+                    <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.1rem', color: 'var(--bs-body-color)' }}>
                       What We Stand For
                     </h4>
                   </div>
                   <div className="card-body p-4">
-                    <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
+                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
                       Operating with a client-first philosophy, we view every project as a strategic partnership. Our core pillars—innovation, quality, and transparent communication—ensure that every web application, UI design, and technical consultation produces tangible, long-term business value.
                     </p>
                   </div>
@@ -227,51 +210,46 @@ function About() {
           </div>
         </section>
 
-        {/* Mission Section */}
-        <section className="py-5" style={{ background: 'var(--bg-surface)' }}>
-          <div className="container py-3">
+        {/* Mission Section (#004CF6 Electric Cobalt Showcase Band) */}
+        <section className="sk-cobalt-band py-5">
+          <div className="container py-3" style={{ maxWidth: '1120px' }}>
             <div className="row justify-content-center text-center mb-5">
               <div className="col-12 col-lg-8">
                 <span className="section-kicker">Guiding Purpose</span>
-                <h2 className="section-title">Our Mission & Principles</h2>
+                <h2 className="section-title">Our Mission &amp; Principles</h2>
                 <p className="section-subtitle">What guides our engineering and client collaboration every single day.</p>
               </div>
             </div>
 
             <div className="row g-4 align-items-center justify-content-center">
               <div className="col-lg-6">
-                <motion.div 
-                  className="card surface-card p-4 p-md-5 h-100"
-                  style={{
-                    backgroundColor: 'var(--bg-canvas)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                <motion.div
+                  className="card p-4 p-md-5 h-100"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
                 >
-                  <div className="mb-3 d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'rgba(var(--color-primary-rgb), 0.12)', color: 'var(--color-primary)' }}>
+                  <div className="mb-3 d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)', color: 'var(--bs-link-color)' }}>
                     <i className="bi bi-bullseye fs-3"></i>
                   </div>
-                  <h4 style={{ fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.75rem' }}>
+                  <h4 style={{ fontWeight: 700, color: 'var(--bs-body-color)', marginBottom: '0.75rem' }}>
                     Empowering African Brands
                   </h4>
-                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1rem' }}>
+                  <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1rem' }}>
                     Our mission is to empower businesses and individuals through innovative web solutions that drive growth, enhance user experiences, and foster digital transformation. We are committed to delivering high-quality, scalable applications.
                   </p>
-                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
+                  <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
                     Our core values of integrity, innovation, and client partnership guide every milestone.
                   </p>
                 </motion.div>
               </div>
               <div className="col-lg-6">
-                <motion.img 
-                  src={webDevImg} 
-                  alt="Web Development Mission" 
-                  className="img-fluid rounded-4 shadow-lg" 
-                  loading="lazy" 
+                <motion.img
+                  src={webDevImg}
+                  alt="Web Development Mission"
+                  className="img-fluid rounded-4 shadow-lg"
+                  loading="lazy"
                   style={{ width: '100%', maxHeight: '360px', objectFit: 'cover' }}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -284,7 +262,7 @@ function About() {
         </section>
 
         {/* Team Section */}
-        <section className="py-5" style={{ background: 'var(--bg-canvas)' }}>
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)', borderTop: '1px solid var(--bs-border-color)' }}>
           <div className="container py-3">
             <div className="row justify-content-center text-center mb-5">
               <div className="col-12 col-lg-8">
@@ -296,13 +274,8 @@ function About() {
 
             <div className="row g-4 align-items-center justify-content-center">
               <div className="col-lg-5">
-                <motion.div 
-                  className="card surface-card overflow-hidden"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                <motion.div
+                  className="card overflow-hidden"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -315,45 +288,40 @@ function About() {
                     style={{ height: '380px', objectFit: 'cover', objectPosition: 'center top' }}
                     loading="lazy"
                   />
-                  <div className="p-3 text-center" style={{ backgroundColor: 'var(--bg-surface-elevated)' }}>
-                    <h5 style={{ margin: 0, fontWeight: 700, color: 'var(--text-main)' }}>Brian Kamwera</h5>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: 'var(--color-primary)' }}>Founder & Lead Developer</p>
+                  <div className="p-3 text-center" style={{ backgroundColor: 'var(--bg-surface-soft)', borderTop: '1px solid var(--bs-border-color)' }}>
+                    <h5 style={{ margin: 0, fontWeight: 700, color: 'var(--bs-body-color)' }}>Brian Kamwera</h5>
+                    <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: 'var(--bs-link-color)' }}>Founder &amp; Lead Developer</p>
                   </div>
                 </motion.div>
               </div>
 
               <div className="col-lg-7">
-                <motion.div 
-                  className="card surface-card p-4 p-md-5 h-100"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                <motion.div
+                  className="card p-4 p-md-5 h-100"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                  <h4 style={{ fontWeight: 700, color: 'var(--text-main)', marginBottom: '1rem' }}>
+                  <h4 style={{ fontWeight: 700, color: 'var(--bs-body-color)', marginBottom: '1rem' }}>
                     A Dedicated Independent Practice
                   </h4>
-                  <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1.5rem' }}>
+                  <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1.5rem' }}>
                     Softkhlome operates with agile focus. When you work with us, you communicate directly with the engineer building your product—no lost requirements in account manager layers. As we expand, we are bringing on top regional talent to scale enterprise engagements.
                   </p>
 
-                  <div className="row g-0 pt-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                  <div className="row g-0 pt-3" style={{ borderTop: '1px solid var(--bs-border-color)' }}>
                     <div className="col-6">
-                      <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--color-primary)', fontFamily: 'Manrope, sans-serif' }}>
+                      <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--bs-link-color)', fontFamily: 'Manrope, sans-serif' }}>
                         50+
                       </span>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>Projects Completed</p>
+                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>Projects Completed</p>
                     </div>
                     <div className="col-6">
-                      <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--color-accent)', fontFamily: 'Manrope, sans-serif' }}>
+                      <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--bs-body-color)', fontFamily: 'Manrope, sans-serif' }}>
                         100%
                       </span>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>Client Satisfaction</p>
+                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>Client Satisfaction</p>
                     </div>
                   </div>
                 </motion.div>
@@ -363,8 +331,8 @@ function About() {
         </section>
 
         <Experience pageName={pageName} />
-        
-        <section className="py-5" style={{ background: 'var(--bg-surface)' }}>
+
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
           <ProfileProjects />
         </section>
         

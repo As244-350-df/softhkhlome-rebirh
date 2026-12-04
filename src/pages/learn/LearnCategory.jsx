@@ -83,13 +83,7 @@ function LearnCategory({ categorySlug }) {
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
         <AcademyNavigator activeCategorySlug={categorySlug} />
-        <section
-          className="py-5"
-          style={{
-            backgroundColor: 'var(--bg-surface-alt)',
-            borderBottom: '1px solid var(--border-subtle)'
-          }}
-        >
+        <section className="sk-page-hero py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
               <AcademyBreadcrumbs
@@ -104,7 +98,7 @@ function LearnCategory({ categorySlug }) {
 
             <div className="row g-4 align-items-center">
               <div className="col-lg-8">
-                <span className="section-kicker-orange">{category.title}</span>
+                <span className="section-kicker">{category.title}</span>
                 <h1 className="section-title mb-2">
                   {language === 'en' ? category.displayTitle : category.chichewaTitle}
                 </h1>
@@ -112,24 +106,31 @@ function LearnCategory({ categorySlug }) {
                   {language === 'en' ? category.displayDescription : category.description}
                 </p>
                 <div
-                  className="p-3 rounded-3 mb-3"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: '0.9rem',
-                    color: 'var(--text-main)'
-                  }}
+                  className="hero-surface-box p-3 rounded-3 mb-4"
+                  style={{ fontSize: '0.9rem' }}
                 >
-                  <strong style={{ color: 'var(--color-primary)' }}>
+                  <strong style={{ color: 'var(--bs-link-color)' }}>
                     {language === 'en' ? 'Recommended Path: ' : 'Njira Yoyenera Yophunzirira: '}
                   </strong>
-                  {language === 'en' ? category.displayPathSummary : category.learningPathSummary}
+                  <span>
+                    {language === 'en' ? category.displayPathSummary : category.learningPathSummary}
+                  </span>
+                </div>
+                <div className="d-flex flex-wrap gap-2">
+                  <a href="#track-courses" className="btn btn-accent">
+                    <span>{language === 'en' ? 'Explore Track Courses' : 'Onani Maphunziro'}</span>
+                    <i className="bi bi-arrow-down-right"></i>
+                  </a>
+                  <Link to="/learn" className="btn btn-brand-outline-light">
+                    <i className="bi bi-grid"></i>
+                    <span>{language === 'en' ? 'All Tracks' : 'Magulu Onse'}</span>
+                  </Link>
                 </div>
               </div>
 
               {categorySlug === 'computer-science' && (
                 <div className="col-lg-4">
-                  <div className="rounded-3 overflow-hidden" style={{ border: '1px solid var(--border-subtle)' }}>
+                  <div className="rounded-3 overflow-hidden" style={{ border: '1px solid rgba(255, 255, 255, 0.22)' }}>
                     <img
                       src={csImage}
                       alt="Computer architecture, Linux, databases, and networks diagram"
@@ -144,7 +145,7 @@ function LearnCategory({ categorySlug }) {
         </section>
 
         {/* Recommended Order & Course Cards */}
-        <section className="py-5">
+        <section id="track-courses" className="py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="row g-3 align-items-center justify-content-between mb-4">
               <div className="col-md-7">

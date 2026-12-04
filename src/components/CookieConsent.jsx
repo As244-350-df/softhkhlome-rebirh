@@ -203,7 +203,7 @@ function CookieConsent() {
               {showDetails ? (
                 <button
                   type="button"
-                  className="btn btn-brand-primary btn-sm"
+                  className="btn btn-primary btn-sm"
                   onClick={() => saveConsent({ analytics: analyticsEnabled, marketing: marketingEnabled })}
                   style={{ fontSize: '0.82rem', padding: '0.45rem 0.95rem', minHeight: '36px' }}
                 >
@@ -212,7 +212,7 @@ function CookieConsent() {
               ) : (
                 <button
                   type="button"
-                  className="btn btn-brand-accent btn-sm"
+                  className="btn btn-accent btn-sm"
                   onClick={() => saveConsent({ analytics: true, marketing: true })}
                   style={{ fontSize: '0.82rem', padding: '0.45rem 0.95rem', minHeight: '36px' }}
                 >

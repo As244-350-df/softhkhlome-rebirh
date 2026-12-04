@@ -124,19 +124,19 @@ function Footer() {
             <h6 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
               Contact Studio
             </h6>
-            <div className="d-flex flex-column gap-3" style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.82)' }}>
+            <div className="d-flex flex-column gap-3" style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.84)' }}>
               <div className="d-flex align-items-start gap-2">
-                <i className="bi bi-geo-alt" style={{ color: '#ff9233', marginTop: '3px', fontSize: '1rem', flexShrink: 0 }}></i>
+                <i className="bi bi-geo-alt" style={{ color: '#4D82FF', marginTop: '3px', fontSize: '1rem', flexShrink: 0 }}></i>
                 <span>26 Bunda Mitundu, Lilongwe, Malawi</span>
               </div>
               <div className="d-flex align-items-center gap-2">
-                <i className="bi bi-envelope" style={{ color: '#ff9233', fontSize: '1rem', flexShrink: 0 }}></i>
+                <i className="bi bi-envelope" style={{ color: '#4D82FF', fontSize: '1rem', flexShrink: 0 }}></i>
                 <a href="mailto:softkhlome@gmail.com" className="footer-contact-link text-break">
                   softkhlome@gmail.com
                 </a>
               </div>
               <div className="d-flex align-items-center gap-2">
-                <i className="bi bi-telephone" style={{ color: '#ff9233', fontSize: '1rem', flexShrink: 0 }}></i>
+                <i className="bi bi-telephone" style={{ color: '#4D82FF', fontSize: '1rem', flexShrink: 0 }}></i>
                 <a href="tel:+265886522243" className="footer-contact-link tabular-nums">
                   +265 886 522 243
                 </a>
@@ -145,7 +145,7 @@ function Footer() {
                 <Link
                   to="/developer"
                   className="d-inline-flex align-items-center gap-1"
-                  style={{ color: '#ff9233', fontWeight: 600, fontSize: '0.86rem' }}
+                  style={{ color: '#FFFFFF', fontWeight: 600, fontSize: '0.86rem' }}
                 >
                   <span>Meet Lead Developer</span>
                   <i className="bi bi-arrow-right"></i>

@@ -36,10 +36,8 @@ function Points() {
   return (
     <div className="container points">
       <div
-        className="card surface-card overflow-hidden"
+        className="card overflow-hidden"
         style={{
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
           borderRadius: '18px',
           boxShadow: 'var(--shadow-md)'
         }}
@@ -50,7 +48,7 @@ function Points() {
               className="col-md-4"
               key={i}
               style={{
-                borderRight: i < points.length - 1 ? '1px solid var(--border-subtle)' : 'none'
+                borderRight: i < points.length - 1 ? '1px solid var(--bs-border-color)' : 'none'
               }}
             >
               <motion.div
@@ -68,18 +66,18 @@ function Points() {
                       width: '40px',
                       height: '40px',
                       borderRadius: '10px',
-                      backgroundColor: i === 1 ? 'rgba(var(--color-accent-rgb), 0.12)' : 'rgba(var(--color-primary-rgb), 0.1)',
-                      color: i === 1 ? 'var(--color-accent)' : 'var(--color-primary)',
+                      backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)',
+                      color: 'var(--bs-link-color)',
                       fontSize: '1.2rem'
                     }}
                   >
                     <i className={`bi ${pt.icon}`}></i>
                   </div>
-                  <h5 style={{ fontWeight: 700, fontSize: '1.05rem', margin: 0, color: 'var(--text-main)' }}>
+                  <h5 style={{ fontWeight: 700, fontSize: '1.05rem', margin: 0, color: 'var(--bs-body-color)' }}>
                     {pt.title}
                   </h5>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--bs-secondary-color)', lineHeight: 1.55 }}>
                   {pt.desc}
                 </p>
               </motion.div>

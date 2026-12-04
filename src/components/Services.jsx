@@ -19,7 +19,7 @@ function Services() {
   })
 
   return (
-    <section className="py-5" id="services" style={{ background: 'var(--bg-canvas)' }}>
+    <section className="py-5" id="services" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
       <div className="container py-4" style={{ maxWidth: '1120px' }}>
         {/* Section Header */}
         <div className="row justify-content-center">
@@ -85,12 +85,7 @@ function Services() {
                 key={service.name}
               >
                 <motion.div
-                  className="card surface-card h-100 overflow-hidden"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '18px'
-                  }}
+                  className="card h-100 overflow-hidden"
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -120,26 +115,26 @@ function Services() {
                               fontFamily: 'Manrope, sans-serif',
                               fontWeight: 700,
                               fontSize: '0.82rem',
-                              color: 'var(--color-primary)'
+                              color: 'var(--bs-link-color)'
                             }}
                           >
                             0{originalIndex + 1}. Capability
                           </span>
-                          <i className={`${service.icon}`} style={{ color: 'var(--color-accent)', fontSize: '1.15rem' }}></i>
+                          <i className={`${service.icon}`} style={{ color: 'var(--bs-link-color)', fontSize: '1.15rem' }}></i>
                         </div>
 
-                        <h3 style={{ fontWeight: 800, fontSize: isMarquee ? '1.5rem' : '1.25rem', marginBottom: '0.6rem', color: 'var(--text-main)' }}>
+                        <h3 style={{ fontWeight: 800, fontSize: isMarquee ? '1.5rem' : '1.25rem', marginBottom: '0.6rem', color: 'var(--bs-body-color)' }}>
                           {service.name}
                         </h3>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                        <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                           {service.description}
                         </p>
 
                         <div className="row g-2 mb-3">
                           {deliverables.map((item, dIdx) => (
                             <div key={dIdx} className="col-sm-6">
-                              <div className="d-flex align-items-center gap-2" style={{ fontSize: '0.86rem', color: 'var(--text-main)' }}>
-                                <i className="bi bi-check2" style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '1rem' }}></i>
+                              <div className="d-flex align-items-center gap-2" style={{ fontSize: '0.86rem', color: 'var(--bs-body-color)' }}>
+                                <i className="bi bi-check2" style={{ color: 'var(--bs-link-color)', fontWeight: 700, fontSize: '1rem' }}></i>
                                 <span>{item}</span>
                               </div>
                             </div>
@@ -151,20 +146,20 @@ function Services() {
                       <div
                         className="px-4 py-3 d-flex align-items-center justify-content-between gap-3 flex-wrap"
                         style={{
-                          borderTop: '1px solid var(--border-subtle)',
+                          borderTop: '1px solid var(--bs-border-color)',
                           backgroundColor: 'var(--bg-surface-soft)'
                         }}
                       >
                         <div>
-                          <span style={{ fontSize: '0.76rem', color: 'var(--text-subtle)', display: 'block' }}>
+                          <span style={{ fontSize: '0.76rem', color: 'var(--bs-secondary-color)', display: 'block' }}>
                             Estimated Investment · per {service.unit.toLowerCase()}
                           </span>
-                          <span className="price-number" style={{ fontWeight: 800, color: 'var(--color-primary)', fontSize: '1rem' }}>
+                          <span className="price-number" style={{ fontWeight: 800, color: 'var(--bs-link-color)', fontSize: '1rem' }}>
                             {service.priceRange}
                           </span>
                         </div>
 
-                        <a href="#contact" className="btn btn-brand-primary btn-sm">
+                        <a href="#contact" className="btn btn-primary btn-sm">
                           <span>Discuss Project</span>
                           <i className="bi bi-arrow-right"></i>
                         </a>

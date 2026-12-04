@@ -3,23 +3,23 @@ import { createLesson } from './curriculumSchema.js'
 const CHICHEWA_TIER_META = {
   Beginner: {
     prefix: 'Oyamba',
-    toneNy: 'maziko oyambira ndi kagwiritsidwe ntchito koyenera',
-    toneEn: 'foundational concepts and clean everyday syntax'
+    toneNy: 'maziko oyambira ofotokozedwa m’mawu osavuta',
+    toneEn: 'foundational concepts explained step by step from scratch'
   },
   Intermediate: {
     prefix: 'Apakati',
-    toneNy: 'zomangamanga zolimba ndi ntchito za tsiku ndi tsiku',
-    toneEn: 'structured application engineering patterns'
+    toneNy: 'njira zomangira mapulogalamu ogwira ntchito tsiku ndi tsiku',
+    toneEn: 'practical building blocks for real everyday software'
   },
   Advanced: {
     prefix: 'Apamwamba',
-    toneNy: 'kuya kwa makina, liwiro, ndi kasamalidwe ka zolakwika',
-    toneEn: 'internal mechanics, performance optimization, and edge-case safety'
+    toneNy: 'mmene makina amagwirira ntchito mkati ndi kupewa zolakwika zovuta',
+    toneEn: 'deeper mechanics, speed tuning, and safe edge-case handling'
   },
   Professional: {
     prefix: 'Ukadaulo',
-    toneNy: 'kapangidwe ka machitidwe akulu ndi njira za akatswiri apamwamba',
-    toneEn: 'production-grade architecture, scalability, and staff-level reliability'
+    toneNy: 'njira za akatswiri zomanga mapulogalamu akuluakulu odalirika',
+    toneEn: 'senior engineering standards for reliability, scale, and security'
   }
 }
 
@@ -34,13 +34,13 @@ function makeDefaultCodeForSandbox(sandboxType, topicTitle, syntaxPattern, keyTe
         code: `# ${safeLabel}
 topic = "${safeTerm}"
 syntax_rule = "${safeSyntax}"
-steps = ["Understand concept", "Write clean code", "Verify edge cases"]
+steps = ["Understand what it means", "Try a small example", "Test tricky cases"]
 
-print(f"Module Focus: {topic}")
-print(f"Pattern: {syntax_rule}")
+print(f"Topic: {topic}")
+print(f"Key Syntax: {syntax_rule}")
 for idx, step in enumerate(steps, 1):
     print(f"  {idx}. {step}")`,
-        output: `Module Focus: ${safeTerm}\nPattern: ${safeSyntax}\n  1. Understand concept\n  2. Write clean code\n  3. Verify edge cases`
+        output: `Topic: ${safeTerm}\nKey Syntax: ${safeSyntax}\n  1. Understand what it means\n  2. Try a small example\n  3. Test tricky cases`
       }
     case 'typescript':
       return {
@@ -57,10 +57,10 @@ const checkpoint: ModuleCheckpoint = {
   verified: true
 };
 
-console.log("Module:", checkpoint.topic);
+console.log("Topic:", checkpoint.topic);
 console.log("Pattern:", checkpoint.pattern);
-console.log("Production Check:", checkpoint.verified ? "PASS" : "REVIEW");`,
-        output: `Module: ${safeTerm}\nPattern: ${safeSyntax}\nProduction Check: PASS`
+console.log("Status:", checkpoint.verified ? "PASS" : "REVIEW");`,
+        output: `Topic: ${safeTerm}\nPattern: ${safeSyntax}\nStatus: PASS`
       }
     case 'c':
       return {
@@ -68,19 +68,19 @@ console.log("Production Check:", checkpoint.verified ? "PASS" : "REVIEW");`,
 int main() {
   int milestone = 1;
   int checksPassed = 3;
-  printf("C Systems Topic: ${safeTerm}\\n");
-  printf("Milestone %d checks passed: %d\\n", milestone, checksPassed);
+  printf("C Topic: ${safeTerm}\\n");
+  printf("Step %d checks passed: %d\\n", milestone, checksPassed);
   return 0;
 }`,
-        output: `C Systems Topic: ${safeTerm}\nMilestone 1 checks passed: 3`
+        output: `C Topic: ${safeTerm}\nStep 1 checks passed: 3`
       }
     case 'cpp':
       return {
         code: `int checksPassed = 4;
 int latencyMs = 2;
 cout << "C++ Topic: ${safeTerm}" << endl;
-cout << "Checks: " << checksPassed << " | Latency ms: " << latencyMs << endl;`,
-        output: `C++ Topic: ${safeTerm}\nChecks: 4 | Latency ms: 2`
+cout << "Checks: " << checksPassed << " | Time ms: " << latencyMs << endl;`,
+        output: `C++ Topic: ${safeTerm}\nChecks: 4 | Time ms: 2`
       }
     case 'java':
       return {
@@ -89,20 +89,20 @@ cout << "Checks: " << checksPassed << " | Latency ms: " << latencyMs << endl;`,
     String topic = "${safeTerm}";
     int checks = 3;
     System.out.println("Java Topic: " + topic);
-    System.out.println("Verified Checks: " + checks);
+    System.out.println("Passed Checks: " + checks);
   }
 }`,
-        output: `Java Topic: ${safeTerm}\nVerified Checks: 3`
+        output: `Java Topic: ${safeTerm}\nPassed Checks: 3`
       }
     case 'php':
       return {
         code: `<?php
 $topic = "${safeTerm}";
-$status = "Verified";
-echo "PHP 8 Module: " . $topic;
-echo "Runtime Status: " . $status;
+$status = "Ready";
+echo "PHP 8 Topic: " . $topic;
+echo "Status: " . $status;
 ?>`,
-        output: `PHP 8 Module: ${safeTerm}\nRuntime Status: Verified`
+        output: `PHP 8 Topic: ${safeTerm}\nStatus: Ready`
       }
     case 'sql':
       return {
@@ -122,14 +122,14 @@ ORDER BY mphambu DESC;`,
   border: 1px solid #cbd5e1;
   border-radius: 12px;
   background: #ffffff;
-  color: #0f172a;
+  color: #0b0f19;
 }
 .card h2 {
   margin: 0 0 8px;
-  color: #0d6efd;
+  color: #004cf6;
 }
 .btn {
-  background: #ff6b00;
+  background: #ff5a36;
   color: #ffffff;
   border: 0;
   padding: 10px 16px;
@@ -142,9 +142,9 @@ ORDER BY mphambu DESC;`,
     case 'bootstrap':
       return {
         code: `<section style="font-family: system-ui, sans-serif; padding: 16px; border: 1px solid #cbd5e1; border-radius: 10px; max-width: 520px;">
-  <h3 style="margin: 0 0 8px; color: #0d6efd;">${safeLabel}</h3>
+  <h3 style="margin: 0 0 8px; color: #004cf6;">${safeLabel}</h3>
   <p style="margin: 0 0 8px; color: #334155;">Key Pattern: <code>${safeSyntax}</code></p>
-  <button style="background: #ff6b00; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; font-weight: 600;">Inspect Component</button>
+  <button style="background: #ff5a36; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; font-weight: 600;">Inspect Preview</button>
 </section>`,
         output: `Rendered interactive UI preview for ${safeLabel}`
       }
@@ -154,7 +154,7 @@ ORDER BY mphambu DESC;`,
   const [count, setCount] = React.useState(1);
   return (
     <div style={{ fontFamily: 'system-ui, sans-serif', padding: 16, border: '1px solid #93c5fd', borderRadius: 10 }}>
-      <h3 style={{ margin: '0 0 6px', color: '#0d6efd' }}>${safeLabel}</h3>
+      <h3 style={{ margin: '0 0 6px', color: '#004cf6' }}>${safeLabel}</h3>
       <p style={{ margin: '0 0 10px' }}>Pattern: <code>${safeSyntax}</code></p>
       <button onClick={() => setCount(c => c + 1)}>Active Step: {count}</button>
     </div>
@@ -166,43 +166,57 @@ ReactDOM.createRoot(document.getElementById('root')).render(<ModulePreview />);`
     default:
       return {
         code: `// ${safeLabel}
-const moduleSummary = {
+const lessonSummary = {
   concept: "${safeTerm}",
-  syntax: "${safeSyntax}",
-  checks: ["Clarity", "Edge Cases", "Verification"]
+  pattern: "${safeSyntax}",
+  steps: ["Understand why", "Run small test", "Check edge cases"]
 };
 
-console.log("Concept:", moduleSummary.concept);
-console.log("Syntax:", moduleSummary.syntax);
-console.log("Checks:", moduleSummary.checks.join(" -> "));`,
-        output: `Concept: ${safeTerm}\nSyntax: ${safeSyntax}\nChecks: Clarity -> Edge Cases -> Verification`
+console.log("Concept:", lessonSummary.concept);
+console.log("Pattern:", lessonSummary.pattern);
+console.log("Steps:", lessonSummary.steps.join(" -> "));`,
+        output: `Concept: ${safeTerm}\nPattern: ${safeSyntax}\nSteps: Understand why -> Run small test -> Check edge cases`
       }
   }
 }
 
 function buildDeterministicQuiz(topicTitle, keyTerm, quizQ, quizCorrect, quizWrong1, quizWrong2, orderNum) {
-  const qText =
-    quizQ ||
-    `What is the primary engineering purpose of "${keyTerm || topicTitle}" in ${topicTitle}?`
-  const correct = quizCorrect || `Applying ${keyTerm || topicTitle} reliably with clear structure and edge-case validation`
-  const wrong1 = quizWrong1 || `Disabling error checking and hardcoding raw assumptions into production code`
-  const wrong2 = quizWrong2 || `Replacing modular architecture with a single unvalidated global script`
+  const term = keyTerm || topicTitle
+  const qTextEn = quizQ || `In simple terms, what is the main job of "${term}" in ${topicTitle}?`
+  const qTextNy = quizQ || `M’mawu osavuta, kodi ntchito yayikulu ya "${term}" mu ${topicTitle} ndi chiyani?`
+
+  const correctEn = quizCorrect || `Helping you apply ${term} clearly while keeping data safe from unexpected errors`
+  const correctNy = quizCorrect || `Kuthandiza kugwiritsa ntchito ${term} mwadongosolo ndi kupewa zolakwika za deta`
+
+  const wrong1En = quizWrong1 || `Turning off error checks so mistakes happen silently`
+  const wrong1Ny = quizWrong1 || `Kuletsa mayeso a zolakwika kuti pulogalamu isawonetse vuto`
+
+  const wrong2En = quizWrong2 || `Putting all unrelated code in one huge file without structure`
+  const wrong2Ny = quizWrong2 || `Kusanganiza zinthu zosagwirizana pamodzi popanda dongosolo`
 
   const pos = orderNum % 3
-  let options
-  if (pos === 0) options = [correct, wrong1, wrong2]
-  else if (pos === 1) options = [wrong1, correct, wrong2]
-  else options = [wrong1, wrong2, correct]
+  let optionsEn
+  let optionsNy
+  if (pos === 0) {
+    optionsEn = [correctEn, wrong1En, wrong2En]
+    optionsNy = [correctNy, wrong1Ny, wrong2Ny]
+  } else if (pos === 1) {
+    optionsEn = [wrong1En, correctEn, wrong2En]
+    optionsNy = [wrong1Ny, correctNy, wrong2Ny]
+  } else {
+    optionsEn = [wrong1En, wrong2En, correctEn]
+    optionsNy = [wrong1Ny, wrong2Ny, correctNy]
+  }
 
   return [
     {
-      question: qText,
-      questionEn: qText,
-      options,
-      optionsEn: options,
+      question: qTextNy,
+      questionEn: qTextEn,
+      options: optionsNy,
+      optionsEn: optionsEn,
       correctIndex: pos,
-      explanation: `${correct}.`,
-      explanationEn: `${correct}.`
+      explanation: `${correctNy}.`,
+      explanationEn: `${correctEn}.`
     }
   ]
 }
@@ -253,53 +267,57 @@ export function buildExpandedModuleFromTopic(course, moduleOrderNum, spec) {
 
   const titleNy = `Gawo ${moduleOrderNum}: ${titleEn} (${tierMeta.prefix})`
   const fullTitleEn = `Module ${moduleOrderNum}: ${titleEn}`
+  const courseEn = course.en?.title || course.title
+  const courseNy = course.chichewaTitle || course.title
+  const termLabel = keyTerm || titleEn
+  const focusNy = chichewaFocus || titleEn
 
   const lesson = createLesson({
     slug: lessonSlug,
-    title: `${titleEn} (${chichewaFocus || tierMeta.prefix})`,
+    title: `${titleEn} (${focusNy})`,
     titleEn,
     level: tier,
-    duration: tier === 'Beginner' ? '18 min' : tier === 'Intermediate' ? '22 min' : '26 min',
+    duration: tier === 'Beginner' ? '16 min' : tier === 'Intermediate' ? '22 min' : '26 min',
     sandboxType,
-    introduction: `Mu gawo ${moduleOrderNum} la **${course.chichewaTitle || course.title}**, tiphunzira **${titleEn}** (${chichewaFocus || tierMeta.toneNy}). Mwachindunji mudzadziwa kagwiritsidwe ntchito ka \`${keyTerm || titleEn}\`, malamulo ake oyenera, ndi mmene akatswiri ku Malawi ndi padziko lonse amaigwiritsira ntchito pa maprojekiti enieni.`,
-    introEn: `In Module ${moduleOrderNum} of **${course.en?.title || course.title}**, you will master **${titleEn}** (${tierMeta.toneEn}). ${summaryEn}`,
+    introduction: `Mu phunziro lino la **${courseNy}**, tikumvetsa **${titleEn}** (${focusNy}) m’njira yosavuta. Tiyamba ndi tanthauzo lake m’mawu amasiku onse, kuwona chifukwa chake limafunika, ndi kuyesa chitsanzo choyamba chomwe mungathe kuona zotsatira zake nthawi yomweyo.`,
+    introEn: `In this lesson of **${courseEn}**, we break down **${titleEn}** (${tierMeta.toneEn}). ${summaryEn} We start with a plain definition, connect it to an everyday example, and run a hands-on snippet so every line makes complete sense.`,
     objectives: [
-      `Kumvetsa mfundo yayikulu ya **${titleEn}** ndi ntchito ya \`${keyTerm || titleEn}\`.`,
-      `Kulemba ndi kuyesa code yogwiritsa ntchito \`${syntaxPattern || titleEn}\` mosalakwitsa.`,
-      `Kuzindikira ndi kukonza zolakwika zofala zokhudzana ndi **${titleEn}**.`
+      `Kumvetsa m’mawu osavuta zomwe \`${termLabel}\` imachita komanso pamene mumayigwiritsa ntchito.`,
+      `Kuyesa chitsanzo chogwiritsa ntchito \`${syntaxPattern || titleEn}\` ndi kuwona zotsatira zake.`,
+      `Kuzindikira zolakwika zomwe anthu ambiri amachita poyamba ndi mmene mungazipewere.`
     ],
     objectivesEn: [
-      `Understand the core architecture and use cases of **${titleEn}**.`,
-      `Write, trace, and test production-ready patterns using \`${syntaxPattern || titleEn}\`.`,
-      `Diagnose and prevent common pitfalls related to **${keyTerm || titleEn}**.`
+      `Explain in plain words what **${titleEn}** (\`${termLabel}\`) is and when you actually need it.`,
+      `Read and run a clear example using \`${syntaxPattern || titleEn}\` line by line.`,
+      `Spot common beginner traps and test unusual or empty inputs safely.`
     ],
     prerequisites: [
       moduleOrderNum > 1
-        ? `Kumvetsa magawo oyamba a ${course.title}`
-        : `Chidwi chofuna kuphunzira ${course.title}`
+        ? `Kumvetsa maphunziro oyamba a ${course.title}`
+        : `Chidwi chofuna kuphunzira ${course.title} — palibe chofunika kale`
     ],
     prerequisitesEn: [
       moduleOrderNum > 1
-        ? `Prior foundational modules in ${course.en?.title || course.title}`
-        : `Curiosity to start ${course.en?.title || course.title}`
+        ? `Previous introductory lessons in ${courseEn}`
+        : `None — explained gently for beginners starting ${courseEn}`
     ],
     explanationSections: [
       {
-        heading: `1. Tanthauzo ndi Ntchito ya ${titleEn}`,
-        headingEn: `1. Core Concept & Purpose of ${titleEn}`,
-        body: `${chichewaFocus ? `${chichewaFocus}. ` : ''}Mu **${course.title}**, \`${keyTerm || titleEn}\` amatithandiza kukonza data, kulumikiza zigawo za pulogalamu, kapena kukulitsa liwiro ndi chitetezo. Ntchito yake yofunikira ndi kuonetsetsa kuti dongosolo lanu silisweka mukamasintha kapena kukula.`,
-        bodyEn: `${summaryEn} When engineering real systems in ${course.en?.title || course.title}, mastering \`${keyTerm || titleEn}\` ensures clarity, maintainability, and predictable runtime behavior.`
+        heading: `1. Tanthauzo Losavuta: Kodi ${titleEn} Ndi Chiyani?`,
+        headingEn: `1. Plain Meaning: What Is ${titleEn}?`,
+        body: `**${focusNy}**. Taganizirani kuti mukukonza ntchito m’njira yodziwika bwino: mu **${course.title}**, \`${termLabel}\` ndi njira yoyera yothandizira kompyuta kumvetsa zomwe mukufuna kuchita popanda kusokoneza deta yanu. Mukangomvetsa ntchito yake imodzi yayikulu, kugwiritsa ntchito kumakhala kosavuta.`,
+        bodyEn: `${summaryEn} Think of \`${termLabel}\` as a reliable building block inside **${courseEn}**: instead of guessing or repeating fragile work by hand, it gives you a clean, predictable rule you can inspect and reuse.`
       },
       {
-        heading: `2. Mchitidwe Woyenera wa Akatswiri (Best Practices)`,
-        headingEn: `2. Senior Engineering Standards & Edge Cases`,
-        body: `Pogwiritsa ntchito \`${syntaxPattern || keyTerm}\`, nthawi zonse yesani zotsatira zochepa kapena zosayembekezereka (empty inputs, timeouts, type mismatches). Ikani mayeso abwino ndi mayina omveka kuti gulu lanu la software liziwerenga code mosavuta.`,
-        bodyEn: `When applying \`${syntaxPattern || keyTerm}\`, always guard boundary inputs, verify assumptions with assertions or tests, and keep side effects isolated so future updates remain safe.`
+        heading: `2. Zofunika Kusamala Mukamapita Patsogolo`,
+        headingEn: `2. Step-by-Step Habits & Preventing Surprises`,
+        body: `Mukamagwiritsa ntchito \`${syntaxPattern || termLabel}\`, yesani kaye zitsanzo zing’onozing’ono musanapange zinthu zazikulu. Nthawi zonse ganizirani zomwe zingachitike ngati munthu walowetsa bokosi lopanda kanthu kapena nambala yolakwika, ndipo perekani mayina omveka kuti aliyense azitha kuwerenga ntchito yanu.`,
+        bodyEn: `When working with \`${syntaxPattern || termLabel}\`, start with small inputs you can check in your head, then test edge cases like blank values or unexpected types. Naming things clearly keeps your work easy to fix later.`
       }
     ],
     terminology: [
       {
-        term: keyTerm || titleEn,
+        term: termLabel,
         english: titleEn,
         chichewa: chichewaFocus || summaryEn
       }
@@ -309,47 +327,47 @@ export function buildExpandedModuleFromTopic(course, moduleOrderNum, spec) {
     codeExample: finalCode,
     lineByLine: [
       {
-        line: syntaxPattern || keyTerm || titleEn,
-        meaning: `Lamulo lalikulu kapena mawonekedwe oyenera ogwiritsira ntchito **${titleEn}**.`,
-        meaningEn: `Core syntax and structural pattern demonstrating **${titleEn}**.`
+        line: syntaxPattern || termLabel,
+        meaning: `Uwu ndi mzere kapena lamulo lalikulu lomwe likuwonetsa momwe **${titleEn}** imagwirira ntchito.`,
+        meaningEn: `Key syntax showing how **${titleEn}** works in practice.`
       }
     ],
     expectedOutput: finalOutput,
     practicalDemo: {
-      scenarioTitle: `Chitsanzo cha Ntchito Yeniyeni: ${titleEn}`,
-      scenarioTitleEn: `Applied Practice Scenario: ${titleEn}`,
+      scenarioTitle: `Kuyesa ${titleEn} M’njira Yosavuta`,
+      scenarioTitleEn: `Hands-On Tryout: ${titleEn}`,
       steps: [
-        `Onani syntax ya \`${keyTerm || titleEn}\` mu code playground ili pansiyi.`,
-        `Sinthani mtengo umodzi kapena vuto laling’ono kuti muwone momwe zotsatira zimasinthira.`
+        `Onani bwino chitsanzo cha \`${termLabel}\` pamwambapa ndikudina batani la "Thamangitsani (Run)".`,
+        `Sinthani mawu kapena nambala imodzi ndikuyesanso kuti muwone momwe zotsatira zimasinthira.`
       ],
       stepsEn: [
-        `Inspect how \`${keyTerm || titleEn}\` executes inside the live sandbox below.`,
-        `Modify a parameter or edge case and re-run to verify the updated behavior.`
+        `Read through \`${termLabel}\` in the sandbox above and click "Run Code" to watch it work.`,
+        `Change one value or word and re-run to prove to yourself how the output responds.`
       ],
       code: finalCode
     },
     commonMistakes: [
-      `Kugwiritsa ntchito \`${keyTerm || titleEn}\` popanda kuyesa ma edge cases (null, empty, kapena wrong types).`,
-      `Kusanganiza logic yovuta mu mzere umodzi m’malo mogawa bwino zigawo.`
+      `Kuiwala kuyesa zotsatira ngati deta ili yopanda kanthu (empty/null) kapena yosiyana ndi zomwe mukuyembekezera.`,
+      `Kuyesa kuchita zinthu zambiri pamzere umodzi m’malo mogawa masitepe osavuta kumvetsa.`
     ],
     commonMistakesEn: [
-      `Applying \`${keyTerm || titleEn}\` without validating null, empty, or unexpected inputs.`,
-      `Coupling unrelated responsibilities together instead of keeping concerns modular.`
+      `Forgetting to check what happens when input is blank, missing, or an unexpected data type.`,
+      `Cramming too many steps onto one confusing line instead of writing clear step-by-step logic.`
     ],
     troubleshooting: [
       {
-        symptom: `Zotsatira za ${titleEn} zikusiyana ndi zoyembekezeka`,
-        symptomEn: `Unexpected behavior when executing ${titleEn}`,
-        cause: `Syntax yolakwika kapena kusatsata ndondomeko ya \`${syntaxPattern || keyTerm}\`.`,
-        causeEn: `Incorrect argument order, scoping issue, or missing setup for \`${syntaxPattern || keyTerm}\`.`,
-        fix: `Yang’anani mzere uliwonse ndikutsimikizira kuti input types zikugwirizana.`,
-        fixEn: `Trace values step-by-step and verify inputs match the documented \`${keyTerm || titleEn}\` contract.`
+        symptom: `Zotsatira za ${titleEn} sizikutuluka monga mukufunira`,
+        symptomEn: `The result of ${titleEn} looks wrong or throws an error`,
+        cause: `Mwina chilembo chinalakwika kapena sitepe imodzi idadumphidwa mu \`${syntaxPattern || keyTerm}\`.`,
+        causeEn: `A small typo, wrong argument order, or missing setup in \`${syntaxPattern || keyTerm}\`.`,
+        fix: `Werengani mzere uliwonse kuchokera pamwamba mpaka pansi ndi kuonetsetsa kuti maina ndi mitundu ya deta zikugwirizana.`,
+        fixEn: `Read from top to bottom one line at a time and check that names, brackets, and data types match.`
       }
     ],
     exercises: [
       {
-        prompt: `Sinthani code pamwambapa kuti muwonjezere chitsanzo china cha **${titleEn}** ndikuthamangitsa mu lab.`,
-        promptEn: `Extend the lab example to add one additional verification case for **${titleEn}** and run it.`,
+        prompt: `Yesani kusintha chitsanzo pamwambapa kuti muwone zotsatira zatsopano za **${titleEn}**.`,
+        promptEn: `Modify the example above to test one new case for **${titleEn}** and run it.`,
         solution: finalCode
       }
     ],
@@ -363,20 +381,20 @@ export function buildExpandedModuleFromTopic(course, moduleOrderNum, spec) {
       moduleOrderNum
     ),
     assessment: {
-      title: `Chiyeso cha Gawo ${moduleOrderNum}: ${titleEn}`,
-      titleEn: `Module ${moduleOrderNum} Assessment: ${titleEn}`,
-      prompt: `Fotokozani ndi kulemba chitsanzo cha **${titleEn}** chomwe chingagwire ntchito pa projekiti yeniyeni.`,
-      promptEn: `Demonstrate a clean, edge-case-safe implementation of **${titleEn}**.`,
+      title: `Kudziwa Ndondomeko ya ${titleEn}`,
+      titleEn: `Skill Check: ${titleEn}`,
+      prompt: `Fotokozani m’mawu anu osavuta ntchito ya **${titleEn}** ndi kulemba chitsanzo chaching’ono chogwira ntchito.`,
+      promptEn: `Explain what **${titleEn}** does in plain words and write a small working example that handles invalid input safely.`,
       passingCriteria: [
-        `Imagwiritsa ntchito \`${keyTerm || titleEn}\` molondola.`,
-        `Ilibe zolakwika za syntax kapena zotsatira zosakonzedwa.`
+        `Amagwiritsa ntchito \`${termLabel}\` moyenera komanso mosavuta kuwerenga.`,
+        `Palibe zolakwika za syntax ndipo zotsatira zake ndi zomveka.`
       ],
       passingCriteriaEn: [
-        `Uses \`${keyTerm || titleEn}\` idiomatically and accurately.`,
-        `Handles edge cases cleanly without runtime errors.`
+        `Uses \`${termLabel}\` accurately and clearly.`,
+        `Runs cleanly without errors and handles edge cases.`
       ]
     },
-    furtherReading: [`Official Documentation: ${titleEn} (${course.en?.title || course.title})`],
+    furtherReading: [`Official Reference: ${titleEn} (${courseEn})`],
     references: []
   })
 

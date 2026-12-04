@@ -37,10 +37,10 @@ class AppErrorBoundary extends Component {
           <NavBar />
           <main
             className="py-5 d-flex align-items-center justify-content-center"
-            style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '65vh' }}
+            style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '65vh' }}
           >
             <div className="container text-center" style={{ maxWidth: '540px' }}>
-              <span className="section-kicker-orange">Navigation Notice</span>
+              <span className="section-kicker">Navigation Notice</span>
               <h1 className="section-title mb-3">Unable to Render Page</h1>
               <p className="section-subtitle mb-4">
                 A temporary loading issue occurred. Reload this page or return to the Academy catalog.
@@ -49,7 +49,7 @@ class AppErrorBoundary extends Component {
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="btn btn-brand-primary"
+                  className="btn btn-primary"
                 >
                   <span>Reload Page</span>
                   <i className="bi bi-arrow-clockwise"></i>
@@ -106,16 +106,16 @@ function NotFound() {
       <NavBar />
       <main
         className="py-5 d-flex align-items-center justify-content-center"
-        style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '65vh' }}
+        style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '65vh' }}
       >
         <div className="container text-center" style={{ maxWidth: '540px' }}>
-          <span className="section-kicker-orange">404 Error</span>
+          <span className="section-kicker">404 Error</span>
           <h1 className="section-title mb-3">Page Not Found</h1>
           <p className="section-subtitle mb-4">
             The page you are looking for may have moved or does not exist.
           </p>
           <div className="d-flex flex-wrap justify-content-center gap-2">
-            <Link to="/" className="btn btn-brand-primary">
+            <Link to="/" className="btn btn-primary">
               <span>Return to Home</span>
               <i className="bi bi-arrow-right"></i>
             </Link>

@@ -43,7 +43,7 @@ function LicensingRegistry() {
       <NavBar />
 
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
-        <section className="py-5" style={{ backgroundColor: 'var(--bg-surface-alt)', borderBottom: '1px solid var(--border-subtle)' }}>
+        <section className="sk-page-hero py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
               <AcademyBreadcrumbs
@@ -56,7 +56,7 @@ function LicensingRegistry() {
               <LanguageSwitch compact />
             </div>
 
-            <span className="section-kicker-orange">Kulemekeza Ufulu wa Zolemba (Copyright &amp; Licensing)</span>
+            <span className="section-kicker">Kulemekeza Ufulu wa Zolemba (Copyright &amp; Licensing)</span>
             <h1 className="section-title mb-3">Source &amp; Licensing Registry</h1>
             <p className="lead mb-4" style={{ maxWidth: '68ch' }}>
               {LICENSING_POLICY_SUMMARY.originalAuthorshipDeclaration}
@@ -169,7 +169,7 @@ function LicensingRegistry() {
             </div>
 
             <div className="mt-4">
-              <Link to="/learn" className="btn btn-brand-primary">
+              <Link to="/learn" className="btn btn-primary">
                 <i className="bi bi-arrow-left"></i>
                 <span>Bwererani ku Softkhlome Academy</span>
               </Link>

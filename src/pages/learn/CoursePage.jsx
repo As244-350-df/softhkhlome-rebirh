@@ -43,12 +43,14 @@ function CoursePage() {
     lessonFilter: '',
     statusFilter: 'all',
     tierFilter: 'all',
+    sectionFilter: 'all',
     overrides: {}
   })
 
   const lessonFilter = syllabusUi.slug === courseSlug ? syllabusUi.lessonFilter : ''
   const statusFilter = syllabusUi.slug === courseSlug ? syllabusUi.statusFilter : 'all'
   const tierFilter = syllabusUi.slug === courseSlug ? syllabusUi.tierFilter : 'all'
+  const sectionFilter = syllabusUi.slug === courseSlug ? syllabusUi.sectionFilter : 'all'
   const moduleOverrides = useMemo(
     () => (syllabusUi.slug === courseSlug ? syllabusUi.overrides : {}),
     [syllabusUi, courseSlug]
@@ -60,6 +62,7 @@ function CoursePage() {
       lessonFilter: val,
       statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
       tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+      sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
       overrides: prev.slug === courseSlug ? prev.overrides : {}
     }))
 
@@ -69,6 +72,7 @@ function CoursePage() {
       lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
       statusFilter: val,
       tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+      sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
       overrides: prev.slug === courseSlug ? prev.overrides : {}
     }))
 
@@ -78,6 +82,17 @@ function CoursePage() {
       lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
       statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
       tierFilter: val,
+      sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
+      overrides: prev.slug === courseSlug ? prev.overrides : {}
+    }))
+
+  const setSectionFilter = (val) =>
+    setSyllabusUi((prev) => ({
+      slug: courseSlug,
+      lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
+      statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
+      tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+      sectionFilter: val,
       overrides: prev.slug === courseSlug ? prev.overrides : {}
     }))
 
@@ -87,6 +102,7 @@ function CoursePage() {
       lessonFilter: '',
       statusFilter: 'all',
       tierFilter: 'all',
+      sectionFilter: 'all',
       overrides: prev.slug === courseSlug ? prev.overrides : {}
     }))
 
@@ -111,6 +127,25 @@ function CoursePage() {
     }
     return counts
   }, [course])
+
+  const courseSections = useMemo(() => {
+    const map = new Map()
+    for (const mod of course?.modules || []) {
+      const id = mod.sectionId || 'general'
+      const order = mod.sectionOrder || 1
+      const title = language === 'en' ? mod.sectionTitleEn || mod.sectionTitle : mod.sectionTitle || mod.sectionTitleEn
+      const desc = language === 'en' ? mod.sectionDescEn || mod.sectionDesc : mod.sectionDesc || mod.sectionDescEn
+      if (!map.has(id)) {
+        map.set(id, { id, order, title, desc, moduleCount: 0, lessonCount: 0, doneCount: 0 })
+      }
+      const entry = map.get(id)
+      entry.moduleCount += 1
+      const lessons = mod.lessons || []
+      entry.lessonCount += lessons.length
+      entry.doneCount += lessons.filter((l) => completedList.includes(l.slug)).length
+    }
+    return [...map.values()].sort((a, b) => a.order - b.order)
+  }, [course, language, completedList])
 
   useEffect(() => {
     if (activeCourseSlug) {
@@ -161,10 +196,11 @@ function CoursePage() {
 
   const normalizedQuery = lessonFilter.trim().toLowerCase()
   const indexedModules = course.modules.map((mod, idx) => ({ mod, origIndex: idx }))
-  const visibleIndexedModules =
-    tierFilter === 'all'
-      ? indexedModules
-      : indexedModules.filter(({ mod }) => mod.tier === tierFilter)
+  const visibleIndexedModules = indexedModules.filter(({ mod }) => {
+    if (sectionFilter !== 'all' && (mod.sectionId || 'general') !== sectionFilter) return false
+    if (tierFilter !== 'all' && mod.tier !== tierFilter) return false
+    return true
+  })
 
   const defaultExpandedModId =
     visibleIndexedModules.length <= 3
@@ -194,6 +230,7 @@ function CoursePage() {
         lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
         statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
         tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+        sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
         overrides: { ...baseOverrides, [modId]: !currentlyOpen }
       }
     })
@@ -210,6 +247,7 @@ function CoursePage() {
         lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
         statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
         tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+        sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
         overrides: baseOverrides
       }
     })
@@ -223,6 +261,7 @@ function CoursePage() {
         lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
         statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
         tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+        sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
         overrides: { ...baseOverrides, [modId]: true }
       }
     })
@@ -275,14 +314,8 @@ function CoursePage() {
       <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
         <AcademyNavigator activeCategorySlug={course.category} activeCourseSlug={course.slug} />
 
-        {/* Header Overview */}
-        <section
-          className="py-5"
-          style={{
-            backgroundColor: 'var(--bg-surface-alt)',
-            borderBottom: '1px solid var(--border-subtle)'
-          }}
-        >
+        {/* Header Overview (.sk-page-hero) */}
+        <section className="sk-page-hero py-5">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
               <AcademyBreadcrumbs
@@ -298,7 +331,7 @@ function CoursePage() {
 
             <div className="row g-4 align-items-start">
               <div className="col-lg-8">
-                <div className="d-flex flex-wrap align-items-center gap-2 mb-2" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-accent)' }}>
+                <div className="hero-meta-strip d-flex flex-wrap align-items-center gap-2 mb-2" style={{ fontSize: '0.84rem', fontWeight: 700 }}>
                   <i className={`bi ${course.icon}`}></i>
                   <span>{category?.displayTitle || category?.title}</span>
                   <span>·</span>
@@ -317,7 +350,7 @@ function CoursePage() {
                     <Link
                       to={`/learn/${course.slug}/${nextIncompleteLesson.slug}`}
                       onClick={() => enrollCourse(course.slug, course.title)}
-                      className="btn btn-brand-accent"
+                      className="btn btn-accent"
                     >
                       <i className="bi bi-play-circle-fill"></i>
                       <span>{progress.completedCount > 0 ? ui.continueCourseBtn : ui.startCourseBtn}</span>
@@ -328,7 +361,7 @@ function CoursePage() {
                     <button
                       type="button"
                       onClick={() => enrollCourse(course.slug, course.title)}
-                      className="btn btn-brand-primary"
+                      className="btn btn-brand-outline-light"
                     >
                       <i className="bi bi-plus-circle"></i>
                       <span>{ui.enrollBtn}</span>
@@ -421,8 +454,65 @@ function CoursePage() {
                   </div>
                 )}
 
-                {/* Tier Tabs + Module Quick-Jump Rail + Lesson Filter & Accordion Controls */}
+                {/* Chapter/Section Navigator + Tier Tabs + Quick-Jump Rail + Lesson Filter */}
                 <div className="surface-card p-3 mb-4 d-flex flex-column gap-3">
+                  {courseSections.length > 1 && (
+                    <div>
+                      <div className="mb-1" style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--text-subtle)', letterSpacing: '0.04em' }}>
+                        {language === 'en' ? 'CHAPTERS / COURSE SECTIONS' : 'ZIGAWO ZA MAPHUNZIRO (CHAPTERS)'}
+                      </div>
+                      <div
+                        className="d-flex align-items-center gap-2 overflow-x-auto pb-1"
+                        style={{ scrollbarWidth: 'thin' }}
+                        role="tablist"
+                        aria-label="Filter syllabus by course section"
+                      >
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={sectionFilter === 'all'}
+                          onClick={() => setSectionFilter('all')}
+                          className={`sk-track-link tabular-nums ${sectionFilter === 'all' ? 'active' : ''}`}
+                          style={{
+                            border: `1px solid ${sectionFilter === 'all' ? 'var(--color-primary)' : 'var(--bs-border-color)'}`,
+                            backgroundColor: sectionFilter === 'all' ? '#004CF6' : 'var(--bg-surface-soft)',
+                            color: sectionFilter === 'all' ? '#FFFFFF' : 'var(--text-muted)',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {ui.allSectionsLabel} ({course.modules.length})
+                        </button>
+                        {courseSections.map((sec) => {
+                          const active = sectionFilter === sec.id
+                          const shortLabel = (sec.title || '')
+                            .replace(/^(Section|Chigawo)\s+\d+\s*[:—-]\s*/i, '')
+                            .split('—')[0]
+                            .trim()
+                          return (
+                            <button
+                              key={sec.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={active}
+                              onClick={() => setSectionFilter(sec.id)}
+                              className={`sk-track-link tabular-nums ${active ? 'active' : ''}`}
+                              style={{
+                                border: `1px solid ${active ? 'var(--color-primary)' : 'var(--bs-border-color)'}`,
+                                backgroundColor: active ? '#004CF6' : 'var(--bg-surface-soft)',
+                                color: active ? '#FFFFFF' : 'var(--text-muted)',
+                                cursor: 'pointer'
+                              }}
+                              title={sec.title}
+                            >
+                              <span>{sec.order}. {shortLabel}</span>
+                              <span style={{ opacity: 0.78 }}>({sec.moduleCount})</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   {course.modules.length > 3 && (
                     <div
                       className="segmented-control overflow-x-auto"
@@ -553,159 +643,195 @@ function CoursePage() {
 
                 <div className="d-flex flex-column gap-3">
                   {(() => {
-                    const renderedModules = visibleIndexedModules
-                      .map(({ mod, origIndex }) => {
-                        const modLessons = mod.lessons || []
-                        const localizedLessons = modLessons.map((rawL) => localizeLesson(rawL, language, rawCourse))
-                        const filteredModLessons = localizedLessons.filter((lesson) => {
-                          const isDone = completedList.includes(lesson.slug)
-                          if (statusFilter === 'done' && !isDone) return false
-                          if (statusFilter === 'remaining' && isDone) return false
-                          if (!normalizedQuery) return true
-                          const titlePlain = stripFormatting(lesson.title).toLowerCase()
-                          return (
-                            titlePlain.includes(normalizedQuery) ||
-                            lesson.slug.toLowerCase().includes(normalizedQuery) ||
-                            (mod.title || '').toLowerCase().includes(normalizedQuery)
-                          )
-                        })
+                    let lastRenderedSectionId = null
+                    const renderedElements = []
 
-                        if ((normalizedQuery || statusFilter !== 'all') && filteredModLessons.length === 0) {
-                          return null
-                        }
-
-                        const modDoneCount = modLessons.filter((l) => completedList.includes(l.slug)).length
-                        const isOpen = Boolean(normalizedQuery || statusFilter !== 'all' || isModuleExpanded(mod.id))
-
+                    for (const { mod, origIndex } of visibleIndexedModules) {
+                      const modLessons = mod.lessons || []
+                      const localizedLessons = modLessons.map((rawL) => localizeLesson(rawL, language, rawCourse))
+                      const filteredModLessons = localizedLessons.filter((lesson) => {
+                        const isDone = completedList.includes(lesson.slug)
+                        if (statusFilter === 'done' && !isDone) return false
+                        if (statusFilter === 'remaining' && isDone) return false
+                        if (!normalizedQuery) return true
+                        const titlePlain = stripFormatting(lesson.title).toLowerCase()
                         return (
-                          <div key={mod.id} id={`module-${mod.id}`} className="surface-card overflow-hidden">
-                            <div
-                              className="px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
-                              style={{
-                                backgroundColor: 'var(--bg-surface-soft)',
-                                borderBottom: isOpen ? '1px solid var(--border-subtle)' : 'none'
-                              }}
-                            >
-                              <div style={{ flex: '1 1 280px' }}>
-                                <div className="d-flex align-items-center gap-2 tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                                  <span>{ui.moduleLabel} {origIndex + 1} · {mod.tier.toUpperCase()}</span>
-                                  <span style={{ color: 'var(--text-subtle)' }}>·</span>
-                                  <span style={{ color: modDoneCount === modLessons.length && modLessons.length > 0 ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
-                                    {modDoneCount}/{modLessons.length} {ui.lessonsLabel}
-                                  </span>
-                                </div>
-                                <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
-                                  <Link
-                                    to={`/learn/${course.slug}/module/${mod.id}`}
-                                    className="text-decoration-none"
-                                    style={{ color: 'var(--text-main)' }}
-                                  >
-                                    {mod.title}
-                                  </Link>
-                                </h3>
-                                {mod.summary && isOpen && (
-                                  <div className="mb-0 mt-1" style={{ fontSize: '0.84rem', color: 'var(--text-muted)', maxWidth: '68ch' }}>
-                                    <FormattedText text={mod.summary} inline />
-                                  </div>
-                                )}
-                              </div>
-                              <div className="d-flex align-items-center gap-2 flex-shrink-0">
-                                <Link
-                                  to={`/learn/${course.slug}/module/${mod.id}`}
-                                  className="btn btn-brand-outline btn-sm py-1 px-2"
-                                  style={{ minHeight: '30px', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
-                                >
-                                  <span>{ui.openModuleBtn}</span>
-                                  <i className="bi bi-arrow-right"></i>
-                                </Link>
-                                <button
-                                  type="button"
-                                  onClick={() => toggleModuleAccordion(mod.id)}
-                                  aria-expanded={isOpen}
-                                  aria-label={isOpen ? `Collapse ${mod.title}` : `Expand ${mod.title}`}
-                                  className="btn btn-brand-outline btn-sm py-1 px-2"
-                                  style={{ minHeight: '30px', fontSize: '0.78rem' }}
-                                >
-                                  <i className={`bi ${isOpen ? 'bi-chevron-up' : 'bi-chevron-down'}`} aria-hidden="true"></i>
-                                </button>
-                              </div>
-                            </div>
-
-                            {isOpen && (
-                              <div className="list-group list-group-flush">
-                                {filteredModLessons.map((lesson) => {
-                                  const isDone = completedList.includes(lesson.slug)
-                                  const lessonKey = `${course.slug}/${lesson.slug}`
-                                  const isLessonSaved = state.bookmarkedLessons.includes(lessonKey)
-                                  return (
-                                    <div
-                                      key={lesson.slug}
-                                      className="list-group-item px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
-                                    >
-                                      <div className="d-flex align-items-center gap-3">
-                                        <i
-                                          className={`bi ${isDone ? 'bi-check-circle-fill' : 'bi-circle'}`}
-                                          style={{
-                                            color: isDone ? 'var(--color-primary)' : 'var(--text-subtle)',
-                                            fontSize: '1.15rem'
-                                          }}
-                                        ></i>
-                                        <div>
-                                          <Link
-                                            to={`/learn/${course.slug}/${lesson.slug}`}
-                                            className="text-decoration-none"
-                                            style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.96rem' }}
-                                          >
-                                            {lesson.title}
-                                          </Link>
-                                          <div className="tabular-nums" style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
-                                            {lesson.level} · {lesson.duration} · Interactive Code Lab + Quiz
-                                          </div>
-                                        </div>
-                                      </div>
-
-                                      <div className="d-flex align-items-center gap-2">
-                                        <button
-                                          type="button"
-                                          onClick={() => toggleBookmarkLesson(course.slug, lesson.slug, lesson.title)}
-                                          aria-label={`Bookmark ${lesson.title}`}
-                                          style={{
-                                            border: 'none',
-                                            background: 'transparent',
-                                            color: isLessonSaved ? 'var(--color-accent)' : 'var(--text-subtle)',
-                                            cursor: 'pointer'
-                                          }}
-                                        >
-                                          <i className={`bi ${isLessonSaved ? 'bi-bookmark-fill' : 'bi-bookmark'}`}></i>
-                                        </button>
-                                        <Link
-                                          to={`/learn/${course.slug}/${lesson.slug}`}
-                                          className="btn btn-brand-outline btn-sm py-1 px-2"
-                                          style={{ minHeight: '32px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
-                                        >
-                                          <span>
-                                            {language === 'en'
-                                              ? isDone
-                                                ? 'Review'
-                                                : 'Start Lesson'
-                                              : isDone
-                                              ? 'Bwereza'
-                                              : 'Phunzirani'}
-                                          </span>
-                                          <i className="bi bi-arrow-right"></i>
-                                        </Link>
-                                      </div>
-                                    </div>
-                                  )
-                                })}
-                              </div>
-                            )}
-                          </div>
+                          titlePlain.includes(normalizedQuery) ||
+                          lesson.slug.toLowerCase().includes(normalizedQuery) ||
+                          (mod.title || '').toLowerCase().includes(normalizedQuery)
                         )
                       })
-                      .filter(Boolean)
 
-                    if (renderedModules.length === 0) {
+                      if ((normalizedQuery || statusFilter !== 'all') && filteredModLessons.length === 0) {
+                        continue
+                      }
+
+                      const currentSecId = mod.sectionId || 'general'
+                      if (currentSecId !== lastRenderedSectionId) {
+                        lastRenderedSectionId = currentSecId
+                        const secMeta = courseSections.find((s) => s.id === currentSecId)
+                        if (secMeta) {
+                          renderedElements.push(
+                            <div
+                              key={`section-header-${currentSecId}`}
+                              className="p-3 px-4 rounded-3 mt-2"
+                              style={{
+                                backgroundColor: 'var(--bg-surface-soft)',
+                                border: '1px solid var(--border-accent)'
+                              }}
+                            >
+                              <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-primary)', letterSpacing: '0.03em' }}>
+                                  {language === 'en' ? `CHAPTER ${secMeta.order}` : `CHIGAWO ${secMeta.order}`} · {secMeta.moduleCount} {ui.modulesLabel}
+                                </span>
+                                <span className="tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700, color: secMeta.doneCount === secMeta.lessonCount && secMeta.lessonCount > 0 ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
+                                  {secMeta.doneCount}/{secMeta.lessonCount} {ui.lessonsLabel}
+                                </span>
+                              </div>
+                              <h3 className="mb-1" style={{ fontSize: '1.16rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                                {secMeta.title}
+                              </h3>
+                              {secMeta.desc && (
+                                <p className="mb-0" style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                                  {secMeta.desc}
+                                </p>
+                              )}
+                            </div>
+                          )
+                        }
+                      }
+
+                      const modDoneCount = modLessons.filter((l) => completedList.includes(l.slug)).length
+                      const isOpen = Boolean(normalizedQuery || statusFilter !== 'all' || isModuleExpanded(mod.id))
+
+                      renderedElements.push(
+                        <div key={mod.id} id={`module-${mod.id}`} className="surface-card overflow-hidden">
+                          <div
+                            className="px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+                            style={{
+                              backgroundColor: 'var(--bg-surface-soft)',
+                              borderBottom: isOpen ? '1px solid var(--border-subtle)' : 'none'
+                            }}
+                          >
+                            <div style={{ flex: '1 1 280px' }}>
+                              <div className="d-flex align-items-center gap-2 tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                                <span>{ui.moduleLabel} {origIndex + 1} · {mod.tier.toUpperCase()}</span>
+                                <span style={{ color: 'var(--text-subtle)' }}>·</span>
+                                <span style={{ color: modDoneCount === modLessons.length && modLessons.length > 0 ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
+                                  {modDoneCount}/{modLessons.length} {ui.lessonsLabel}
+                                </span>
+                              </div>
+                              <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
+                                <Link
+                                  to={`/learn/${course.slug}/module/${mod.id}`}
+                                  className="text-decoration-none"
+                                  style={{ color: 'var(--text-main)' }}
+                                >
+                                  {mod.title}
+                                </Link>
+                              </h3>
+                              {mod.summary && isOpen && (
+                                <div className="mb-0 mt-1" style={{ fontSize: '0.84rem', color: 'var(--text-muted)', maxWidth: '68ch' }}>
+                                  <FormattedText text={mod.summary} inline />
+                                </div>
+                              )}
+                            </div>
+                            <div className="d-flex align-items-center gap-2 flex-shrink-0">
+                              <Link
+                                to={`/learn/${course.slug}/module/${mod.id}`}
+                                className="btn btn-brand-outline btn-sm py-1 px-2"
+                                style={{ minHeight: '30px', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+                              >
+                                <span>{ui.openModuleBtn}</span>
+                                <i className="bi bi-arrow-right"></i>
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => toggleModuleAccordion(mod.id)}
+                                aria-expanded={isOpen}
+                                aria-label={isOpen ? `Collapse ${mod.title}` : `Expand ${mod.title}`}
+                                className="btn btn-brand-outline btn-sm py-1 px-2"
+                                style={{ minHeight: '30px', fontSize: '0.78rem' }}
+                              >
+                                <i className={`bi ${isOpen ? 'bi-chevron-up' : 'bi-chevron-down'}`} aria-hidden="true"></i>
+                              </button>
+                            </div>
+                          </div>
+
+                          {isOpen && (
+                            <div className="list-group list-group-flush">
+                              {filteredModLessons.map((lesson) => {
+                                const isDone = completedList.includes(lesson.slug)
+                                const lessonKey = `${course.slug}/${lesson.slug}`
+                                const isLessonSaved = state.bookmarkedLessons.includes(lessonKey)
+                                return (
+                                  <div
+                                    key={lesson.slug}
+                                    className="list-group-item px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+                                  >
+                                    <div className="d-flex align-items-center gap-3">
+                                      <i
+                                        className={`bi ${isDone ? 'bi-check-circle-fill' : 'bi-circle'}`}
+                                        style={{
+                                          color: isDone ? 'var(--color-primary)' : 'var(--text-subtle)',
+                                          fontSize: '1.15rem'
+                                        }}
+                                      ></i>
+                                      <div>
+                                        <Link
+                                          to={`/learn/${course.slug}/${lesson.slug}`}
+                                          className="text-decoration-none"
+                                          style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.96rem' }}
+                                        >
+                                          {lesson.title}
+                                        </Link>
+                                        <div className="tabular-nums" style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
+                                          {lesson.level} · {lesson.duration} · Visual Guide + Code Lab + Quiz
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                    <div className="d-flex align-items-center gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleBookmarkLesson(course.slug, lesson.slug, lesson.title)}
+                                        aria-label={`Bookmark ${lesson.title}`}
+                                        style={{
+                                          border: 'none',
+                                          background: 'transparent',
+                                          color: isLessonSaved ? 'var(--color-accent)' : 'var(--text-subtle)',
+                                          cursor: 'pointer'
+                                        }}
+                                      >
+                                        <i className={`bi ${isLessonSaved ? 'bi-bookmark-fill' : 'bi-bookmark'}`}></i>
+                                      </button>
+                                      <Link
+                                        to={`/learn/${course.slug}/${lesson.slug}`}
+                                        className="btn btn-brand-outline btn-sm py-1 px-2"
+                                        style={{ minHeight: '32px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                                      >
+                                        <span>
+                                          {language === 'en'
+                                            ? isDone
+                                              ? 'Review'
+                                              : 'Start Lesson'
+                                            : isDone
+                                            ? 'Bwereza'
+                                            : 'Phunzirani'}
+                                        </span>
+                                        <i className="bi bi-arrow-right"></i>
+                                      </Link>
+                                    </div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    }
+
+                    if (renderedElements.length === 0) {
                       return (
                         <div className="surface-card p-4 text-center">
                           <p className="mb-3" style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
@@ -722,7 +848,7 @@ function CoursePage() {
                       )
                     }
 
-                    return renderedModules
+                    return renderedElements
                   })()}
                 </div>
               </div>

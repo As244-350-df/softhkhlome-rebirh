@@ -12,10 +12,10 @@ function LanguageSwitch({ compact = false }) {
     >
       {!compact && (
         <span
-          className="d-none d-sm-inline-flex align-items-center gap-1"
-          style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }}
+          className="d-none d-sm-inline-flex align-items-center gap-1 hero-lang-label"
+          style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--bs-secondary-color)' }}
         >
-          <i className="bi bi-translate" style={{ color: 'var(--color-primary)' }}></i>
+          <i className="bi bi-translate" style={{ color: 'var(--bs-link-color)' }}></i>
           <span>{language === 'ny' ? 'Chilankhulo:' : 'Language:'}</span>
         </span>
       )}
