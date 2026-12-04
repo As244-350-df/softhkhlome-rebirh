@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import logo from '../assets/logo(2).png'
+import logo from '../assets/brand.png'
 import Map from './Map'
 
 function Footer() {
@@ -32,8 +32,8 @@ function Footer() {
                 alt="Softkhlome logo"
                 style={{ height: '34px', width: 'auto' }}
               />
-              <span style={{ fontWeight: 800, fontSize: '1.35rem', color: '#ffffff', letterSpacing: '-0.03em' }}>
-                Softkhlome<span style={{ color: 'var(--color-accent)' }}>.</span>
+              <span style={{ fontWeight: 600, fontSize: '1.35rem', color: 'var(--color-accent)' , letterSpacing: '-0.03em' }}>
+                Softkhlome<span style={{ color: 'var(--color-accent)' }}></span>
               </span>
             </Link>
 
@@ -103,8 +103,8 @@ function Footer() {
             </h6>
             <nav aria-label="Footer navigation" className="d-flex flex-column gap-2" style={{ fontSize: '0.9rem' }}>
               <Link to="/">Home</Link>
-              <Link to="/learn">Academy (Chichewa)</Link>
-              <Link to="/learn/licensing">Sources &amp; Licensing</Link>
+              <Link to="/learn">Academy</Link>
+              {/*<Link to="/learn/licensing">Sources &amp; Licensing</Link>*/}
               <a href="/#services" onClick={(e) => handleSectionLink(e, 'services')}>
                 Services
               </a>

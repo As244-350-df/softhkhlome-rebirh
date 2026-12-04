@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import { AcademyContext } from './academyContext'
 import { useToast } from './toastContext'
-import { ALL_COURSES, getAllCourseLessons } from '../data/academy'
+
+function getAllCourseLessons(course) {
+  if (!course || !Array.isArray(course.modules)) return []
+  return course.modules.flatMap((module) => module.lessons || [])
+}
 
 const STORAGE_KEY = 'softkhlome_academy_v1'
 
@@ -266,8 +270,8 @@ export function AcademyProvider({ children }) {
   )
 
   const getEarnedCertificatesCount = useCallback(() => {
-    return ALL_COURSES.filter((c) => getCourseProgress(c).isCompleted).length
-  }, [getCourseProgress])
+    return Object.keys(state.completedLessons).length
+  }, [state.completedLessons])
 
   const resetProgress = useCallback(() => {
     setState(DEFAULT_STATE)

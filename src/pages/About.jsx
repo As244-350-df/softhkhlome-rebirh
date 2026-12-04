@@ -89,8 +89,8 @@ function About() {
       <div style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         {/* Hero Section */}
         <section className="sk-page-hero pt-5 pb-0 overflow-hidden">
-          <div className="container pt-4" style={{ maxWidth: '1120px' }}>
-            <div className="row align-items-end g-4 g-lg-5">
+          <div className="container pt-4 h-100" style={{ maxWidth: '1120px' }}>
+            <div className="row align-items-end g-4 g-lg-5 my-0 h-100 bottom-0">
               <div className="col-lg-6 pb-4 pb-lg-5 mb-lg-3">
                 <motion.div
                   initial="hidden"
@@ -139,9 +139,9 @@ function About() {
                   }
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="img-fluid d-block"
+                  className="img-fluid d-block h-100 w-100"
                   style={{
-                    maxHeight: '520px',
+                    maxHeight: '590px',
                     width: 'auto',
                     objectFit: 'contain',
                     objectPosition: 'bottom center'

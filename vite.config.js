@@ -97,7 +97,56 @@ const ACADEMY_STATIC_ROUTES = [
         sameAs: `${BASE_URL}/learn`
       }
     }
-  }))
+  })),
+  ...ALL_COURSES.flatMap((course) =>
+    (course.modules || []).flatMap((module) => {
+      const moduleUrl = `${BASE_URL}/learn/${course.slug}/module/${module.id}`
+      const moduleRoute = {
+        file: `learn/${course.slug}/module/${module.id}.html`,
+        url: moduleUrl,
+        title: `${module.titleEn || module.title} – ${course.title} | Softkhlome Academy`,
+        description: module.summaryEn || module.summary || course.description,
+        ogType: 'website',
+        imageAlt: `${module.titleEn || module.title} – Softkhlome Academy`,
+        heading: module.titleEn || module.title,
+        summary: module.summaryEn || module.summary || course.description,
+        schema: {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: module.titleEn || module.title,
+          description: module.summaryEn || module.summary || course.description,
+          url: moduleUrl,
+          inLanguage: ['ny-MW', 'en-MW'],
+          isPartOf: `${BASE_URL}/learn/${course.slug}`
+        }
+      }
+
+      const lessonRoutes = (module.lessons || []).map((lesson) => {
+        const lessonUrl = `${BASE_URL}/learn/${course.slug}/${lesson.slug}`
+        return {
+          file: `learn/${course.slug}/${lesson.slug}.html`,
+          url: lessonUrl,
+          title: `${lesson.titleEn || lesson.title} – ${course.title} | Softkhlome Academy`,
+          description: lesson.introduction || lesson.description || course.description,
+          ogType: 'article',
+          imageAlt: `${lesson.titleEn || lesson.title} – Softkhlome Academy`,
+          heading: lesson.titleEn || lesson.title,
+          summary: lesson.introduction || lesson.description || course.description,
+          schema: {
+            '@context': 'https://schema.org',
+            '@type': 'LearningResource',
+            name: lesson.titleEn || lesson.title,
+            description: lesson.introduction || lesson.description || course.description,
+            url: lessonUrl,
+            inLanguage: ['ny-MW', 'en-MW'],
+            isPartOf: `${BASE_URL}/learn/${course.slug}`
+          }
+        }
+      })
+
+      return [moduleRoute, ...lessonRoutes]
+    })
+  )
 ]
 
 const STATIC_ROUTES = [
@@ -263,6 +312,29 @@ function staticRouteHtmlPlugin() {
       if (!fs.existsSync(indexPath)) return
 
       const baseHtml = fs.readFileSync(indexPath, 'utf8')
+
+      const invalidRoutes = STATIC_ROUTES.filter((route) =>
+        !route.title || !route.description || !route.url || !route.schema
+      )
+      if (invalidRoutes.length > 0) {
+        throw new Error(`SEO metadata is incomplete for: ${invalidRoutes.map((route) => route.url).join(', ')}`)
+      }
+
+      const sitemapEntries = [
+        { url: `${BASE_URL}/`, changefreq: 'weekly', priority: '1.0' },
+        ...STATIC_ROUTES.map((route) => ({
+          url: route.url,
+          changefreq: 'monthly',
+          priority: route.url === `${BASE_URL}/learn` ? '0.95' : route.url.includes('/learn/') ? '0.8' : '0.9'
+        }))
+      ].filter((entry, index, entries) => entries.findIndex((item) => item.url === entry.url) === index)
+
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
+        .map((entry) => `  <url><loc>${escapeHtml(entry.url)}</loc><lastmod>2026-12-04</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority></url>`)
+        .join('\n')}\n</urlset>\n`
+
+      fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8')
+      fs.writeFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), sitemap, 'utf8')
 
       for (const route of STATIC_ROUTES) {
         const escapedTitle = escapeHtml(route.title)

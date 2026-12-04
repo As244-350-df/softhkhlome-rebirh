@@ -79,13 +79,13 @@ function NavBar() {
         >
           <img
             src={Logo}
-            height="30"
+            height="35"
             alt="Softkhlome logo"
             loading="lazy"
-            style={{ width: 'auto', maxHeight: '30px' }}
+            style={{ width: 'auto', maxHeight: '40px' }}
           />
-          <span style={{ letterSpacing: '-0.03em', fontWeight: 800 }}>
-            Softkhlome<span className="brand-dot">.</span>
+          <span style={{ letterSpacing: '-0.03em', fontWeight: 600 }}>
+            Softkhlome<span className="brand-dot"></span>
           </span>
         </Link>
 

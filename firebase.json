@@ -15,6 +15,13 @@
         "destination": "/index.html"
       }
     ],
+    "redirects": [
+      { "source": "/developers", "destination": "/developer", "type": 301 },
+      { "source": "/profile", "destination": "/developer", "type": 301 },
+      { "source": "/Profile", "destination": "/developer", "type": 301 },
+      { "source": "/Policy", "destination": "/policy", "type": 301 },
+      { "source": "/Terms", "destination": "/terms", "type": 301 }
+    ],
     "headers": [
       {
         "source": "**",

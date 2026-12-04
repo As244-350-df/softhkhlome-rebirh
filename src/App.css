@@ -266,6 +266,7 @@ body.dark .btn-theme-toggle:hover {
   color: #FFFFFF;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   transition: background-color 220ms ease;
+  height: 91vh;
 }
 
 [data-bs-theme="dark"] .sk-page-hero,
@@ -692,4 +693,7 @@ body.dark .sk-cobalt-band .card {
   0% { transform: translateX(-110%); }
   55% { transform: translateX(135%); }
   100% { transform: translateX(250%); }
+}
+.bottom-0 {
+  bottom: 0 !important;
 }
