@@ -145,7 +145,7 @@ function LearnCategory({ categorySlug }) {
         </section>
 
         {/* Recommended Order & Course Cards */}
-        <section id="track-courses" className="py-5">
+        <section id="track-courses" className="py-5 sk-cobalt-surface-band">
           <div className="container" style={{ maxWidth: '1160px' }}>
             <div className="row g-3 align-items-center justify-content-between mb-4">
               <div className="col-md-7">
@@ -178,29 +178,49 @@ function LearnCategory({ categorySlug }) {
               ))}
             </div>
 
-            {/* Recommended sequence strip */}
-            <div className="surface-card p-4 mb-4">
-              <h3 className="mb-3" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
-                {ui.recommendedOrderTitle}
-              </h3>
-              <div className="d-flex flex-wrap gap-2">
-                {category.recommendedOrder.map((slug, idx) => {
-                  const target = localizeCourse(getCourseBySlug(slug), language)
-                  if (!target) return null
-                  return (
-                    <Link
-                      key={slug}
-                      to={`/learn/${target.slug}`}
-                      className="btn btn-brand-outline btn-sm py-1 px-2"
-                      style={{ minHeight: '34px', fontSize: '0.82rem' }}
-                    >
-                      <span className="tabular-nums" style={{ color: 'var(--color-accent)', fontWeight: 800 }}>
-                        {idx + 1}.
-                      </span>
-                      <span>{target.title}</span>
-                    </Link>
-                  )
-                })}
+            {/* Balanced White-Header + Woven-Cobalt Recommended Sequence Card */}
+            <div className="sk-split-card mb-4">
+              <div
+                className="px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
+                style={{ backgroundColor: 'var(--bs-body-bg)', borderBottom: '1px solid var(--bs-border-color)' }}
+              >
+                <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                  {ui.recommendedOrderTitle}
+                </h3>
+                <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--bs-secondary-color)' }}>
+                  {category.recommendedOrder.length} {language === 'en' ? 'Ordered Courses' : 'Maphunziro Mwandondomeko'}
+                </span>
+              </div>
+
+              <div className="sk-cobalt-woven p-4">
+                <div className="row g-2 tabular-nums">
+                  {category.recommendedOrder.map((slug, idx) => {
+                    const target = localizeCourse(getCourseBySlug(slug), language)
+                    if (!target) return null
+                    return (
+                      <div key={slug} className="col-sm-6 col-lg-4">
+                        <Link
+                          to={`/learn/${target.slug}`}
+                          className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
+                          style={{
+                            borderBottom: '1px solid rgba(255, 255, 255, 0.16)',
+                            color: '#FFFFFF',
+                            fontSize: '0.86rem',
+                            fontWeight: 600
+                          }}
+                        >
+                          <span className="text-truncate pe-2">
+                            <span style={{ color: '#7DD3FC', fontWeight: 700, marginRight: '6px' }}>
+                              {String(idx + 1).padStart(2, '0')}.
+                            </span>
+                            {target.title}
+                          </span>
+                          <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
+                        </Link>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
             </div>
 

@@ -35,6 +35,14 @@ function ProfileProjects() {
             {projects.map((project, index) => (
               <div className="col-lg-4 col-md-6" key={index}>
                 <div className="card h-100 overflow-hidden project-card d-flex flex-column">
+                  <div className="sk-cobalt-woven px-3 py-2 d-flex align-items-center justify-content-between">
+                    <span className="tabular-nums" style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+                      CASE 0{index + 1}
+                    </span>
+                    <span className="sk-cobalt-sky" style={{ fontSize: '0.73rem', fontWeight: 700 }}>
+                      {project.category || 'Web App'}
+                    </span>
+                  </div>
                   <div className="overflow-hidden" style={{ height: '180px' }}>
                     <img
                       src={project.image}
@@ -57,7 +65,7 @@ function ProfileProjects() {
                       {project.link && project.link.startsWith('http') ? (
                         <a
                           href={project.link}
-                          className="btn btn-brand-outline btn-sm w-100 justify-content-center"
+                          className="btn btn-primary btn-sm w-100 justify-content-center"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -67,7 +75,7 @@ function ProfileProjects() {
                       ) : (
                         <a
                           href={project.link || '#contact'}
-                          className="btn btn-brand-outline btn-sm w-100 justify-content-center"
+                          className="btn btn-primary btn-sm w-100 justify-content-center"
                         >
                           <i className="bi bi-arrow-right me-1"></i>
                           <span>Request Case Study</span>
@@ -80,24 +88,27 @@ function ProfileProjects() {
             ))}
           </div>
 
-          {/* Call to Action */}
+          {/* Call to Action (Rich Woven Cobalt Showcase Banner) */}
           <div className="text-center mt-5 project-card">
-            <div className="card p-4 p-md-5">
-              <h4 style={{ fontWeight: 700, color: 'var(--bs-body-color)', marginBottom: '0.5rem' }}>
-                Need a Custom Solution Built?
+            <div className="sk-cobalt-woven rounded-4 p-4 p-md-5 shadow-lg">
+              <span className="sk-cobalt-sky d-block mb-1" style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                Custom Engineering
+              </span>
+              <h4 style={{ fontWeight: 800, color: '#FFFFFF', marginBottom: '0.5rem', fontSize: '1.45rem' }}>
+                Need a <span className="sk-cobalt-sky">Custom Solution</span> Built?
               </h4>
-              <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 1.5rem' }}>
+              <p className="sk-cobalt-woven-muted" style={{ fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 1.5rem' }}>
                 Whether you need an e-commerce platform, a corporate website, or an interactive web app, we provide end-to-end implementation.
               </p>
               <div className="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="#contact" className="btn btn-primary">
+                <a href="#contact" className="btn btn-accent">
                   <i className="bi bi-envelope me-1"></i>
                   <span>Inquire About Your Project</span>
                 </a>
-                <a 
-                  href="https://github.com/As244-350-df" 
-                  className="btn btn-brand-outline" 
-                  target="_blank" 
+                <a
+                  href="https://github.com/As244-350-df"
+                  className="btn btn-brand-outline-light"
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   <i className="bi bi-github me-1"></i>

@@ -16,7 +16,17 @@ function CourseCard({ course }) {
   const nextIncompleteLesson = lessons.find((l) => !completedSlugs.includes(l.slug)) || lessons[0] || null
 
   return (
-    <article className="surface-card p-4 h-100 d-flex flex-column justify-content-between">
+    <article className="surface-card overflow-hidden h-100 d-flex flex-column justify-content-between">
+      <div
+        className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between"
+        style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.05em' }}
+      >
+        <span className="text-truncate">{category?.displayTitle || category?.title}</span>
+        <span className="tabular-nums flex-shrink-0" style={{ color: '#7DD3FC' }}>
+          {course.logicalModules?.length || course.modules.length} {ui.modulesLabel}
+        </span>
+      </div>
+      <div className="p-4 flex-grow-1 d-flex flex-column justify-content-between">
       <div>
         <div className="d-flex align-items-start justify-content-between gap-2 mb-3">
           <div
@@ -160,6 +170,7 @@ function CourseCard({ course }) {
             )}
           </div>
         </div>
+      </div>
       </div>
     </article>
   )

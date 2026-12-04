@@ -8,7 +8,7 @@ import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CodePlayground from '../../components/academy/CodePlayground'
 import QuizWidget from '../../components/academy/QuizWidget'
 import BinaryVisualizer from '../../components/academy/BinaryVisualizer'
-import ConceptDiagram from '../../components/academy/ConceptDiagram'
+import { renderEducationalComponent } from '../../components/academy/educationalRenderer'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import FormattedText from '../../components/academy/FormattedText'
 import { stripFormatting } from '../../utils/formatText'
@@ -234,11 +234,11 @@ function LessonPage() {
                     key={item.slug}
                     to={`/learn/${course.slug}/${item.slug}`}
                     onClick={closeOnSelect ? () => setMobileOutlineOpen(false) : undefined}
-                    className="p-2 rounded-2 text-decoration-none d-flex align-items-start gap-2"
+                    className={`p-2 rounded-2 text-decoration-none d-flex align-items-start gap-2 ${active ? 'sk-cobalt-woven' : ''}`}
                     style={{
-                      backgroundColor: active ? 'var(--bg-surface-alt)' : 'transparent',
-                      border: active ? '1px solid var(--border-accent)' : '1px solid transparent',
-                      color: active ? 'var(--color-primary)' : 'var(--text-muted)',
+                      backgroundColor: active ? undefined : 'transparent',
+                      border: active ? '1px solid rgba(255,255,255,0.2)' : '1px solid transparent',
+                      color: active ? '#FFFFFF' : 'var(--text-muted)',
                       fontSize: '0.82rem',
                       fontWeight: active ? 700 : 500
                     }}
@@ -246,7 +246,7 @@ function LessonPage() {
                     <i
                       className={`bi ${done ? 'bi-check-circle-fill' : 'bi-circle'}`}
                       style={{
-                        color: done ? 'var(--color-primary)' : 'var(--text-subtle)',
+                        color: active ? '#7DD3FC' : done ? 'var(--color-primary)' : 'var(--text-subtle)',
                         marginTop: '2px',
                         flexShrink: 0
                       }}
@@ -307,7 +307,7 @@ function LessonPage() {
 
       <NavBar />
 
-      <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+      <main className="sk-cobalt-surface-band">
         <AcademyNavigator activeCategorySlug={course.category} activeCourseSlug={course.slug} />
 
         <div className="container py-4 py-lg-5" style={{ maxWidth: '1200px' }}>
@@ -448,83 +448,87 @@ function LessonPage() {
             {/* Desktop Sticky Course Outline Sidebar */}
             <aside className="col-lg-3 d-none d-lg-block">
               <div
-                className="surface-card p-3"
+                className="card overflow-hidden"
                 style={{ position: 'sticky', top: '5.5rem', maxHeight: 'calc(100vh - 6.5rem)', overflowY: 'auto' }}
               >
-                <div className="d-flex align-items-center justify-content-between mb-1">
-                  <Link
-                    to={`/learn/${course.slug}`}
-                    className="text-decoration-none"
-                    style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-main)' }}
-                  >
-                    {course.title}
-                  </Link>
-                  <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                    {completedInCourse.length}/{totalLessons}
-                  </span>
+                <div className="sk-cobalt-woven p-3">
+                  <div className="d-flex align-items-center justify-content-between mb-2">
+                    <Link
+                      to={`/learn/${course.slug}`}
+                      className="text-decoration-none"
+                      style={{ fontWeight: 800, fontSize: '0.92rem', color: '#FFFFFF' }}
+                    >
+                      {course.title}
+                    </Link>
+                    <span className="tabular-nums sk-cobalt-sky" style={{ fontSize: '0.76rem', fontWeight: 700 }}>
+                      {completedInCourse.length}/{totalLessons}
+                    </span>
+                  </div>
+                  <div style={{ height: '4px', borderRadius: '3px', backgroundColor: 'rgba(255,255,255,0.22)', overflow: 'hidden' }}>
+                    <div
+                      style={{
+                        width: `${coursePercent}%`,
+                        height: '100%',
+                        backgroundColor: coursePercent === 100 ? 'var(--brand-accent)' : '#7DD3FC'
+                      }}
+                    />
+                  </div>
                 </div>
 
-                <div className="mb-2" style={{ height: '4px', borderRadius: '3px', backgroundColor: 'var(--bg-surface-soft)', overflow: 'hidden' }}>
-                  <div
-                    style={{
-                      width: `${coursePercent}%`,
-                      height: '100%',
-                      backgroundColor: coursePercent === 100 ? 'var(--color-accent)' : 'var(--color-primary)'
-                    }}
-                  />
-                </div>
+                <div className="p-3">
+                  <div className="mb-2">
+                    <input
+                      type="search"
+                      className="form-control form-control-sm"
+                      value={sidebarFilter}
+                      onChange={(e) => setSidebarFilter(e.target.value)}
+                      placeholder={ui.filterLessonsPlaceholder}
+                      aria-label={ui.filterLessonsPlaceholder}
+                    />
+                  </div>
 
-                <div className="mb-2">
-                  <input
-                    type="search"
-                    className="form-control form-control-sm"
-                    value={sidebarFilter}
-                    onChange={(e) => setSidebarFilter(e.target.value)}
-                    placeholder={ui.filterLessonsPlaceholder}
-                    aria-label={ui.filterLessonsPlaceholder}
-                  />
+                  <div className="d-flex flex-column gap-3">{renderSidebarModules(false)}</div>
                 </div>
-
-                <div className="d-flex flex-column gap-3">{renderSidebarModules(false)}</div>
               </div>
             </aside>
 
             {/* Main 18-Element Bilingual Lesson Content */}
             <article className="col-lg-9">
               {/* 1. Title & Header Meta */}
-              <header className="surface-card p-4 mb-4">
-                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                  <div className="tabular-nums d-flex flex-wrap align-items-center gap-1" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-accent)' }}>
-                    <span>
-                      {ui.lessonLabel} {lessonNumber} / {totalLessons}
+              <header className="card overflow-hidden mb-4">
+                <div className="sk-cobalt-woven px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div className="tabular-nums d-flex flex-wrap align-items-center gap-1" style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>
+                    <span className="sk-cobalt-sky">
+                      {ui.lessonLabel.toUpperCase()} {lessonNumber} / {totalLessons}
                     </span>
-                    <span>·</span>
+                    <span style={{ opacity: 0.7 }}>·</span>
                     <Link
                       to={`/learn/${course.slug}/module/${rawLesson.moduleId}`}
                       className="text-decoration-none"
-                      style={{ color: 'var(--color-primary)' }}
+                      style={{ color: '#FFFFFF' }}
                     >
                       {ui.moduleLabel} {rawLesson.moduleOrder || 1}
                     </Link>
                     {(rawLesson.sectionTitle || rawLesson.sectionTitleEn) && (
                       <>
-                        <span>·</span>
-                        <span style={{ color: 'var(--text-muted)' }}>
+                        <span style={{ opacity: 0.7 }}>·</span>
+                        <span style={{ color: 'rgba(255,255,255,0.88)' }}>
                           {language === 'en' ? rawLesson.sectionTitleEn || rawLesson.sectionTitle : rawLesson.sectionTitle || rawLesson.sectionTitleEn}
                         </span>
                       </>
                     )}
-                    <span>·</span>
+                    <span style={{ opacity: 0.7 }}>·</span>
                     <span>{lesson.level}</span>
-                    <span>·</span>
+                    <span style={{ opacity: 0.7 }}>·</span>
                     <span>{lesson.duration}</span>
                   </div>
+
                   <div className="d-flex flex-wrap align-items-center gap-2">
                     <button
                       type="button"
                       onClick={() => toggleBookmarkLesson(course.slug, lesson.slug, lesson.title)}
-                      className="btn btn-brand-outline btn-sm py-1 px-2"
-                      style={{ minHeight: '32px', fontSize: '0.8rem' }}
+                      className="btn btn-brand-outline-light btn-sm py-1 px-2"
+                      style={{ minHeight: '32px', fontSize: '0.78rem' }}
                     >
                       <i className={`bi ${isBookmarked ? 'bi-bookmark-fill text-accent' : 'bi-bookmark'}`}></i>
                       <span>{isBookmarked ? ui.bookmarkedBtn : ui.bookmarkBtn}</span>
@@ -532,8 +536,8 @@ function LessonPage() {
                     <button
                       type="button"
                       onClick={() => markLessonComplete(course.slug, lesson.slug, lesson.title, !isCompleted)}
-                      className={`btn btn-sm py-1 px-2 ${isCompleted ? 'btn-brand-primary' : 'btn-brand-outline'}`}
-                      style={{ minHeight: '32px', fontSize: '0.8rem' }}
+                      className={`btn btn-sm py-1 px-2 ${isCompleted ? 'btn-accent' : 'btn-brand-outline-light'}`}
+                      style={{ minHeight: '32px', fontSize: '0.78rem' }}
                     >
                       <i className={`bi ${isCompleted ? 'bi-check-circle-fill' : 'bi-check-circle'}`}></i>
                       <span>{isCompleted ? ui.markedComplete : ui.markComplete}</span>
@@ -541,26 +545,28 @@ function LessonPage() {
                   </div>
                 </div>
 
-                <h1 className="mb-3" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', fontWeight: 800 }}>
-                  <FormattedText text={lesson.title} inline />
-                </h1>
+                <div className="p-4">
+                  <h1 className="mb-3" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', fontWeight: 800 }}>
+                    <FormattedText text={lesson.title} inline />
+                  </h1>
 
-                <div className="lead mb-3">
-                  <FormattedText text={lesson.introduction} />
-                </div>
-
-                {sectionAnchors.length > 0 && (
-                  <div className="pt-2 hairline-divider d-flex flex-wrap align-items-center gap-1">
-                    <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-subtle)', marginRight: '0.25rem' }}>
-                      {ui.jumpInLessonLabel}
-                    </span>
-                    {sectionAnchors.map((sec) => (
-                      <a key={sec.id} href={`#${sec.id}`} className="sk-jump-link">
-                        {sec.label}
-                      </a>
-                    ))}
+                  <div className="lead mb-3">
+                    <FormattedText text={lesson.introduction} />
                   </div>
-                )}
+
+                  {sectionAnchors.length > 0 && (
+                    <div className="pt-2 hairline-divider d-flex flex-wrap align-items-center gap-1">
+                      <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-subtle)', marginRight: '0.25rem' }}>
+                        {ui.jumpInLessonLabel}
+                      </span>
+                      {sectionAnchors.map((sec) => (
+                        <a key={sec.id} href={`#${sec.id}`} className="sk-jump-link">
+                          {sec.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </header>
 
               {/* 3. Objectives & 4. Prerequisites */}
@@ -591,63 +597,31 @@ function LessonPage() {
                 </div>
               </div>
 
-              {/* 4b. Simple Beginner Guide & Interactive Visual Flow Diagram */}
+              {/* 4b. Simple Beginner Guide & Interactive Visual Flow Diagram via renderEducationalComponent */}
               {lesson.beginnerGuide && (
-                <section id="sec-visual-guide" className="surface-card p-4 mb-4">
-                  <div className="mb-3">
-                    <span className="section-kicker">{ui.visualFigureLabel}</span>
-                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-0">
-                      {ui.beginnerGuideHeading}
-                    </h2>
-                  </div>
-
-                  <div className="row g-3 mb-3">
-                    <div className="col-md-6">
-                      <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-primary)' }} className="mb-1">
-                          {ui.whatIsItLabel}
-                        </div>
-                        <div style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
-                          <FormattedText text={lesson.beginnerGuide.whatIsIt} />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="col-md-6">
-                      <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-accent)' }} className="mb-1">
-                          {ui.analogyLabel}
-                        </div>
-                        <div style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
-                          <FormattedText text={lesson.beginnerGuide.realLifeAnalogy} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {lesson.beginnerGuide.howItWorksSteps?.length > 0 && (
-                    <div className="mb-3">
-                      <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-subtle)' }} className="mb-2">
-                        {ui.howItWorksLabel}
-                      </div>
-                      <div className="row g-2">
-                        {lesson.beginnerGuide.howItWorksSteps.map((stepText, idx) => (
-                          <div key={idx} className="col-md-4">
-                            <div className="p-3 rounded-3 h-100" style={{ backgroundColor: 'var(--bs-body-bg)', border: '1px solid var(--bs-border-color)' }}>
-                              <div className="tabular-nums mb-1" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-primary)' }}>
-                                {language === 'en' ? `STEP ${idx + 1}` : `SITEPE ${idx + 1}`}
-                              </div>
-                              <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-                                <FormattedText text={stepText} inline />
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                <>
+                  {renderEducationalComponent(
+                    {
+                      id: `${lesson.slug}-beginner-explanation`,
+                      type: 'explanation',
+                      sectionId: 'sec-visual-guide',
+                      title: ui.beginnerGuideHeading,
+                      whatIsIt: lesson.beginnerGuide.whatIsIt,
+                      realLifeAnalogy: lesson.beginnerGuide.realLifeAnalogy,
+                      steps: lesson.beginnerGuide.howItWorksSteps || []
+                    },
+                    { language }
                   )}
-
-                  <ConceptDiagram guide={lesson.beginnerGuide} language={language} />
-                </section>
+                  {lesson.beginnerGuide.diagramType &&
+                    renderEducationalComponent(
+                      {
+                        id: `${lesson.slug}-flow-diagram`,
+                        type: 'flow-diagram',
+                        guide: lesson.beginnerGuide
+                      },
+                      { language }
+                    )}
+                </>
               )}
 
               {/* 5. Detailed Explanation */}
@@ -713,71 +687,24 @@ function LessonPage() {
               {/* Optional Interactive Binary Lab for CS lessons */}
               {showBinarySim && <BinaryVisualizer />}
 
-              {/* 8. Code Examples + Integrated Live Sandbox */}
-              {lesson.codeExample && (
-                <section id="sec-codelab" className="mb-4">
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-2">
-                    {ui.sandboxSectionHeading}
-                  </h2>
-                  <CodePlayground
-                    key={`${course.slug}-${lesson.slug}-main`}
-                    initialCode={lesson.codeExample}
-                    sandboxType={lesson.sandboxType || course.sandboxType}
-                    title={`${language === 'en' ? 'Try Live Code' : 'Yesezani Code'}: ${stripFormatting(lesson.title)}`}
-                    solutionCode={lesson.exercises?.[0]?.solution || ''}
-                  />
-                </section>
-              )}
-
-              {/* 9. Line-by-Line Code Explanations & 10. Expected Output */}
-              <div className="row g-3 mb-4">
-                {lesson.lineByLine?.length > 0 && (
-                  <div className="col-lg-7">
-                    <section className="surface-card p-4 h-100">
-                      <h2 style={{ fontSize: '1.12rem', fontWeight: 800 }} className="mb-3">
-                        {ui.lineByLineHeading}
-                      </h2>
-                      <div className="d-flex flex-column gap-2">
-                        {lesson.lineByLine.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="p-2 rounded-2"
-                            style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}
-                          >
-                            <code style={{ color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.84rem' }}>
-                              {item.line}
-                            </code>
-                            <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                              <FormattedText text={item.meaning} inline />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  </div>
+              {/* 8. Code Examples + Integrated Live Sandbox + Line-by-Line Walkthrough via renderEducationalComponent */}
+              {lesson.codeExample &&
+                renderEducationalComponent(
+                  {
+                    id: `${course.slug}-${lesson.slug}-main-code`,
+                    type: 'code-block',
+                    sectionId: 'sec-codelab',
+                    heading: ui.sandboxSectionHeading,
+                    title: `${language === 'en' ? 'Try Live Code' : 'Yesezani Code'}: ${stripFormatting(lesson.title)}`,
+                    code: lesson.codeExample,
+                    sandboxType: lesson.sandboxType || course.sandboxType,
+                    solutionCode: lesson.exercises?.[0]?.solution || '',
+                    lineByLine: lesson.lineByLine || [],
+                    expectedOutput: lesson.expectedOutput || '',
+                    interactive: true
+                  },
+                  { language }
                 )}
-
-                {lesson.expectedOutput && (
-                  <div className="col-lg-5">
-                    <section className="surface-card p-4 h-100">
-                      <h2 style={{ fontSize: '1.12rem', fontWeight: 800 }} className="mb-3">
-                        {ui.expectedOutputHeading}
-                      </h2>
-                      <pre
-                        className="p-3 rounded-2 mb-0"
-                        style={{
-                          backgroundColor: '#070d1a',
-                          color: '#e2e8f0',
-                          fontSize: '0.84rem',
-                          whiteSpace: 'pre-wrap'
-                        }}
-                      >
-                        {lesson.expectedOutput}
-                      </pre>
-                    </section>
-                  </div>
-                )}
-              </div>
 
               {/* 11. Applied Practice Lab */}
               {lesson.practicalDemo?.scenarioTitle && (
@@ -894,21 +821,28 @@ function LessonPage() {
 
               {/* 16. Assessment / Mini-Challenge */}
               {lesson.assessment?.title && (
-                <section className="surface-card-alt p-4 mb-4">
-                  <span className="section-kicker mb-1">Mini-Project Assessment</span>
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: 800 }} className="mb-2">
-                    <FormattedText text={lesson.assessment.title} inline />
-                  </h2>
-                  <div className="mb-2" style={{ color: 'var(--text-muted)' }}>
-                    <FormattedText text={lesson.assessment.prompt} />
+                <section className="card overflow-hidden mb-4">
+                  <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                      Mini-Project Assessment
+                    </span>
+                    <i className="bi bi-award" style={{ color: '#7DD3FC', fontSize: '1rem' }}></i>
                   </div>
-                  {lesson.assessment.passingCriteria?.length > 0 && (
-                    <ul className="ps-3 mb-0" style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-                      {lesson.assessment.passingCriteria.map((c, idx) => (
-                        <li key={idx}><FormattedText text={c} inline /></li>
-                      ))}
-                    </ul>
-                  )}
+                  <div className="p-4">
+                    <h2 style={{ fontSize: '1.15rem', fontWeight: 800 }} className="mb-2">
+                      <FormattedText text={lesson.assessment.title} inline />
+                    </h2>
+                    <div className="mb-2" style={{ color: 'var(--text-muted)' }}>
+                      <FormattedText text={lesson.assessment.prompt} />
+                    </div>
+                    {lesson.assessment.passingCriteria?.length > 0 && (
+                      <ul className="ps-3 mb-0" style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                        {lesson.assessment.passingCriteria.map((c, idx) => (
+                          <li key={idx}><FormattedText text={c} inline /></li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </section>
               )}
 

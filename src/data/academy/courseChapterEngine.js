@@ -7,69 +7,69 @@ import { createLesson } from './curriculumSchema.js'
  * before moving to Variables/Foundations, Decisions, Collections, Architecture, etc.
  */
 
-const SECTION_BLUEPRINTS = {
+const MODULE_GROUP_BLUEPRINTS = {
   programming: [
     {
       id: 'intro',
       order: 1,
-      title: 'Chigawo 1: Kuyamba — Tanthauzo, Ntchito & Code Yoyamba',
-      titleEn: 'Section 1: Introduction — What It Is, Uses & First Code',
-      desc: 'Phunzirani chomwe chilankhulo ichi chili, zomwe chimapanga m’dziko lenileni, ndi kulemba mzere wanu woyamba wa code popanda mantha.',
-      descEn: 'Understand what this language is, what people build with it in real life, and run your very first working program step by step.'
+      title: 'Gawo 1: Kuyamba ndi {course} — Tanthauzo, Ntchito & Khodi Yoyamba',
+      titleEn: 'Module 1: Introduction to {course} — What It Is, Uses & First Code',
+      desc: 'Phunzirani chomwe {course} ili, zomwe imapanga m’dziko lenileni, ndi kulemba mzere wanu woyamba wa code popanda mantha.',
+      descEn: 'Understand what {course} is, what people build with it in real life, and run your very first working program step by step.'
     },
     {
       id: 'variables-types',
       order: 2,
-      title: 'Chigawo 2: Variables, Mawu (Strings) ndi Mitundu ya Deta',
-      titleEn: 'Section 2: Variables, Text (Strings) & Core Data Types',
-      desc: 'Dziwani momwe makompyuta amasungira mayina, manambala, mawu, ndi zisankho za True/False m’mabokosi a memory.',
-      descEn: 'Learn how computers store names, numbers, text strings, and True/False values inside labeled memory boxes.'
+      title: 'Gawo 2: Data Types, Variables ndi Mawu (Strings)',
+      titleEn: 'Module 2: Data Types, Variables & Strings',
+      desc: 'Dziwani mitundu ya deta (manambala, mawu/strings, booleans) ndi momwe makompyuta amaisungira m’mabokosi a memory otchedwa variables.',
+      descEn: 'Learn core data types (numbers, text strings, booleans) and how computers store values inside labeled memory boxes called variables.'
     },
     {
       id: 'control-flow',
       order: 3,
-      title: 'Chigawo 3: Ma Operator, Zisankho (if/else) ndi Kubwereza (Loops)',
-      titleEn: 'Section 3: Operators, Decisions (if/else) & Loops',
+      title: 'Gawo 3: Ma Operator, Zisankho (if/else) ndi Kubwereza (Loops)',
+      titleEn: 'Module 3: Operators, Control Flow (if/else) & Loops',
       desc: 'Phunzitsani pulogalamu yanu kuganiza, kuyerekeza zinthu, ndi kubwereza ntchito zokha pogwiritsa ntchito if/else ndi loops.',
       descEn: 'Teach your program how to compare values, make branching decisions, and repeat tasks automatically with loops.'
     },
     {
       id: 'collections',
       order: 4,
-      title: 'Chigawo 4: Kusunga Magulu a Deta (Lists, Arrays, Sets & Maps)',
-      titleEn: 'Section 4: Collections — Storing Lists, Records & Maps',
+      title: 'Gawo 4: Data Collections — Lists, Arrays, Sets & Dictionaries',
+      titleEn: 'Module 4: Data Structures & Collections (Lists, Sets, Maps)',
       desc: 'Konzekerani kusunga mindandanda ya katundu, mayina a ophunzira, ndi ma key-value records mwadongosolo.',
       descEn: 'Organize lists of items, unique sets, and key-value records cleanly instead of juggling dozens of separate variables.'
     },
     {
       id: 'functions-modules',
       order: 5,
-      title: 'Chigawo 5: Ma Functions, Scope & Zida Zothandiza (Modules)',
-      titleEn: 'Section 5: Functions, Scope & Reusable Modules',
+      title: 'Gawo 5: Ma Functions, Scope & Zida Zothandiza',
+      titleEn: 'Module 5: Functions, Scope & Reusable Packages',
       desc: 'Gawani code yanu m’tizigawo tolingana bwino tomwe mungagwiritse ntchito mobwerezabwereza popanda kubwereza zolemba.',
-      descEn: 'Package code into clean, reusable mini-machines (functions) and organize files, packages, and helper modules.'
+      descEn: 'Package code into clean, reusable mini-machines (functions) and organize files, packages, and helper libraries.'
     },
     {
       id: 'oop-files',
       order: 6,
-      title: 'Chigawo 6: Mafailo, Kukonza Zolakwika & Object-Oriented Programming',
-      titleEn: 'Section 6: Files, Error Handling, Testing & OOP',
+      title: 'Gawo 6: Mafailo, Kukonza Zolakwika & Object-Oriented Programming',
+      titleEn: 'Module 6: File Handling, Error Safety, Testing & OOP',
       desc: 'Werengani mafailo, tetezani pulogalamu ku zolakwika (try/catch), ndikupanga Classes ndi Objects zoyenera.',
       descEn: 'Read and save files safely, handle unexpected errors gracefully, write tests, and design Classes & Objects.'
     },
     {
       id: 'applied-ecosystem',
       order: 7,
-      title: 'Chigawo 7: Ntchito Zeniyeni (Web, Databases, Data & Apps)',
-      titleEn: 'Section 7: Applied Real-World Libraries, APIs & Apps',
+      title: 'Gawo 7: Ntchito Zeniyeni (Web, Databases, Data & Apps)',
+      titleEn: 'Module 7: Applied Real-World Libraries, Databases & APIs',
       desc: 'Gwiritsani ntchito luso lanu kupanga ma API, kusunga deta mu database, kujambula ma chart, ndi kumanga ma app enieni.',
       descEn: 'Put your skills to work building real databases, web APIs, data analysis reports, desktop tools, and automation.'
     },
     {
       id: 'senior-architecture',
       order: 8,
-      title: 'Chigawo 8: Ukadaulo Wapamwamba — Liwiro, Concurrency & Chitetezo',
-      titleEn: 'Section 8: Senior Internals, Concurrency, Security & Scale',
+      title: 'Gawo 8: Ukadaulo Wapamwamba — Liwiro, Concurrency & Chitetezo',
+      titleEn: 'Module 8: Senior Internals, Concurrency, Security & Scale',
       desc: 'Mvetsetsani momwe makina amagwirira ntchito mkati, memory safety, async concurrency, algorithms, ndi chitetezo cha production.',
       descEn: 'Master runtime internals, memory optimization, async concurrency, data structures, profiling, and production security.'
     }
@@ -78,48 +78,48 @@ const SECTION_BLUEPRINTS = {
     {
       id: 'intro',
       order: 1,
-      title: 'Chigawo 1: Kuyamba — Tanthauzo, Mmene Web Imagwirira Ntchito & Khodi Yoyamba',
-      titleEn: 'Section 1: Introduction — What It Is, How It Works & First Code',
-      desc: 'Mvetsetsani chomwe chidachi chimachita pa webusayiti ndi kupanga chitsanzo chanu choyamba kuchokera pachiyambi.',
-      descEn: 'Understand what this technology does on the web, how browsers or servers run it, and build your very first working example.'
+      title: 'Gawo 1: Kuyamba ndi {course} — Tanthauzo & Khodi Yoyamba',
+      titleEn: 'Module 1: Introduction to {course} — How It Works & First Code',
+      desc: 'Mvetsetsani chomwe {course} chimachita pa webusayiti ndi kupanga chitsanzo chanu choyamba kuchokera pachiyambi.',
+      descEn: 'Understand what {course} does on the web, how browsers or servers run it, and build your very first working example.'
     },
     {
       id: 'core-blocks',
       order: 2,
-      title: 'Chigawo 2: Zigawo Zoyambira ndi Kapangidwe Koyenera',
-      titleEn: 'Section 2: Core Building Blocks & Everyday Elements',
+      title: 'Gawo 2: Zigawo Zoyambira, Ma Tags & Data Types',
+      titleEn: 'Module 2: Core Building Blocks, Elements & Data Structures',
       desc: 'Phunzirani zizindikiro, ma tags, kapena zomangira zazikulu zomwe zimapanga tsamba kapena component iliyonse.',
       descEn: 'Learn the essential tags, selectors, components, or routes that every real web page relies on.'
     },
     {
       id: 'layout-state',
       order: 3,
-      title: 'Chigawo 3: Maonekedwe, Layout, Responsive Grids & State',
-      titleEn: 'Section 3: Layouts, Grids, Styling & Component State',
+      title: 'Gawo 3: Maonekedwe, Layout, Responsive Grids & State',
+      titleEn: 'Module 3: Layouts, Grids, Styling & Component State',
       desc: 'Pangani masamba okongola omwe amagwira ntchito bwino pa foni ndi kompyuta komanso kusintha zinthu pa screen.',
       descEn: 'Design clean layouts that adapt smoothly on phones and laptops, and manage dynamic UI state cleanly.'
     },
     {
       id: 'forms-interaction',
       order: 4,
-      title: 'Chigawo 4: Ma Forms, Zochitika za Wogwiritsa Ntchito & Validation',
-      titleEn: 'Section 4: Forms, Events, User Input & Routing',
+      title: 'Gawo 4: Ma Forms, Zochitika za Wogwiritsa Ntchito & Validation',
+      titleEn: 'Module 4: Forms, Events, User Input & Routing',
       desc: 'Landirani mayankho a anthu kudzera m’ma forms, tetezani zolakwika za kulowetsa deta, ndi kulumikiza masamba.',
       descEn: 'Handle clicks, forms, validation, navigation routes, and user feedback without confusing errors.'
     },
     {
       id: 'apis-data',
       order: 5,
-      title: 'Chigawo 5: Ma API, Kusintha Deta & Kulumikizana ndi Seva',
-      titleEn: 'Section 5: Data Fetching, APIs, Middleware & Composition',
+      title: 'Gawo 5: Ma API, Kusintha Deta & Kulumikizana ndi Seva',
+      titleEn: 'Module 5: Data Fetching, APIs, Middleware & Composition',
       desc: 'Tumizani ndi kulandira deta kuchokera ku seva kapena database ndikugwirizanitsa zigawo zingapo pamodzi.',
       descEn: 'Fetch and save data across servers and clients cleanly with structured endpoints, middleware, and hooks.'
     },
     {
       id: 'senior-web',
       order: 6,
-      title: 'Chigawo 6: Liwiro, Accessibility, Testing & Chitetezo pa Production',
-      titleEn: 'Section 6: Performance, Accessibility, Testing & Production Security',
+      title: 'Gawo 6: Liwiro, Accessibility, Testing & Chitetezo pa Production',
+      titleEn: 'Module 6: Performance, Accessibility, Testing & Production Security',
       desc: 'Konzekerani mawebusayiti othamanga, otetezedwa ku XSS/CSRF, omwe aliyense angagwiritse ntchito mosavuta.',
       descEn: 'Optimize speed, keyboard/screen-reader accessibility, automated testing, SEO, and production security.'
     }
@@ -128,48 +128,48 @@ const SECTION_BLUEPRINTS = {
     {
       id: 'intro',
       order: 1,
-      title: 'Chigawo 1: Kuyamba — Kodi Database Ndi Chiyani & Ntchito Zake?',
-      titleEn: 'Section 1: Introduction — What Databases Do & Your First Query',
-      desc: 'Mvetsetsani chifukwa chomwe mabizinesi amafunikira database m’malo mwa zolemba zamba ndi kuyesa funso lanu loyamba.',
-      descEn: 'See why apps use databases instead of scattered files, understand tables & rows simply, and run your first query.'
+      title: 'Gawo 1: Kuyamba ndi {course} — Kodi Database Ndi Chiyani?',
+      titleEn: 'Module 1: Introduction to {course} — Databases & First Query',
+      desc: 'Mvetsetsani chifukwa chomwe mabizinesi amafunikira {course} m’malo mwa zolemba zamba ndi kuyesa funso lanu loyamba.',
+      descEn: 'See why apps use {course} instead of scattered files, understand tables & rows simply, and run your first query.'
     },
     {
       id: 'tables-queries',
       order: 2,
-      title: 'Chigawo 2: Matebulo, Columns & Kuwerenga Deta (SELECT & WHERE)',
-      titleEn: 'Section 2: Tables, Data Types & Reading Data Cleanly',
+      title: 'Gawo 2: Data Types, Matebulo & Kuwerenga Deta (SELECT & WHERE)',
+      titleEn: 'Module 2: Data Types, Tables & Reading Records Cleanly',
       desc: 'Dziwani mitundu ya deta (nambala, mawu, masiku), momwe matebulo amamangidwira, ndi kusefa mizere yomwe mukufuna.',
       descEn: 'Learn how rows, columns, and data types work, and how to fetch, filter, and sort exact records.'
     },
     {
       id: 'joins-aggregation',
       order: 3,
-      title: 'Chigawo 3: Kulumikiza Matebulo (JOIN) & Kuwerengera Chiwerengero',
-      titleEn: 'Section 3: Relationships, JOINs, Grouping & Summaries',
+      title: 'Gawo 3: Kulumikiza Matebulo (JOIN) & Kuwerengera Chiwerengero',
+      titleEn: 'Module 3: Relationships, JOINs, Grouping & Summaries',
       desc: 'Lumikizani matebulo osiyanasiyana (monga Makasitomala ndi Maoda) ndi kuwerengera malonda onse mwachangu.',
       descEn: 'Connect related tables together with Primary/Foreign Keys and compute sums, counts, and averages.'
     },
     {
       id: 'design-normalisation',
       order: 4,
-      title: 'Chigawo 4: Kapangidwe Koyera ka Database & Normalisation',
-      titleEn: 'Section 4: Clean Schema Design, Constraints & Normalisation',
+      title: 'Gawo 4: Kapangidwe Koyera ka Database & Normalisation',
+      titleEn: 'Module 4: Clean Schema Design, Constraints & Normalisation',
       desc: 'Pewani kubwerezabwereza deta kapena kusokoneza ma adilesi pogwiritsa ntchito 1NF, 2NF, 3NF ndi constraints.',
       descEn: 'Design clean tables using 1NF, 2NF, and 3NF rules so updates stay fast and data never contradicts itself.'
     },
     {
       id: 'indexing-transactions',
       order: 5,
-      title: 'Chigawo 5: Ma Indexes, Liwiro & Transactions (ACID)',
-      titleEn: 'Section 5: Indexes, Query Tuning & Safe ACID Transactions',
+      title: 'Gawo 5: Ma Indexes, Liwiro & Transactions (ACID)',
+      titleEn: 'Module 5: Indexes, Query Tuning & Safe ACID Transactions',
       desc: 'Fulumizitsani ma queries pa deta yayikulu ndi kuonetsetsa kuti kutumiza ndalama sikusowa pakati.',
       descEn: 'Speed up lookups using indexes and protect multi-step updates with atomic ACID transactions.'
     },
     {
       id: 'admin-security',
       order: 6,
-      title: 'Chigawo 6: Backups, Chitetezo & Kasamalidwe ka Production',
-      titleEn: 'Section 6: Backups, Security Hardening & DBA Operations',
+      title: 'Gawo 6: Backups, Chitetezo & Kasamalidwe ka Production',
+      titleEn: 'Module 6: Backups, Security Hardening & DBA Operations',
       desc: 'Tetezani deta ku SQL injection, ikani ma permissions oyenera, ndi kusunga ma backups otetezedwa.',
       descEn: 'Defend against SQL injection, manage least-privilege roles, test backups, and operate reliable databases.'
     }
@@ -178,40 +178,40 @@ const SECTION_BLUEPRINTS = {
     {
       id: 'intro',
       order: 1,
-      title: 'Chigawo 1: Kuyamba — Tanthauzo Losavuta & Ntchito za Tsiku ndi Tsiku',
-      titleEn: 'Section 1: Introduction — Plain Definition, Big Picture & First Example',
-      desc: 'Yambani pachiyambi popanda kudziwa kalikonse: tanthauzo losavuta, chifukwa chake chikufunika, ndi chitsanzo choyamba.',
-      descEn: 'Start from zero: plain everyday definition, why engineers rely on this topic, and your very first hands-on example.'
+      title: 'Gawo 1: Kuyamba ndi {course} — Tanthauzo Losavuta & Ntchito Zake',
+      titleEn: 'Module 1: Introduction to {course} — Plain Definition & First Example',
+      desc: 'Yambani pachiyambi popanda kudziwa kalikonse: tanthauzo losavuta la {course}, chifukwa chake chikufunika, ndi chitsanzo choyamba.',
+      descEn: 'Start {course} from zero: plain everyday definition, why engineers rely on this topic, and your first hands-on example.'
     },
     {
       id: 'core-foundations',
       order: 2,
-      title: 'Chigawo 2: Mfundo Zoyambira ndi Momwe Zimagwirira Ntchito',
-      titleEn: 'Section 2: Core Foundations & Mental Models',
+      title: 'Gawo 2: Mfundo Zoyambira, Data Types & Momwe Zimagwirira Ntchito',
+      titleEn: 'Module 2: Core Foundations, Data Representation & Mental Models',
       desc: 'Mvetsetsani zigawo zazikulu, malamulo oyambira, ndi momwe mfundozo zimayendera sitepe ndi sitepe.',
-      descEn: 'Build rock-solid intuition for the core building blocks and trace how each piece behaves step by step.'
+      descEn: 'Build rock-solid intuition for core building blocks, data types, and how each piece behaves step by step.'
     },
     {
       id: 'mechanisms-patterns',
       order: 3,
-      title: 'Chigawo 3: Zomangamanga, Ma Algorithm & Njira Zogwirira Ntchito',
-      titleEn: 'Section 3: Core Mechanisms, Structures & Problem Solving',
+      title: 'Gawo 3: Zomangamanga, Ma Algorithm & Njira Zogwirira Ntchito',
+      titleEn: 'Module 3: Core Mechanisms, Structures & Problem Solving',
       desc: 'Gwiritsani ntchito mfundozi pokonza mavuto enieni, kusanthula deta, ndi kupanga zisankho zolondola.',
       descEn: 'Apply core structures, algorithms, or protocols to solve practical problems and compare trade-offs.'
     },
     {
       id: 'applied-systems',
       order: 4,
-      title: 'Chigawo 4: Kugwiritsa Ntchito pa Machitidwe Enieni & Kuyesa',
-      titleEn: 'Section 4: Applied Engineering, Tooling & Verification',
+      title: 'Gawo 4: Kugwiritsa Ntchito pa Machitidwe Enieni & Kuyesa',
+      titleEn: 'Module 4: Applied Engineering, Tooling & Verification',
       desc: 'Onani momwe zipangizo, ma network, ndi mapulogalamu amagwirira ntchito pamodzi m’mabizinesi ndi pa intaneti.',
       descEn: 'Bridge theory with real tools, diagnostics, debugging workflows, and scalable system behavior.'
     },
     {
       id: 'senior-cs',
       order: 5,
-      title: 'Chigawo 5: Ukadaulo Wapamwamba, Kudalirika & Chitetezo',
-      titleEn: 'Section 5: Senior Architecture, Optimization & Security',
+      title: 'Gawo 5: Ukadaulo Wapamwamba, Kudalirika & Chitetezo',
+      titleEn: 'Module 5: Senior Architecture, Optimization & Security',
       desc: 'Dziwani zozama za performance, concurrency, fault tolerance, ndi chitetezo cha akatswiri apamwamba.',
       descEn: 'Deep dive into senior-level performance optimization, reliability, edge cases, and threat defense.'
     }
@@ -220,40 +220,40 @@ const SECTION_BLUEPRINTS = {
     {
       id: 'intro',
       order: 1,
-      title: 'Chigawo 1: Kuyamba — Kudziwa Chidachi & Ntchito Yanu Yoyamba',
-      titleEn: 'Section 1: Introduction — What It Does & Your First Task',
-      desc: 'Yambani pang’onopang’ono: dziwani mawonekedwe a screen, batani lalikulu, ndi kuchita ntchito yanu yoyamba mosavuta.',
-      descEn: 'Start gently with a clear tour of what this tool does, everyday office uses, and your very first completed task.'
+      title: 'Gawo 1: Kuyamba ndi {course} — Kudziwa Chidachi & Ntchito Yoyamba',
+      titleEn: 'Module 1: Introduction to {course} — What It Does & First Task',
+      desc: 'Yambani pang’onopang’ono: dziwani mawonekedwe a {course}, ntchito zake, ndi kuchita ntchito yanu yoyamba mosavuta.',
+      descEn: 'Start {course} gently with a clear tour of what it does, everyday office uses, and your very first completed task.'
     },
     {
       id: 'essentials',
       order: 2,
-      title: 'Chigawo 2: Maluso Ofunikira Tsiku ndi Tsiku (Daily Essentials)',
-      titleEn: 'Section 2: Essential Everyday Skills & Shortcuts',
+      title: 'Gawo 2: Maluso Ofunikira Tsiku ndi Tsiku & Data Formats',
+      titleEn: 'Module 2: Essential Everyday Skills, Formats & Shortcuts',
       desc: 'Phunzirani zomwe zimagwiritsidwa ntchito nthawi zonse ku ofesi, ku sukulu, kapena pa bizinesi yanu.',
-      descEn: 'Master the core formatting, navigation, formulas, files, or safety habits used every single day.'
+      descEn: 'Master core data types, formatting, navigation, formulas, files, or safety habits used every single day.'
     },
     {
       id: 'intermediate-workflows',
       order: 3,
-      title: 'Chigawo 3: Kugwira Ntchito Mwachangu, Kukonza & Kulumikizana',
-      titleEn: 'Section 3: Smarter Organization, Logic & Collaboration',
+      title: 'Gawo 3: Kugwira Ntchito Mwachangu, Kukonza & Kulumikizana',
+      titleEn: 'Module 3: Smarter Organization, Logic & Collaboration',
       desc: 'Pezani njira zochepetsera nthawi pogwiritsa ntchito ma templates, formulas, ma folders, ndi zida za pa intaneti.',
       descEn: 'Work faster and avoid mistakes with structured templates, logical formulas, clean layouts, and cloud sharing.'
     },
     {
       id: 'advanced-mastery',
       order: 4,
-      title: 'Chigawo 4: Luso Lapamwamba, Malipoti & Kuthetsa Mavuto',
-      titleEn: 'Section 4: Advanced Automation, Reporting & Problem Solving',
+      title: 'Gawo 4: Luso Lapamwamba, Malipoti & Kuthetsa Mavuto',
+      titleEn: 'Module 4: Advanced Automation, Reporting & Problem Solving',
       desc: 'Pangani malipoti odabwitsa, konzani mavuto obwera pa kompyuta, ndi kugwiritsa ntchito zida zamphamvu.',
       descEn: 'Build polished reports, lookup tables, interactive presentations, or step-by-step troubleshooting routines.'
     },
     {
       id: 'pro-safety',
       order: 5,
-      title: 'Chigawo 5: Ukadaulo wa Ofesi, Backups & Chitetezo',
-      titleEn: 'Section 5: Professional Workflows, Backups & Digital Safety',
+      title: 'Gawo 5: Ukadaulo wa Ofesi, Backups & Chitetezo',
+      titleEn: 'Module 5: Professional Workflows, Backups & Digital Safety',
       desc: 'Tetezani mafailo anu ku mabala, konzani ma backup odalirika, ndi kugwira ntchito ngati katswiri wa ofesi.',
       descEn: 'Protect sensitive work with reliable backups, strong privacy habits, and top-tier workplace workflows.'
     }
@@ -397,9 +397,18 @@ function makeBeginnerStarterCode(course, uses) {
   }
 }
 
+function getShortCourseName(rawName = '') {
+  return String(rawName || '')
+    .replace(/\s*Complete Track\s*\([^)]*\)/gi, '')
+    .replace(/\s*\([^)]*Core,\s*OOP[^)]*\)/gi, '')
+    .replace(/^Introduction to\s+/i, '')
+    .replace(/^Kuyamba ndi\s+/i, '')
+    .trim() || rawName
+}
+
 function buildBeginnerIntroModule(course, uses) {
-  const titleEn = course.en?.title || course.title
-  const titleNy = course.title
+  const titleEn = getShortCourseName(course.en?.title || course.title)
+  const titleNy = getShortCourseName(course.title)
   const sandboxType = course.sandboxType || 'javascript'
   const starter = makeBeginnerStarterCode(course, uses)
 
@@ -593,10 +602,13 @@ function classifyModuleSection(course, mod) {
     if (/(list|tuple|set|dict|array|collection|json|destructuring|spread|map-set|weakmap|enum|structuredclone)/.test(slugBlob)) {
       return 'collections'
     }
+    if (/(file-handling|pathlib|csv|exception|error-handling|try-except|\boop\b|\bclasses\b|dunder|dataclass|property|descriptor|inheritance|encapsulation|pytest|unit-testing)/.test(slugBlob)) {
+      return 'oop-files'
+    }
     if (/(function|arrow|lambda|scope|closure|args|kwargs|iterator|generator|yield|module|esm|venv|pip|regex|datetime|intl|typing|type-hints|generic|utility-type|overload|this-call|prototype|stdlib|math-random)/.test(slugBlob)) {
       return 'functions-modules'
     }
-    if (/(file|pathlib|csv|exception|error|try|oop|class|dunder|dataclass|property|descriptor|inheritance|encapsulation|test|pytest|mock|unit-testing)/.test(slugBlob)) {
+    if (/(file|class|error|try|test|mock)/.test(slugBlob)) {
       return 'oop-files'
     }
     if (tier === 'Beginner') return 'variables-types'
@@ -703,13 +715,25 @@ function stripLeadingModuleNumber(title = '') {
   return title
     .replace(/^Module\s+\d+\s*[:—-]\s*/i, '')
     .replace(/^Gawo\s+\d+\s*[:—-]\s*/i, '')
+    .replace(/^Unit\s+\d+\s*[:—-]\s*/i, '')
     .trim()
+}
+
+function interpolateCourseName(template = '', courseName = '', lang = 'en') {
+  const short = getShortCourseName(courseName)
+  let out = String(template || '').replace(/\{course\}/g, short || courseName || 'this subject')
+  // Renumber placeholder Module N / Gawo N cleanly after sequential pass
+  if (lang === 'ny') return out
+  return out
 }
 
 export function organizeCourseIntoChapters(course, rawModules) {
   const cat = course.category || 'programming'
-  const blueprints = SECTION_BLUEPRINTS[cat] || SECTION_BLUEPRINTS.programming
+  const blueprints = MODULE_GROUP_BLUEPRINTS[cat] || MODULE_GROUP_BLUEPRINTS.programming
   const bpMap = new Map(blueprints.map((bp) => [bp.id, bp]))
+
+  const courseNameNy = getShortCourseName(course.title || 'Phunziroli')
+  const courseNameEn = getShortCourseName(course.en?.title || course.title || 'This Course')
 
   const uses = getCourseUses(course)
   const modules = [...(rawModules || [])]
@@ -722,7 +746,7 @@ export function organizeCourseIntoChapters(course, rawModules) {
     modules.unshift(buildBeginnerIntroModule(course, uses))
   }
 
-  // Classify every module into its pedagogical Chapter/Section
+  // Classify every unit into its logical Module
   const annotated = modules.map((mod, idx) => {
     const secId = classifyModuleSection(course, mod)
     const bp = bpMap.get(secId) || blueprints[0]
@@ -736,37 +760,83 @@ export function organizeCourseIntoChapters(course, rawModules) {
     }
   })
 
-  // Stable pedagogical sort: Chapter Order -> Within-Chapter Priority -> Original order
+  // Stable pedagogical sort: Module Order -> Within-Module Priority -> Original order
   annotated.sort((a, b) => {
     if (a.secOrder !== b.secOrder) return a.secOrder - b.secOrder
     if (a.priority !== b.priority) return a.priority - b.priority
     return a.origIdx - b.origIdx
   })
 
-  // Renumber sequentially Module 1..N with clean Chapter metadata attached
+  // Compute contiguous 1..M sequential numbering for populated logical Modules
+  const seqMap = new Map()
+  let nextSeq = 1
+  for (const entry of annotated) {
+    if (!seqMap.has(entry.bp.id)) {
+      seqMap.set(entry.bp.id, nextSeq++)
+    }
+  }
+
+  // Renumber sequentially 1..N with rich logical Module metadata attached
   return annotated.map((entry, idx) => {
     const num = idx + 1
     const { mod, bp } = entry
+    const seqOrder = seqMap.get(bp.id) || bp.order
     const cleanEn = stripLeadingModuleNumber(mod.__cleanTitleEn || mod.titleEn || mod.title)
     const cleanNy = stripLeadingModuleNumber(mod.__cleanTitleNy || mod.title || mod.titleEn)
 
-    // Keep tier tag clean in Ny if generated
     const tierSuffixNy =
       mod.__tierPrefix && !cleanNy.includes(`(${mod.__tierPrefix})`)
         ? ` (${mod.__tierPrefix})`
         : ''
 
+    const modGroupTitleNy = interpolateCourseName(bp.title, courseNameNy, 'ny').replace(/^Gawo\s+\d+:/i, `Gawo ${seqOrder}:`)
+    const modGroupTitleEn = interpolateCourseName(bp.titleEn, courseNameEn, 'en').replace(/^Module\s+\d+:/i, `Module ${seqOrder}:`)
+    const modGroupDescNy = interpolateCourseName(bp.desc, courseNameNy, 'ny')
+    const modGroupDescEn = interpolateCourseName(bp.descEn, courseNameEn, 'en')
+
     return {
       ...mod,
       order: num,
       sectionId: bp.id,
-      sectionOrder: bp.order,
-      sectionTitle: bp.title,
-      sectionTitleEn: bp.titleEn,
-      sectionDesc: bp.desc,
-      sectionDescEn: bp.descEn,
-      title: `Gawo ${num}: ${cleanNy}${tierSuffixNy}`,
-      titleEn: `Module ${num}: ${cleanEn}`
+      sectionOrder: seqOrder,
+      sectionTitle: modGroupTitleNy,
+      sectionTitleEn: modGroupTitleEn,
+      sectionDesc: modGroupDescNy,
+      sectionDescEn: modGroupDescEn,
+      moduleGroupId: bp.id,
+      moduleGroupOrder: seqOrder,
+      moduleGroupTitle: modGroupTitleNy,
+      moduleGroupTitleEn: modGroupTitleEn,
+      title: `Mutu ${num}: ${cleanNy}${tierSuffixNy}`,
+      titleEn: `Unit ${num}: ${cleanEn}`
     }
   })
+}
+
+export function buildLogicalModuleGroups(course, units = []) {
+  const map = new Map()
+  for (const unit of units) {
+    const id = unit.moduleGroupId || unit.sectionId || 'general'
+    const order = unit.moduleGroupOrder || unit.sectionOrder || 1
+    if (!map.has(id)) {
+      map.set(id, {
+        id,
+        slug: `${course.slug}-${id}`,
+        order,
+        title: unit.moduleGroupTitle || unit.sectionTitle || `Gawo ${order}`,
+        titleEn: unit.moduleGroupTitleEn || unit.sectionTitleEn || `Module ${order}`,
+        description: unit.sectionDesc || '',
+        descriptionEn: unit.sectionDescEn || unit.sectionDesc || '',
+        units: [],
+        lessons: [],
+        lessonCount: 0
+      })
+    }
+    const group = map.get(id)
+    group.units.push(unit)
+    const unitLessons = unit.lessons || []
+    group.lessons.push(...unitLessons)
+    group.lessonCount += unitLessons.length
+  }
+  return [...map.values()].sort((a, b) => a.order - b.order)
 }

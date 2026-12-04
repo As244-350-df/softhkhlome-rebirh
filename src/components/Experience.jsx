@@ -1,5 +1,6 @@
 import React from 'react'
 import OfficeImg from '../images/undraw_in-the-office_e7pg.svg'
+import { SplitDiscMatrix } from './GeometricMotif'
 
 function Experience({ pageName }) {
   const highlights = [
@@ -26,7 +27,9 @@ function Experience({ pageName }) {
         {/* Header */}
         <div className="text-center mb-5">
           <span className="section-kicker">Track Record</span>
-          <h2 className="section-title">Professional Experience</h2>
+          <h2 className="section-title">
+            Professional <span className="sk-cobalt-sky">Experience</span>
+          </h2>
           <p className="section-subtitle">
             Dedicated years of full-stack development and responsive interface craft.
           </p>
@@ -37,9 +40,12 @@ function Experience({ pageName }) {
           <div className="col-lg-6">
             <div className="sk-cobalt-glass h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
               <div>
-                <span className="d-inline-block mb-2" style={{ fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.06em', color: 'rgba(255, 255, 255, 0.88)' }}>
-                  Milestone Journey
-                </span>
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <span className="sk-cobalt-sky" style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    Milestone Journey
+                  </span>
+                  <SplitDiscMatrix rows={2} cols={4} size={13} gap={5} variant="on-cobalt" />
+                </div>
                 <h3 style={{ fontWeight: 800, marginBottom: '0.9rem', fontSize: '1.45rem' }}>
                   Hands-On Full-Stack &amp; UI Development
                 </h3>
@@ -53,7 +59,7 @@ function Experience({ pageName }) {
               <div className="pt-3 cobalt-divider" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.22)' }}>
                 <span
                   className="stat-number d-block"
-                  style={{ fontWeight: 800, fontSize: '1.75rem', color: '#FFFFFF', fontFamily: 'Manrope, sans-serif' }}
+                  style={{ fontWeight: 700, fontSize: '1.75rem', color: '#FFFFFF', fontFamily: 'Poppins, sans-serif' }}
                 >
                   3+ Years
                 </span>
@@ -82,26 +88,21 @@ function Experience({ pageName }) {
         <div className="row g-4 align-items-stretch">
           {highlights.map((item, idx) => (
             <div className="col-md-4" key={idx}>
-              <div className="card h-100 p-4">
-                <div
-                  className="mb-3 d-flex align-items-center justify-content-center"
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '10px',
-                    backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)',
-                    color: 'var(--bs-link-color)',
-                    fontSize: '1.25rem'
-                  }}
-                >
-                  <i className={`bi ${item.icon}`}></i>
+              <div className="card h-100 overflow-hidden">
+                <div className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between">
+                  <span className="tabular-nums" style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+                    PILLAR 0{idx + 1}
+                  </span>
+                  <i className={`bi ${item.icon}`} style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
                 </div>
-                <h5 style={{ fontWeight: 700, fontSize: '1.08rem', color: 'var(--bs-body-color)', marginBottom: '0.45rem' }}>
-                  {item.title}
-                </h5>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--bs-secondary-color)', lineHeight: 1.6 }}>
-                  {item.desc}
-                </p>
+                <div className="p-4">
+                  <h5 style={{ fontWeight: 700, fontSize: '1.08rem', color: 'var(--bs-body-color)', marginBottom: '0.45rem' }}>
+                    {item.title}
+                  </h5>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--bs-secondary-color)', lineHeight: 1.6 }}>
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

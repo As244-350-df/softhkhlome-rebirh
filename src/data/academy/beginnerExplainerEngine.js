@@ -356,3 +356,48 @@ export function buildBeginnerGuideAndDiagram(lesson, course, language = 'ny') {
     }
   }
 }
+
+export function buildEducationalBlocks(lesson, course, language = 'ny') {
+  if (!lesson) return []
+  const isEn = language === 'en'
+  const guide = lesson.beginnerGuide || buildBeginnerGuideAndDiagram(lesson, course, language)
+  const blocks = []
+
+  if (guide) {
+    blocks.push({
+      id: `${lesson.slug}-explanation`,
+      type: 'explanation',
+      title: isEn ? 'Simple Beginner Guide & Mental Model' : 'Kufotokoza Kosavuta kwa Oyamba',
+      whatIsIt: guide.whatIsIt,
+      realLifeAnalogy: guide.realLifeAnalogy,
+      steps: guide.howItWorksSteps || []
+    })
+
+    if (guide.diagramType) {
+      blocks.push({
+        id: `${lesson.slug}-diagram`,
+        type: 'flow-diagram',
+        title: guide.diagramTitle,
+        guide
+      })
+    }
+  }
+
+  if (lesson.codeExample) {
+    blocks.push({
+      id: `${lesson.slug}-code`,
+      type: 'code-block',
+      title: isEn
+        ? `Interactive Code Example: ${cleanText(lesson.titleEn || lesson.title)}`
+        : `Chitsanzo cha Code & Kufotokoza: ${cleanText(lesson.title)}`,
+      code: lesson.codeExample,
+      sandboxType: lesson.sandboxType || course?.sandboxType || 'javascript',
+      lineByLine: lesson.lineByLine || [],
+      expectedOutput: lesson.expectedOutput || '',
+      solutionCode: lesson.exercises?.[0]?.solution || '',
+      interactive: true
+    })
+  }
+
+  return blocks
+}

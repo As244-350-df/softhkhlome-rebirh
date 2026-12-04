@@ -4,9 +4,9 @@ import { DATABASE_MASTERY } from './masteryDatabases.js'
 import { CS_MASTERY } from './masteryCS.js'
 import { LITERACY_MASTERY } from './masteryLiteracy.js'
 import { expandCourseModulesToMinimum } from './curriculumExpander60.js'
-import { organizeCourseIntoChapters } from './courseChapterEngine.js'
+import { organizeCourseIntoChapters, buildLogicalModuleGroups } from './courseChapterEngine.js'
 import { FOUNDATIONAL_EN_PATCHES } from './foundationalEnglishPatches.js'
-import { buildBeginnerGuideAndDiagram } from './beginnerExplainerEngine.js'
+import { buildBeginnerGuideAndDiagram, buildEducationalBlocks } from './beginnerExplainerEngine.js'
 import { TOPICS_60_PROGRAMMING } from './topics60Programming.js'
 import { TOPICS_60_WEBDEV } from './topics60WebDev.js'
 import { TOPICS_60_DATABASES } from './topics60Databases.js'
@@ -181,18 +181,24 @@ export function enrichAllCourses(rawCourses) {
     const courseTopicPack = ALL_TOPIC_PACKS_60[course.slug] || []
     const expandedModules = expandCourseModulesToMinimum(course, normalizedModules, courseTopicPack, 60)
 
-    // Group modules into progressive beginner-to-senior Chapters & ensure Section 1 starts from zero
-    const chapterOrganizedModules = organizeCourseIntoChapters(course, expandedModules)
+    const courseWithEn = {
+      ...course,
+      en: mastery.en || null
+    }
+
+    // Group units into logical beginner-to-senior Modules (e.g. Module 1: Introduction to Python, Module 2: Data Types)
+    const chapterOrganizedModules = organizeCourseIntoChapters(courseWithEn, expandedModules)
+    const logicalModules = buildLogicalModuleGroups(courseWithEn, chapterOrganizedModules)
     const expandedAddedCount = Math.max(0, chapterOrganizedModules.length - normalizedModules.length)
 
     const addedHours = addedLessonCount * 2 + Math.round(expandedAddedCount * 0.4)
     const expertPillars = Array.isArray(mastery.expertPillars) ? mastery.expertPillars : []
 
     return {
-      ...course,
+      ...courseWithEn,
       estimatedHours: course.estimatedHours + addedHours,
       modules: chapterOrganizedModules,
-      en: mastery.en || null,
+      logicalModules,
       expertPillars
     }
   })
@@ -260,7 +266,8 @@ export function localizeLesson(lesson, language = 'ny', course = null) {
     const beginnerGuide = buildBeginnerGuideAndDiagram(lesson, course, 'ny')
     return {
       ...lesson,
-      beginnerGuide
+      beginnerGuide,
+      educationalBlocks: buildEducationalBlocks({ ...lesson, beginnerGuide }, course, 'ny')
     }
   }
 
@@ -381,8 +388,10 @@ export function localizeLesson(lesson, language = 'ny', course = null) {
     isFoundationalBilingualFallback: !(patch?.introEn || lesson.introEn)
   }
 
+  const beginnerGuide = buildBeginnerGuideAndDiagram(localizedLesson, course, 'en')
   return {
     ...localizedLesson,
-    beginnerGuide: buildBeginnerGuideAndDiagram(localizedLesson, course, 'en')
+    beginnerGuide,
+    educationalBlocks: buildEducationalBlocks({ ...localizedLesson, beginnerGuide }, course, 'en')
   }
 }

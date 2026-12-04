@@ -2,7 +2,7 @@
    Softkhlome Bootstrap 5 Editorial Design System
    Light: Electric Cobalt (#004CF6) + Crisp White (#FFFFFF) + Coral (#FF5A36)
    Dark:  Deep Obsidian (#060913) + Midnight Slate (#0E1428) + Coral (#FF5A36)
-   Typography: Manrope (Display) + DM Sans (Body)
+   Typography: Poppins (Display, UI & Body)
    ======================================================== */
 
 :root,
@@ -159,10 +159,10 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden !important;
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   background-color: var(--bs-body-bg);
   color: var(--bs-body-color);
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -190,13 +190,13 @@ body {
 }
 
 /* ========================================================
-   Editorial Typography Hierarchy
+   Editorial Typography Hierarchy (Poppins)
    ======================================================== */
 h1, h2, h3, h4, h5, h6,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
 .navbar-brand, .font-display {
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.028em;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
   color: var(--bs-body-color);
   text-wrap: balance;
   margin-top: 0;
@@ -205,9 +205,10 @@ h1, h2, h3, h4, h5, h6,
 /* Clean Unboxed Editorial Kickers (Strict Coral Budget -> Cobalt Lead) */
 .section-kicker {
   display: inline-block;
-  font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-weight: 700;
   color: var(--bs-link-color);
   margin-bottom: 0.5rem;
@@ -215,9 +216,10 @@ h1, h2, h3, h4, h5, h6,
 
 .section-kicker-orange {
   display: inline-block;
-  font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-weight: 700;
   color: var(--bs-link-color);
   margin-bottom: 0.5rem;
@@ -316,8 +318,8 @@ p, .font-body {
 .btn-brand-accent,
 .btn-brand-outline,
 .btn-brand-outline-light {
-  font-family: 'Manrope', system-ui, sans-serif;
-  font-weight: 700;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
   font-size: 0.92rem;
   border-radius: var(--radius-sm);
   padding: 0.65rem 1.35rem;
@@ -433,7 +435,7 @@ p, .font-body {
   border: none;
   background: transparent;
   color: var(--bs-secondary-color);
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 600;
   font-size: 0.85rem;
   padding: 0.5rem 1rem;
@@ -484,7 +486,7 @@ body.dark .segmented-tab.active {
 }
 
 .form-label {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   color: var(--bs-body-color);
   font-weight: 700;
   font-size: 0.86rem;
@@ -670,9 +672,9 @@ body.dark .lesson-rich-text .lesson-inline-code {
 }
 
 .lesson-rich-text .lesson-subhead {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 0.96rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--bs-link-color);
   margin: 0.85rem 0 0.35rem;
 }
@@ -687,7 +689,7 @@ body.dark .lesson-rich-text .lesson-inline-code {
   padding: 0.38rem 0.72rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--bs-secondary-color);
@@ -731,3 +733,117 @@ body.dark .lesson-rich-text .lesson-inline-code {
   color: var(--bs-link-color);
   background-color: var(--bs-body-bg);
 }
+
+/* ========================================================
+   Balanced Editorial Split Panels & Rich Woven Cobalt Surfaces
+   Electric Cobalt (#004CF6) -> Deep Royal Cobalt (#001B73)
+   ======================================================== */
+.sk-cobalt-woven {
+  background-color: #004CF6;
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.2) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23000E47' fill-opacity='0.28'%3E%3Crect x='4' y='4' width='3' height='16'/%3E%3Crect x='10' y='4' width='3' height='16'/%3E%3Crect x='16' y='4' width='3' height='16'/%3E%3Crect x='28' y='4' width='16' height='3'/%3E%3Crect x='28' y='10' width='16' height='3'/%3E%3Crect x='28' y='16' width='16' height='3'/%3E%3Crect x='4' y='28' width='16' height='3'/%3E%3Crect x='4' y='34' width='16' height='3'/%3E%3Crect x='4' y='40' width='16' height='3'/%3E%3Crect x='28' y='28' width='3' height='16'/%3E%3Crect x='34' y='28' width='3' height='16'/%3E%3Crect x='40' y='28' width='3' height='16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(150deg, #004CF6 0%, #0031B8 52%, #001B73 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.sk-cobalt-woven h1,
+.sk-cobalt-woven h2,
+.sk-cobalt-woven h3,
+.sk-cobalt-woven h4,
+.sk-cobalt-woven h5,
+.sk-cobalt-woven h6,
+.sk-cobalt-woven strong {
+  color: #FFFFFF;
+}
+
+.sk-cobalt-woven-muted {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sk-cobalt-sky {
+  color: #7DD3FC;
+}
+
+/* Cobalt-Tinted Architectural Canvas (Alternates with Full Woven Cobalt & Crisp White) */
+.sk-cobalt-surface-band {
+  background: linear-gradient(180deg, #F0F5FF 0%, #E5EEFF 100%);
+  border-top: 1px solid rgba(0, 76, 246, 0.14);
+  border-bottom: 1px solid rgba(0, 76, 246, 0.14);
+}
+
+.sk-cobalt-surface-band .card,
+.sk-cobalt-surface-band .sk-split-card {
+  background-color: var(--bg-surface-elevated);
+  border-color: rgba(0, 76, 246, 0.16);
+}
+
+[data-bs-theme="dark"] .sk-cobalt-surface-band,
+body.dark .sk-cobalt-surface-band {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(0, 76, 246, 0.15) 0%, transparent 52%),
+    #080E21;
+  border-top: 1px solid rgba(77, 130, 255, 0.16);
+  border-bottom: 1px solid rgba(77, 130, 255, 0.16);
+}
+
+[data-bs-theme="dark"] .sk-cobalt-surface-band .card,
+[data-bs-theme="dark"] .sk-cobalt-surface-band .sk-split-card,
+body.dark .sk-cobalt-surface-band .card,
+body.dark .sk-cobalt-surface-band .sk-split-card {
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-border-color);
+}
+
+.sk-card-cobalt-head {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sk-card-cobalt-foot {
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sk-split-card {
+  background-color: var(--bs-secondary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms var(--ease-out-expo), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sk-split-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.sk-display-light-num {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-token-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-out-expo), box-shadow 160ms ease;
+}
+
+.sk-token-circle:hover {
+  transform: translateY(-2px);
+}
+

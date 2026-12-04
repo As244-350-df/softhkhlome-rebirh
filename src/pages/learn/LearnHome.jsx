@@ -7,6 +7,7 @@ import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
 import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
+import { SplitDiscMatrix } from '../../components/GeometricMotif'
 import { useAcademy } from '../../context/academyContext'
 import {
   ALL_COURSES,
@@ -194,16 +195,16 @@ function LearnHome() {
         </section>
 
         {/* Learner Dashboard Strip */}
-        <section className="py-4" style={{ borderBottom: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+        <section className="py-4 sk-cobalt-surface-band">
           <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="row g-3 align-items-center justify-content-between">
-              <div className="col-lg-7">
-                <div className="d-flex flex-wrap align-items-center gap-3">
+            <div className="sk-split-card overflow-hidden">
+              <div className="row g-0 align-items-stretch">
+                <div className="col-lg-7 p-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style={{ backgroundColor: 'var(--bg-surface-elevated)' }}>
                   <div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--bs-link-color)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                       {ui.dashboardLabel}
                     </div>
-                    <h2 className="mb-0" style={{ fontSize: '1.15rem', fontWeight: 800 }}>
+                    <h2 className="mb-0" style={{ fontSize: '1.18rem', fontWeight: 800 }}>
                       {state.learner.name ? `${ui.welcomeLearner}, ${state.learner.name}` : ui.dashboardTitleDefault}
                     </h2>
                   </div>
@@ -211,39 +212,39 @@ function LearnHome() {
                   <button
                     type="button"
                     onClick={() => setShowProfileForm((prev) => !prev)}
-                    className="btn btn-brand-outline btn-sm py-1 px-2"
-                    style={{ minHeight: '34px', fontSize: '0.8rem' }}
+                    className="btn btn-primary btn-sm py-1 px-3"
+                    style={{ minHeight: '36px', fontSize: '0.82rem' }}
                   >
                     <i className="bi bi-person-gear"></i>
                     <span>{state.learner.name ? ui.editProfile : ui.setName}</span>
                   </button>
                 </div>
-              </div>
 
-              <div className="col-lg-5">
-                <div className="row g-2 text-center">
-                  <div className="col-4">
-                    <div className="p-2 rounded-3" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                      <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-primary)' }}>
-                        {state.enrolledCourses.length}
+                <div className="col-lg-5 sk-cobalt-woven p-3 p-lg-4 d-flex align-items-center">
+                  <div className="row g-2 w-100 text-center">
+                    <div className="col-4">
+                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
+                        <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.2rem', color: '#FFFFFF' }}>
+                          {state.enrolledCourses.length}
+                        </div>
+                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.enrolledStat}</div>
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-subtle)' }}>{ui.enrolledStat}</div>
                     </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="p-2 rounded-3" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                      <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-accent)' }}>
-                        {completedLessonsTotal}
+                    <div className="col-4">
+                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
+                        <div className="tabular-nums sk-cobalt-sky" style={{ fontWeight: 800, fontSize: '1.2rem' }}>
+                          {completedLessonsTotal}
+                        </div>
+                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.completedStat}</div>
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-subtle)' }}>{ui.completedStat}</div>
                     </div>
-                  </div>
-                  <div className="col-4">
-                    <div className="p-2 rounded-3" style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}>
-                      <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--color-primary)' }}>
-                        {certsEarned}
+                    <div className="col-4">
+                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
+                        <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.2rem', color: '#FFFFFF' }}>
+                          {certsEarned}
+                        </div>
+                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.certsStat}</div>
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-subtle)' }}>{ui.certsStat}</div>
                     </div>
                   </div>
                 </div>
@@ -410,45 +411,40 @@ function LearnHome() {
             </div>
 
             <div className="row g-3">
-              {ACADEMY_CATEGORIES.map((rawCat) => {
+              {ACADEMY_CATEGORIES.map((rawCat, idx) => {
                 const cat = localizeCategory(rawCat, language)
                 const count = getCoursesByCategory(cat.slug).length
                 return (
                   <div key={cat.slug} className="col-md-6 col-lg-4">
                     <Link to={cat.route} className="text-decoration-none">
-                      <article className="surface-card p-4 h-100 d-flex flex-column justify-content-between">
+                      <article className="card overflow-hidden h-100 d-flex flex-column justify-content-between">
                         <div>
-                          <div className="d-flex align-items-center justify-content-between mb-3">
-                            <div
-                              className="d-flex align-items-center justify-content-center"
-                              style={{
-                                width: '44px',
-                                height: '44px',
-                                borderRadius: '10px',
-                                backgroundColor: 'var(--bg-surface-soft)',
-                                border: '1px solid var(--border-subtle)',
-                                color: cat.accentVar,
-                                fontSize: '1.3rem'
-                              }}
-                            >
-                              <i className={`bi ${cat.icon}`}></i>
+                          <div className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between">
+                            <div className="d-flex align-items-center gap-2">
+                              <i className={`bi ${cat.icon}`} style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
+                              <span className="tabular-nums" style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+                                TRACK 0{idx + 1}
+                              </span>
                             </div>
-                            <span className="tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }}>
+                            <span className="tabular-nums sk-cobalt-sky" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
                               {count} Courses
                             </span>
                           </div>
-                          <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                            {language === 'en' ? cat.displayTitle : cat.chichewaTitle}
-                          </h3>
-                          <p className="mb-2" style={{ fontSize: '0.82rem', fontWeight: 600, color: cat.accentVar }}>
-                            {cat.title}
-                          </p>
-                          <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                            {language === 'en' ? cat.displayDescription : cat.description}
-                          </p>
+
+                          <div className="p-4">
+                            <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                              {language === 'en' ? cat.displayTitle : cat.chichewaTitle}
+                            </h3>
+                            <p className="mb-2" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--bs-link-color)' }}>
+                              {cat.title}
+                            </p>
+                            <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                              {language === 'en' ? cat.displayDescription : cat.description}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="pt-3 mt-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                        <div className="px-4 py-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
                           <span>{ui.enterTrack}</span>
                           <i className="bi bi-arrow-right"></i>
                         </div>
@@ -461,36 +457,31 @@ function LearnHome() {
               {/* Source & Licensing Registry Card */}
               <div className="col-md-6 col-lg-4">
                 <Link to="/learn/licensing" className="text-decoration-none">
-                  <article className="surface-card-alt p-4 h-100 d-flex flex-column justify-content-between">
+                  <article className="card overflow-hidden h-100 d-flex flex-column justify-content-between">
                     <div>
-                      <div className="d-flex align-items-center justify-content-between mb-3">
-                        <div
-                          className="d-flex align-items-center justify-content-center"
-                          style={{
-                            width: '44px',
-                            height: '44px',
-                            borderRadius: '10px',
-                            backgroundColor: 'var(--bg-surface)',
-                            border: '1px solid var(--border-subtle)',
-                            color: 'var(--color-primary)',
-                            fontSize: '1.3rem'
-                          }}
-                        >
-                          <i className="bi bi-file-earmark-check"></i>
+                      <div className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between">
+                        <div className="d-flex align-items-center gap-2">
+                          <i className="bi bi-file-earmark-check" style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
+                          <span style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+                            REGISTRY
+                          </span>
                         </div>
-                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                        <span className="sk-cobalt-sky" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
                           Compliance &amp; Citations
                         </span>
                       </div>
-                      <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                        {ui.licensingTitle}
-                      </h3>
-                      <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                        {ui.licensingDesc}
-                      </p>
+
+                      <div className="p-4">
+                        <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                          {ui.licensingTitle}
+                        </h3>
+                        <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                          {ui.licensingDesc}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="pt-3 mt-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                    <div className="px-4 py-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
                       <span>{ui.openRegistry}</span>
                       <i className="bi bi-arrow-right"></i>
                     </div>
@@ -501,55 +492,212 @@ function LearnHome() {
           </div>
         </section>
 
-        {/* Full-Bleed #004CF6 Electric Cobalt Mastery Band */}
-        <section className="sk-cobalt-band py-5">
+        {/* Balanced Woven Cobalt + White Editorial Mastery Showcase */}
+        <section className="py-5 sk-cobalt-surface-band">
           <div className="container py-2" style={{ maxWidth: '1160px' }}>
-            <div className="row g-4 align-items-center justify-content-between">
-              <div className="col-lg-7">
-                <span className="section-kicker">
-                  {language === 'en' ? 'Built for Zero-to-Senior Mastery' : 'Kuyambira Pachiyambi Mpaka Ukadaulo'}
-                </span>
-                <h2 className="section-title mb-2" style={{ fontSize: 'clamp(1.65rem, 3vw, 2.3rem)' }}>
-                  {language === 'en'
-                    ? 'Learn Real Engineering With Live Sandboxes & Chichewa Guidance'
-                    : 'Phunzirani Ukadaulo Weniweni Ndi Ma Code Labs & Chichewa'}
-                </h2>
-                <p className="cobalt-lead mb-0" style={{ fontSize: '0.96rem', maxWidth: '58ch' }}>
-                  {language === 'en'
-                    ? 'Every subject spans 60+ structured modules with in-browser code execution, SQL engines, quizzes, and printable completion certificates—zero setup required.'
-                    : 'Phunziro lirilonse lili ndi ma module 60+, mabokosi oyesera ma code, mafunso, ndi ziphaso zosindikiza zomwe zimatheka pa foni kapena kompyuta.'}
-                </p>
-              </div>
+            <div className="row g-4 align-items-stretch">
+              {/* Left Tall Woven Cobalt Showcase Poster */}
               <div className="col-lg-5">
-                <div className="sk-cobalt-glass p-4">
-                  <div className="row g-3 text-center mb-3">
-                    <div className="col-4">
-                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
-                        60+
+                <div
+                  className="sk-cobalt-woven h-100 p-4 p-md-5 d-flex flex-column justify-content-between"
+                  style={{ borderRadius: '18px', boxShadow: 'var(--shadow-lg)' }}
+                >
+                  <div>
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                        Softkhlome Academy
                       </span>
-                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Modules / Course</span>
-                    </div>
-                    <div className="col-4">
-                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
-                        {totalLessonsCount.toLocaleString()}
-                      </span>
-                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Live Lessons</span>
-                    </div>
-                    <div className="col-4">
-                      <span className="stat-number d-block" style={{ fontWeight: 800, fontSize: '1.4rem', color: '#FFFFFF' }}>
+                      <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: '#7DD3FC' }}>
                         EN / NY
                       </span>
-                      <span className="cobalt-glass-muted" style={{ fontSize: '0.76rem' }}>Bilingual Switch</span>
+                    </div>
+
+                    <h2
+                      className="mb-1"
+                      style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.3rem)', fontWeight: 800, lineHeight: 1.1, color: '#FFFFFF' }}
+                    >
+                      {language === 'en' ? 'BEGINNER TO SENIOR MASTERY' : 'KUYAMBIRA PACHIYAMBI MPAKA UKADAULO'}
+                    </h2>
+                    <p
+                      className="mb-3"
+                      style={{ fontSize: '0.88rem', fontWeight: 600, color: '#7DD3FC', letterSpacing: '0.03em' }}
+                    >
+                      {language === 'en'
+                        ? 'Live Browser Sandboxes · Flow Diagrams · Certificates'
+                        : 'Ma Code Labs · Zithunzi Zomvetsera · Ziphaso'}
+                    </p>
+
+                    <hr style={{ borderColor: 'rgba(255,255,255,0.26)', opacity: 1, margin: '0 0 1.5rem' }} />
+
+                    <div className="mb-4">
+                      <SplitDiscMatrix rows={3} cols={6} size={22} gap={11} variant="on-cobalt" />
                     </div>
                   </div>
-                  <div className="d-flex flex-wrap gap-2">
-                    <a href="#course-catalog" className="btn btn-accent flex-grow-1">
-                      <span>{language === 'en' ? 'Browse All Courses' : 'Onani Maphunziro Onse'}</span>
-                      <i className="bi bi-arrow-down-short"></i>
-                    </a>
-                    <Link to="/learn/python" className="btn btn-brand-outline-light">
-                      <span>Python</span>
-                    </Link>
+
+                  <div>
+                    <div className="row g-2 text-start mb-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.22)' }}>
+                      <div className="col-4">
+                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#FFFFFF' }}>
+                          {ALL_COURSES.length}
+                        </span>
+                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Full Courses</span>
+                      </div>
+                      <div className="col-4">
+                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#7DD3FC' }}>
+                          60+
+                        </span>
+                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Units / Course</span>
+                      </div>
+                      <div className="col-4">
+                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#FFFFFF' }}>
+                          {totalLessonsCount.toLocaleString()}
+                        </span>
+                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Live Lessons</span>
+                      </div>
+                    </div>
+
+                    <div className="d-flex flex-wrap gap-2">
+                      <a href="#course-catalog" className="btn btn-accent flex-grow-1">
+                        <span>{language === 'en' ? 'Browse All Courses' : 'Onani Maphunziro Onse'}</span>
+                        <i className="bi bi-arrow-down-short"></i>
+                      </a>
+                      <Link to="/learn/python" className="btn btn-brand-outline-light">
+                        <span>Python</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Two Balanced Blue/White Split Cards */}
+              <div className="col-lg-7 d-flex flex-column gap-4">
+                {/* Top Card: White Title Strip + Woven Cobalt 2-Column Track Directory */}
+                <div className="sk-split-card">
+                  <div
+                    className="px-4 py-3 d-flex align-items-center justify-content-between gap-2 flex-wrap"
+                    style={{ backgroundColor: 'var(--bs-body-bg)', borderBottom: '1px solid var(--bs-border-color)' }}
+                  >
+                    <h3 className="mb-0" style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                      {language === 'en' ? 'CURRICULUM ' : 'MAGAWO '}
+                      <span className="text-primary-blue">{language === 'en' ? 'DIRECTORY' : 'A MAPHUNZIRO'}</span>
+                    </h3>
+                    <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--bs-secondary-color)' }}>
+                      5 Tracks · 1 Registry
+                    </span>
+                  </div>
+
+                  <div className="sk-cobalt-woven p-4">
+                    <div className="row g-2 tabular-nums">
+                      {ACADEMY_CATEGORIES.map((rawCat, idx) => {
+                        const locCat = localizeCategory(rawCat, language)
+                        return (
+                          <div key={rawCat.slug} className="col-sm-6">
+                            <Link
+                              to={rawCat.route}
+                              className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
+                              style={{
+                                borderBottom: '1px solid rgba(255,255,255,0.16)',
+                                color: '#FFFFFF',
+                                fontSize: '0.86rem',
+                                fontWeight: 600
+                              }}
+                            >
+                              <span className="text-truncate pe-2">
+                                0{idx + 1}. {language === 'en' ? locCat.displayTitle : locCat.title}
+                              </span>
+                              <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
+                            </Link>
+                          </div>
+                        )
+                      })}
+                      <div className="col-sm-6">
+                        <Link
+                          to="/learn/licensing"
+                          className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
+                          style={{
+                            borderBottom: '1px solid rgba(255,255,255,0.16)',
+                            color: '#FFFFFF',
+                            fontSize: '0.86rem',
+                            fontWeight: 600
+                          }}
+                        >
+                          <span className="text-truncate pe-2">06. {ui.licensingTitle}</span>
+                          <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Card: Vertical Woven Cobalt Rail + 4 Interactive Tier Filter Tokens */}
+                <div className="sk-split-card flex-grow-1">
+                  <div className="row g-0 h-100 align-items-stretch">
+                    <div className="col-sm-3 sk-cobalt-woven p-4 d-flex flex-column justify-content-between">
+                      <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.85)' }}>
+                        Skill Levels
+                      </span>
+                      <div>
+                        <span className="sk-display-light-num d-block" style={{ fontSize: '2.2rem', color: '#FFFFFF' }}>
+                          04
+                        </span>
+                        <span style={{ fontSize: '0.75rem', color: '#7DD3FC', fontWeight: 600 }}>
+                          Progressive Tiers
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className="col-sm-9 p-4 d-flex flex-column justify-content-between"
+                      style={{ backgroundColor: 'var(--bs-body-bg)' }}
+                    >
+                      <div>
+                        <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                          {language === 'en' ? 'FILTER BY ' : 'SANKHANI '}
+                          <span className="text-primary-blue">{language === 'en' ? 'EXPERIENCE LEVEL' : 'MSINKHU'}</span>
+                        </h3>
+                        <p className="mb-3" style={{ fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>
+                          {language === 'en'
+                            ? 'Click any stage below to jump directly to matching courses in the catalog.'
+                            : 'Dinani gawo liri lonse kuti muwone maphunziro oyenerera m’munsimu.'}
+                        </p>
+                      </div>
+
+                      <div className="d-flex flex-wrap align-items-center gap-3">
+                        {DIFFICULTY_TIERS.map((tier, idx) => {
+                          const tones = [
+                            { bg: '#93B4FF', fg: '#060913' },
+                            { bg: '#004CF6', fg: '#FFFFFF' },
+                            { bg: '#7DD3FC', fg: '#060913' },
+                            { bg: '#021B6B', fg: '#FFFFFF' }
+                          ][idx % 4]
+                          const isSelected = selectedDifficulty === tier.id
+                          return (
+                            <a
+                              key={tier.id}
+                              href="#course-catalog"
+                              onClick={() => setSelectedDifficulty(tier.id)}
+                              className="d-flex align-items-center gap-2 text-decoration-none"
+                              style={{ color: 'var(--bs-body-color)' }}
+                            >
+                              <span
+                                className="sk-token-circle"
+                                style={{
+                                  width: '44px',
+                                  height: '44px',
+                                  fontSize: '0.92rem',
+                                  backgroundColor: tones.bg,
+                                  color: tones.fg,
+                                  border: isSelected ? '2px solid var(--brand-accent)' : '2px solid transparent'
+                                }}
+                              >
+                                {tier.id.charAt(0)}
+                              </span>
+                              <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{tier.id}</span>
+                            </a>
+                          )
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -39,11 +39,11 @@ svg {
 }
 
 .navbar-brand {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   color: var(--bs-body-color) !important;
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: 1.32rem;
+  letter-spacing: -0.025em;
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -75,9 +75,9 @@ svg {
   border: 1px solid var(--bs-border-color);
   background-color: var(--bs-secondary-bg);
   color: var(--bs-body-color);
-  font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -105,9 +105,9 @@ body.dark .btn-theme-toggle:hover {
 }
 
 .navbar-nav .nav-link {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   color: var(--bs-secondary-color) !important;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 500;
   padding: 0.45rem 0.85rem !important;
   transition: color 0.16s ease;
@@ -205,7 +205,7 @@ body.dark .btn-theme-toggle:hover {
 }
 
 .hero h1 {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: clamp(2.35rem, 4.4vw, 3.85rem);
   font-weight: 800;
   line-height: 1.12;
@@ -226,10 +226,10 @@ body.dark .btn-theme-toggle:hover {
 
 .hero-kicker {
   color: rgba(255, 255, 255, 0.92);
-  font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 .hero-status-dot {
@@ -259,8 +259,12 @@ body.dark .btn-theme-toggle:hover {
 .sk-page-hero {
   position: relative;
   background-color: #004CF6;
+  background-image:
+    radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.2) 0%, transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23000E47' fill-opacity='0.24'%3E%3Crect x='4' y='4' width='3' height='16'/%3E%3Crect x='10' y='4' width='3' height='16'/%3E%3Crect x='16' y='4' width='3' height='16'/%3E%3Crect x='28' y='4' width='16' height='3'/%3E%3Crect x='28' y='10' width='16' height='3'/%3E%3Crect x='28' y='16' width='16' height='3'/%3E%3Crect x='4' y='28' width='16' height='3'/%3E%3Crect x='4' y='34' width='16' height='3'/%3E%3Crect x='4' y='40' width='16' height='3'/%3E%3Crect x='28' y='28' width='3' height='16'/%3E%3Crect x='34' y='28' width='3' height='16'/%3E%3Crect x='40' y='28' width='3' height='16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(150deg, #004CF6 0%, #0031B8 54%, #001B73 100%);
   color: #FFFFFF;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   transition: background-color 220ms ease;
 }
 
@@ -357,11 +361,13 @@ body.dark .sk-page-hero {
   position: relative;
   background-color: #004CF6;
   background-image:
-    radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 10% 88%, rgba(3, 18, 66, 0.34) 0%, transparent 48%);
+    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(0, 14, 71, 0.45) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23000E47' fill-opacity='0.28'%3E%3Crect x='4' y='4' width='3' height='16'/%3E%3Crect x='10' y='4' width='3' height='16'/%3E%3Crect x='16' y='4' width='3' height='16'/%3E%3Crect x='28' y='4' width='16' height='3'/%3E%3Crect x='28' y='10' width='16' height='3'/%3E%3Crect x='28' y='16' width='16' height='3'/%3E%3Crect x='4' y='28' width='16' height='3'/%3E%3Crect x='4' y='34' width='16' height='3'/%3E%3Crect x='4' y='40' width='16' height='3'/%3E%3Crect x='28' y='28' width='3' height='16'/%3E%3Crect x='34' y='28' width='3' height='16'/%3E%3Crect x='40' y='28' width='3' height='16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(150deg, #004CF6 0%, #002FB0 52%, #00196B 100%);
   color: #FFFFFF;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   overflow: hidden;
 }
 
@@ -437,7 +443,7 @@ body.dark .sk-cobalt-band .card {
    Section Headers & Floating Points Strip
    ======================================================== */
 .display-5, .display-4 {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--bs-body-color);
@@ -476,7 +482,7 @@ body.dark .sk-cobalt-band .card {
 
 .footer h6, .footer h5, .footer strong {
   color: #FFFFFF !important;
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   letter-spacing: -0.015em;
 }
 
@@ -633,7 +639,7 @@ body.dark .sk-cobalt-band .card {
 }
 
 .sk-loader-brand {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -665,7 +671,7 @@ body.dark .sk-cobalt-band .card {
 }
 
 .sk-loader-caption {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--bs-secondary-color);

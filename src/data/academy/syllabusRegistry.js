@@ -132,8 +132,20 @@ export function createAcademySyllabusRegistry(categories = [], courses = []) {
       enTitle: course.en?.title || course.title,
       estimatedHours: course.estimatedHours,
       sandboxType: course.sandboxType,
+      moduleGroupCount: Array.isArray(course.logicalModules) ? course.logicalModules.length : 0,
       moduleCount: totalModules,
       lessonCount: totalLessons,
+      logicalModules: (course.logicalModules || []).map((gm) => ({
+        id: gm.id,
+        slug: gm.slug,
+        order: gm.order,
+        title: gm.title,
+        titleEn: gm.titleEn,
+        description: gm.description,
+        descriptionEn: gm.descriptionEn,
+        unitCount: gm.units?.length || 0,
+        lessonCount: gm.lessonCount || 0
+      })),
       modules: normalizedModules
     }
 
