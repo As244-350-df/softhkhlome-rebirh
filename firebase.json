@@ -1,18 +1,23 @@
 {
   "hosting": {
-    "public": "dist",
+    "public": "dist/client",
     "site": "softkhlome",
     "cleanUrls": true,
     "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "index.html",
+      ".vite/**"
     ],
     "rewrites": [
       {
         "source": "**",
-        "destination": "/index.html"
+        "run": {
+          "serviceId": "softkhlome-ssr",
+          "region": "europe-west1"
+        }
       }
     ],
     "redirects": [

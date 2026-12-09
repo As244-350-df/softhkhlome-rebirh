@@ -1,28 +1,39 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom'
 import Logo from '../assets/logo(2).png'
 
 const THEME_STORAGE_KEY = 'softkhlome_theme'
 
+function readClientDarkTheme() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (saved === 'dark') return true
+    if (saved === 'light') return false
+  } catch {
+    // Ignore storage failures
+  }
+  return (
+    document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+    document.body.classList.contains('dark')
+  )
+}
+
 function NavBar() {
   const navigate = useNavigate()
   const location = useLocation()
-  const [isDark, setIsDark] = useState(() => {
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY)
-      if (saved === 'dark') return true
-      if (saved === 'light') return false
-    } catch {
-      // Ignore storage failures
-    }
-    return (
-      typeof document !== 'undefined' &&
-      (document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
-        document.body.classList.contains('dark'))
-    )
-  })
+  const [isDark, setIsDark] = useState(false)
+  const hasSyncedThemeRef = useRef(false)
 
   useEffect(() => {
+    const initialDark = readClientDarkTheme()
+    hasSyncedThemeRef.current = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsDark(initialDark)
+  }, [])
+
+  useEffect(() => {
+    if (!hasSyncedThemeRef.current || typeof document === 'undefined') return
     const nextTheme = isDark ? 'dark' : 'light'
     document.documentElement.setAttribute('data-bs-theme', nextTheme)
     document.body.classList.toggle('dark', isDark)
@@ -31,7 +42,7 @@ function NavBar() {
       themeMeta.setAttribute('content', isDark ? '#060913' : '#004CF6')
     }
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
     } catch {
       // Ignore storage failures
     }

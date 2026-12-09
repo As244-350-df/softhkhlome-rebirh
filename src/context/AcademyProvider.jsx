@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { AcademyContext } from './academyContext'
 import { useToast } from './toastContext'
 
@@ -25,8 +25,11 @@ const DEFAULT_STATE = {
 }
 
 function loadSavedState() {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return DEFAULT_STATE
+  }
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return DEFAULT_STATE
     const parsed = JSON.parse(raw)
     return {
@@ -45,12 +48,22 @@ function loadSavedState() {
 }
 
 export function AcademyProvider({ children }) {
-  const [state, setState] = useState(loadSavedState)
+  const [state, setState] = useState(DEFAULT_STATE)
+  const hasHydratedRef = useRef(false)
   const { showToast } = useToast()
 
   useEffect(() => {
+    const saved = loadSavedState()
+    hasHydratedRef.current = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setState(saved)
+  }, [])
+
+  useEffect(() => {
+    if (!hasHydratedRef.current) return
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {
       // Ignore storage quota issues safely
     }

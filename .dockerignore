@@ -1,0 +1,9 @@
+node_modules
+dist
+.firebase
+.git
+.aistudio
+*.log
+.env
+.env.local
+SOFTKHLOME_ARCHITECTURE_AND_FLOW_GUIDE.pdf

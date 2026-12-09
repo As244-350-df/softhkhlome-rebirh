@@ -12,7 +12,6 @@
     <meta data-rh="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="google-site-verification" content="Ztkf5Y0b5LiuwZfkRggT72QL4JNw9DOYuoV4rEFTJGE" />
-    <meta name="msvalidate.01" content="6F922DCB6E05C78562527CDC10032A0B" />
     <link data-rh="true" rel="canonical" href="https://softkhlome.web.app/" />
     <link data-rh="true" rel="alternate" hreflang="en-MW" href="https://softkhlome.web.app/" />
     <link data-rh="true" rel="alternate" hreflang="en" href="https://softkhlome.web.app/" />
@@ -48,59 +47,8 @@
     <meta data-rh="true" name="twitter:image" content="https://softkhlome.web.app/logo(2).png" />
     <meta data-rh="true" name="twitter:image:alt" content="Softkhlome – Web Development &amp; Software Company in Lilongwe, Malawi" />
 
-    <!-- Synchronous Pre-Hydration Sub-Page Metadata Sync for Dynamic Preview Crawlers -->
-    <script>
-      (function () {
-        var path = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
-        var baseUrl = 'https://softkhlome.web.app';
-        var routes = {
-          '/about': {
-            title: 'About Softkhlome – Web Agency in Lilongwe, Malawi',
-            description: "Discover Softkhlome's story, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi.",
-            type: 'website',
-            canonical: baseUrl + '/about'
-          },
-          '/developer': {
-            title: 'Brian Kamwera – Web Developer in Lilongwe, Malawi',
-            description: 'Meet Brian Kamwera, founder and full-stack React developer at Softkhlome in Lilongwe, Malawi. Explore skills, experience, and live client work.',
-            type: 'profile',
-            canonical: baseUrl + '/developer'
-          },
-          '/policy': {
-            title: 'Privacy Policy – Softkhlome Web Studio Malawi',
-            description: "Read Softkhlome's Privacy Policy to learn how we collect, safeguard, and manage your personal data and cookie preferences in Malawi.",
-            type: 'website',
-            canonical: baseUrl + '/policy'
-          },
-          '/terms': {
-            title: 'Terms of Service – Softkhlome Web Studio Malawi',
-            description: "Review Softkhlome's Terms of Service outlining project engagement guidelines, intellectual property, and service policies in Malawi.",
-            type: 'website',
-            canonical: baseUrl + '/terms'
-          }
-        };
-        if (path === '/developers' || path === '/profile') path = '/developer';
-        var meta = routes[path];
-        if (!meta) return;
-        document.title = meta.title;
-        var setMeta = function (selector, attr, value) {
-          var el = document.head.querySelector(selector);
-          if (el) el.setAttribute(attr, value);
-        };
-        setMeta('meta[name="description"]', 'content', meta.description);
-        setMeta('link[rel="canonical"]', 'href', meta.canonical);
-        setMeta('link[hreflang="en-MW"]', 'href', meta.canonical);
-        setMeta('link[hreflang="en"]', 'href', meta.canonical);
-        setMeta('link[hreflang="x-default"]', 'href', meta.canonical);
-        setMeta('meta[property="og:type"]', 'content', meta.type);
-        setMeta('meta[property="og:url"]', 'content', meta.canonical);
-        setMeta('meta[property="og:title"]', 'content', meta.title);
-        setMeta('meta[property="og:description"]', 'content', meta.description);
-        setMeta('meta[name="twitter:url"]', 'content', meta.canonical);
-        setMeta('meta[name="twitter:title"]', 'content', meta.title);
-        setMeta('meta[name="twitter:description"]', 'content', meta.description);
-      })();
-    </script>
+    <!-- SSR Route-Specific Head Slot -->
+    <!--app-head-->
 
     <!-- PWA & Mobile Icons -->
     <link rel="manifest" href="/site.webmanifest" />
@@ -315,19 +263,20 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <noscript>
       <div style="max-width:960px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6">
         <h1>Softkhlome – Web Development Company in Lilongwe, Malawi</h1>
         <p>Softkhlome builds fast, mobile-first business websites, custom React and Python web applications, brand identity design, and practical web development training for businesses in Lilongwe, Blantyre, Mzuzu, Zomba, and across Malawi.</p>
         <ul>
           <li><a href="/">Home – Web Design &amp; Development in Malawi</a></li>
+          <li><a href="/learn">Softkhlome Academy (Chichewa &amp; English)</a></li>
           <li><a href="/about">About Softkhlome</a></li>
           <li><a href="/developer">Lead Developer – Brian Kamwera</a></li>
         </ul>
         <p>Location: 26 Bunda Mitundu, Lilongwe, Malawi | Phone: +265 886 522 243 | Email: softkhlome@gmail.com</p>
       </div>
     </noscript>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/entry-client.jsx"></script>
   </body>
 </html>
