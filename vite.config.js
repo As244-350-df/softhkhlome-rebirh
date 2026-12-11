@@ -30,6 +30,9 @@ function sitemapGeneratorPlugin() {
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), sitemapGeneratorPlugin()],
+  ssr: {
+    noExternal: isSsrBuild ? true : []
+  },
   build: {
     outDir: isSsrBuild ? 'dist/server' : 'dist/client',
     emptyOutDir: true,

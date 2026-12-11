@@ -19,7 +19,7 @@ function Home() {
     <>
       <Helmet>
         <title>Softkhlome – Web Development Company in Lilongwe, Malawi</title>
-        <meta name="description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software. Request a quote today." />
+        <meta name="description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software." />
         <link rel="canonical" href="https://softkhlome.web.app/" />
         <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/" />
         <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/" />
@@ -29,7 +29,7 @@ function Home() {
         <meta property="og:locale" content="en_GB" />
         <meta property="og:locale:alternate" content="en_US" />
         <meta property="og:title" content="Softkhlome – Web Development Company in Lilongwe, Malawi" />
-        <meta property="og:description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software. Request a quote today." />
+        <meta property="og:description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software." />
         <meta property="og:image" content="https://softkhlome.web.app/logo(2).png" />
         <meta property="og:image:secure_url" content="https://softkhlome.web.app/logo(2).png" />
         <meta property="og:image:type" content="image/png" />
@@ -42,7 +42,7 @@ function Home() {
         <meta name="twitter:domain" content="softkhlome.web.app" />
         <meta name="twitter:url" content="https://softkhlome.web.app/" />
         <meta name="twitter:title" content="Softkhlome – Web Development Company in Lilongwe, Malawi" />
-        <meta name="twitter:description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software. Request a quote today." />
+        <meta name="twitter:description" content="Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software." />
         <meta name="twitter:image" content="https://softkhlome.web.app/logo(2).png" />
         <meta name="twitter:image:alt" content="Softkhlome – Web Development &amp; Software Company in Lilongwe, Malawi" />
         <script type="application/ld+json">
@@ -54,7 +54,7 @@ function Home() {
               "@id": "https://softkhlome.web.app/#webpage",
               "url": "https://softkhlome.web.app/",
               "name": "Softkhlome – Web Development Company in Lilongwe, Malawi",
-              "description": "Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software. Request a quote today.",
+              "description": "Softkhlome is a web development and design company in Lilongwe, Malawi building fast websites, React apps, and custom software.",
               "inLanguage": "en-MW",
               "isPartOf": { "@id": "https://softkhlome.web.app/#website" },
               "about": { "@id": "https://softkhlome.web.app/#localbusiness" },

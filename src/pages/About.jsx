@@ -32,7 +32,7 @@ function About() {
     <>
       <Helmet>
         <title>About Softkhlome – Web Agency in Lilongwe, Malawi</title>
-        <meta name="description" content="Discover Softkhlome's story, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi." />
+        <meta name="description" content="Discover Softkhlome's origin, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi." />
         <link rel="canonical" href="https://softkhlome.web.app/about" />
         <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/about" />
         <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/about" />

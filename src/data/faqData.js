@@ -2,12 +2,12 @@ export const malawiWebFaqs = [
   {
     question: "Where is Softkhlome located, and do you serve clients outside Lilongwe?",
     answer:
-      "Softkhlome is based at 26 Bunda Mitundu in Lilongwe, Malawi, and works with businesses across Blantyre, Mzuzu, Zomba, and remote regional clients via direct collaboration and weekly progress updates."
+      "Softkhlome is based at 26 Bunda Mitundu in Lilongwe, Malawi, and works with businesses across Malawi, and remote regional clients via direct collaboration and weekly progress updates."
   },
   {
     question: "How long does it take to build and launch a business website?",
     answer:
-      "Standard corporate and portfolio websites typically launch within 1 to 3 weeks after scope and content confirmation, while custom React web applications are delivered in transparent weekly sprints."
+      "Standard corporate websites typically launch within 1 to 3 weeks after scope and content confirmation, while custom React web applications are delivered  a atleast two months or in transparent weekly sprints."
   },
   {
     question: "Are your websites optimized for mobile phones and local data networks in Malawi?",

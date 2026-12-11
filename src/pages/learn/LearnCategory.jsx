@@ -47,7 +47,7 @@ function LearnCategory({ categorySlug }) {
   return (
     <>
       <Helmet>
-        <title>{`${category.title} – Softkhlome Academy Malawi (Chichewa / English)`}</title>
+        <title>{`${category.title} – Softkhlome Academy (Chichewa / English) available for now`}</title>
         <meta name="description" content={category.displayDescription || category.description} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />

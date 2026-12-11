@@ -23,7 +23,7 @@ function Policy() {
     <>
       <Helmet>
         <title>Privacy Policy – Softkhlome Web Studio Malawi</title>
-        <meta name="description" content="Read Softkhlome's Privacy Policy to learn how we collect, safeguard, and manage your personal data and cookie preferences in Malawi." />
+        <meta name="description" content="Read Softkhlome's Privacy Policy to learn how we col, safeguard, and manage your personal data and cookie preferences in Malawi." />
         <link rel="canonical" href="https://softkhlome.web.app/policy" />
         <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/policy" />
         <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/policy" />

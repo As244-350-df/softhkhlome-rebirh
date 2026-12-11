@@ -13,7 +13,7 @@ const host = process.env.HOST || '0.0.0.0'
 const STATIC_EXT_RE =
   /\.(?:js|mjs|cjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|pdf|docx?|json|webmanifest|txt|xml)$/i
 
-async function createSsrServer() {
+async function createSsrServer({ startServer = true } = {}) {
   const app = express()
   app.disable('x-powered-by')
 
@@ -205,14 +205,26 @@ async function createSsrServer() {
     }
   })
 
-  app.listen(port, host, () => {
-    console.log(
-      `[SSR] Softkhlome server listening on http://${host}:${port} (${isProduction ? 'production' : 'development'})`
-    )
+  if (startServer) {
+    app.listen(port, () => {
+      console.log(
+        `[SSR] Softkhlome server listening on http://${host}:${port} (${isProduction ? 'production' : 'development'})`
+      )
+    })
+  }
+
+  return app
+}
+
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))
+
+if (isDirectRun) {
+  createSsrServer().catch((err) => {
+    console.error('[SSR] Fatal startup error:', err)
+    process.exit(1)
   })
 }
 
-createSsrServer().catch((err) => {
-  console.error('[SSR] Fatal startup error:', err)
-  process.exit(1)
-})
+export { createSsrServer }

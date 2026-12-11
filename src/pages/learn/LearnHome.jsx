@@ -86,14 +86,14 @@ function LearnHome() {
         <title>Softkhlome Academy – Programming, Excel, Linux &amp; Computer Science (Chichewa / English)</title>
         <meta
           name="description"
-          content="Phunzirani Programming (Python, JavaScript, TypeScript, C++, Java), Web Development (React, Node.js), SQL Databases, Linux, Expert Excel, ndi Computer Science mu Chichewa kapena English pa Softkhlome Academy, Malawi."
+          content="Phunzirani Programming (Python, JavaScript, TypeScript, C++, Java), Web Development (React, Node.js), SQL Databases, Linux, Expert Excel, ndi Computer Science mu Chichewa kapena English pa SoftKhlome Academy, Malawi."
         />
         <link rel="canonical" href="https://softkhlome.web.app/learn" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Softkhlome Academy – Bilingual Chichewa &amp; English Tech Platform" />
         <meta
           property="og:description"
-          content="54+ complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes, and certificates."
+          content="54+ complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes and certificates (coming soon)."
         />
         <meta property="og:url" content="https://softkhlome.web.app/learn" />
         <script type="application/ld+json">

@@ -28,7 +28,7 @@ function Profile() {
     <div className='Profile page'>
       <Helmet>
         <title>Brian Kamwera – Web Developer in Lilongwe, Malawi</title>
-        <meta name="description" content="Meet Brian Kamwera, founder and full-stack React developer at Softkhlome in Lilongwe, Malawi. Explore skills, experience, and live client work." />
+        <meta name="description" content="Meet Brian Kamwera, founder and full-stack web developer at Softkhlome. Explore his skills, experience, and live client work." />
         <link rel="canonical" href="https://softkhlome.web.app/developer" />
         <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/developer" />
         <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/developer" />
@@ -41,7 +41,7 @@ function Profile() {
         <meta property="profile:last_name" content="Kamwera" />
         <meta property="profile:username" content="BrianKamwera" />
         <meta property="og:title" content="Brian Kamwera – Web Developer in Lilongwe, Malawi" />
-        <meta property="og:description" content="Meet Brian Kamwera, founder and full-stack React developer at Softkhlome in Lilongwe, Malawi. Explore skills, experience, and live client work." />
+        <meta property="og:description" content="Meet Brian Kamwera, founder and full-stack web developer at Softkhlome. Explore his skills, experience, and live client work." />
         <meta property="og:image" content="https://softkhlome.web.app/logo(2).png" />
         <meta property="og:image:secure_url" content="https://softkhlome.web.app/logo(2).png" />
         <meta property="og:image:type" content="image/png" />
@@ -54,7 +54,7 @@ function Profile() {
         <meta name="twitter:domain" content="softkhlome.web.app" />
         <meta name="twitter:url" content="https://softkhlome.web.app/developer" />
         <meta name="twitter:title" content="Brian Kamwera – Web Developer in Lilongwe, Malawi" />
-        <meta name="twitter:description" content="Meet Brian Kamwera, founder and full-stack React developer at Softkhlome in Lilongwe, Malawi. Explore skills, experience, and live client work." />
+          <meta name="twitter:description" content="Meet Brian Kamwera, founder and full-stack React developer at Softkhlome in Lilongwe, Malawi. Explore skills, experience, and live client work." />
         <meta name="twitter:image" content="https://softkhlome.web.app/logo(2).png" />
         <meta name="twitter:image:alt" content="Brian Kamwera – Softkhlome" />
         <script type="application/ld+json">
