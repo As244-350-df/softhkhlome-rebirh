@@ -60,7 +60,7 @@ export const techStack = [
         description:"Bootstrap is a popular front-end framework that provides a collection of CSS and JavaScript components for building responsive and mobile-first websites. It offers a grid system, pre-designed UI components, and JavaScript plugins that make it easy for developers to create visually appealing and user-friendly web applications."
     },
     {
-        name:"wordpress",
+        name:"WordPress",
         icon:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg",
         description:"WordPress is a widely used content management system (CMS) that allows users to create and manage websites without needing extensive coding knowledge. It provides a user-friendly interface, a wide range of themes and plugins, and a large community of developers and users. WordPress is commonly used for blogging, business websites, e-commerce stores, and more."
     },

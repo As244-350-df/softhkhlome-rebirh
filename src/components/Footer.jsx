@@ -32,13 +32,13 @@ function Footer() {
                 alt="Softkhlome logo"
                 style={{ height: '34px', width: 'auto' }}
               />
-              <span style={{ fontWeight: 600, fontSize: '1.35rem', color: 'var(--color-accent)' , letterSpacing: '-0.03em' }}>
-                Softkhlome<span style={{ color: 'var(--color-accent)' }}></span>
+              <span style={{ fontWeight: 700, fontSize: '1.35rem', color: '#FFFFFF', letterSpacing: '-0.03em' }}>
+                Softkhlome<span style={{ color: 'var(--brand-accent)' }}>.</span>
               </span>
             </Link>
 
             <p style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.78)', lineHeight: 1.65, marginBottom: '1.25rem', maxWidth: '34ch' }}>
-              Web design and software engineering studio in Lilongwe, Malawi—building fast websites, React apps, and visual brand identities.
+              Digital agency and technology company in Lilongwe, Malawi—delivering web development, graphic design, and computer skills training through Softkhlome Academy.
             </p>
 
             {/* Social Links */}
@@ -97,14 +97,13 @@ function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="col-lg-2 col-md-6 col-6">
-            <h6 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
+          <div className="col-lg-2 col-md-6 col-sm-6 col-12">
+            <h2 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
               Explore
-            </h6>
+            </h2>
             <nav aria-label="Footer navigation" className="d-flex flex-column gap-2" style={{ fontSize: '0.9rem' }}>
               <Link to="/">Home</Link>
               <Link to="/learn">Academy</Link>
-              {/*<Link to="/learn/licensing">Sources &amp; Licensing</Link>*/}
               <a href="/#services" onClick={(e) => handleSectionLink(e, 'services')}>
                 Services
               </a>
@@ -112,7 +111,7 @@ function Footer() {
                 Projects
               </a>
               <Link to="/about">About Us</Link>
-              <Link to="/developer">Developer</Link>
+              <Link to="/developer">Founder</Link>
               <a href="/#contact" onClick={(e) => handleSectionLink(e, 'contact')}>
                 Contact
               </a>
@@ -120,10 +119,10 @@ function Footer() {
           </div>
 
           {/* Column 3: Contact Details */}
-          <div className="col-lg-3 col-md-6 col-6">
-            <h6 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
+          <div className="col-lg-3 col-md-6 col-sm-6 col-12">
+            <h2 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
               Contact Studio
-            </h6>
+            </h2>
             <div className="d-flex flex-column gap-3" style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.84)' }}>
               <div className="d-flex align-items-start gap-2">
                 <i className="bi bi-geo-alt" style={{ color: '#4D82FF', marginTop: '3px', fontSize: '1rem', flexShrink: 0 }}></i>
@@ -142,23 +141,24 @@ function Footer() {
                 </a>
               </div>
               <div className="pt-1">
-                <Link
-                  to="/developer"
+                <a
+                  href="/#contact"
+                  onClick={(e) => handleSectionLink(e, 'contact')}
                   className="d-inline-flex align-items-center gap-1"
                   style={{ color: '#FFFFFF', fontWeight: 600, fontSize: '0.86rem' }}
                 >
-                  <span>Meet Lead Developer</span>
+                  <span>Start a Project Inquiry</span>
                   <i className="bi bi-arrow-right"></i>
-                </Link>
+                </a>
               </div>
             </div>
           </div>
 
           {/* Column 4: Location Map */}
           <div className="col-lg-3 col-md-6">
-            <h6 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
+            <h2 style={{ fontWeight: 700, color: '#ffffff', marginBottom: '1rem', fontSize: '0.88rem' }}>
               Location
-            </h6>
+            </h2>
             <Map lat={-13.9833} lon={33.7833} zoom={12} />
           </div>
         </div>
@@ -174,8 +174,8 @@ function Footer() {
             </p>
           </div>
           <div className="col-md-6 text-center text-md-end" style={{ fontSize: '0.84rem' }}>
-            <div className="d-flex justify-content-center justify-content-md-end gap-4">
-              <Link to="/developer">Developer</Link>
+            <div className="d-flex justify-content-center justify-content-md-end flex-wrap gap-4">
+              <Link to="/learn/licensing">Sources &amp; Licensing</Link>
               <Link to="/policy">Privacy Policy</Link>
               <Link to="/terms">Terms of Service</Link>
             </div>

@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { motion } from 'framer-motion'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
-import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
 import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CertificateModal from '../../components/academy/CertificateModal'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import FormattedText from '../../components/academy/FormattedText'
+import { CourseOrbitMotif } from '../../components/TechArtShowcase'
 import { stripFormatting } from '../../utils/formatText'
 import { useAcademy } from '../../context/academyContext'
 import {
@@ -20,6 +21,23 @@ import {
   localizeLesson
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
+
+const courseHeroContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.03 }
+  }
+}
+
+const courseHeroItem = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.52, ease: [0.16, 1, 0.3, 1] }
+  }
+}
 
 function CoursePage() {
   const { courseSlug } = useParams()
@@ -165,13 +183,13 @@ function CoursePage() {
           <meta name="robots" content="noindex" />
         </Helmet>
         <NavBar />
-        <main className="py-5" style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '60vh' }}>
+        <main className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '60vh' }}>
           <div className="container text-center" style={{ maxWidth: '580px' }}>
             <span className="section-kicker-orange">404</span>
             <h1 className="section-title mb-3">
               {language === 'en' ? 'Course Not Found' : 'Maphunziro Sanapezeke'}
             </h1>
-            <p className="mb-4" style={{ color: 'var(--text-muted)' }}>
+            <p className="mb-4" style={{ color: 'var(--bs-secondary-color)' }}>
               {language === 'en'
                 ? 'The course you requested was not found. Return to the Academy catalog to pick another course.'
                 : 'Course yomwe mukufuna siyinapezeke. Bwererani ku Academy Catalog kuti musankhe maphunziro ena.'}
@@ -311,102 +329,107 @@ function CoursePage() {
 
       <NavBar />
 
-      <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+      <main style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         <AcademyNavigator activeCategorySlug={course.category} activeCourseSlug={course.slug} />
 
-        {/* Header Overview (.sk-page-hero) */}
-        <section className="sk-page-hero py-5">
+        {/* Artistic Kinetic Course Hero */}
+        <section className="sk-page-hero py-5 overflow-hidden">
           <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
-              <AcademyBreadcrumbs
-                items={[
-                  { label: 'Home', to: '/' },
-                  { label: 'Academy', to: '/learn' },
-                  { label: category?.displayTitle || category?.title || 'Track', to: category?.route || '/learn' },
-                  { label: course.title }
-                ]}
-              />
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+              <div className="hero-meta-strip sk-wrap-text d-flex flex-wrap align-items-center gap-2 min-w-0" style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                <i className={`bi ${course.icon}`} style={{ color: '#7DD3FC' }}></i>
+                <span className="sk-wrap-text">{category?.displayTitle || category?.title}</span>
+                <span>·</span>
+                <span className="tabular-nums">{courseSections.length} {ui.logicalModulesLabel}</span>
+                <span>·</span>
+                <span className="tabular-nums">{allLessons.length} {ui.lessonsLabel}</span>
+                <span>·</span>
+                <span className="tabular-nums">{course.estimatedHours} {ui.hoursLabel}</span>
+              </div>
               <LanguageSwitch />
             </div>
 
-            <div className="row g-4 align-items-start">
-              <div className="col-lg-8">
-                <div className="hero-meta-strip d-flex flex-wrap align-items-center gap-2 mb-2" style={{ fontSize: '0.84rem', fontWeight: 700 }}>
-                  <i className={`bi ${course.icon}`}></i>
-                  <span>{category?.displayTitle || category?.title}</span>
-                  <span>·</span>
-                  <span className="tabular-nums">{courseSections.length} {ui.logicalModulesLabel}</span>
-                  <span>·</span>
-                  <span className="tabular-nums">{allLessons.length} {ui.lessonsLabel}</span>
-                  <span>·</span>
-                  <span className="tabular-nums">{course.estimatedHours} {ui.hoursLabel}</span>
-                </div>
+            <div className="row g-5 align-items-center">
+              <div className="col-lg-7 min-w-0">
+                <motion.div variants={courseHeroContainer} initial="hidden" animate="visible">
+                  <motion.h1 variants={courseHeroItem} className="section-title sk-wrap-text mb-3">
+                    {course.chichewaTitle || course.title}
+                  </motion.h1>
+                  <motion.div variants={courseHeroItem} className="lead mb-4">
+                    <FormattedText text={course.description} />
+                  </motion.div>
 
-                <h1 className="section-title mb-2">{course.chichewaTitle || course.title}</h1>
-                <div className="lead mb-4"><FormattedText text={course.description} /></div>
+                  <motion.div variants={courseHeroItem} className="d-flex flex-wrap align-items-center gap-2">
+                    {nextIncompleteLesson && (
+                      <Link
+                        to={`/learn/${course.slug}/${nextIncompleteLesson.slug}`}
+                        onClick={() => enrollCourse(course.slug, course.title)}
+                        className="btn btn-accent"
+                      >
+                        <i className="bi bi-play-circle-fill"></i>
+                        <span>{progress.completedCount > 0 ? ui.continueCourseBtn : ui.startCourseBtn}</span>
+                      </Link>
+                    )}
 
-                <div className="d-flex flex-wrap align-items-center gap-2">
-                  {nextIncompleteLesson && (
-                    <Link
-                      to={`/learn/${course.slug}/${nextIncompleteLesson.slug}`}
-                      onClick={() => enrollCourse(course.slug, course.title)}
-                      className="btn btn-accent"
-                    >
-                      <i className="bi bi-play-circle-fill"></i>
-                      <span>{progress.completedCount > 0 ? ui.continueCourseBtn : ui.startCourseBtn}</span>
-                    </Link>
-                  )}
+                    {!progress.isEnrolled && (
+                      <button
+                        type="button"
+                        onClick={() => enrollCourse(course.slug, course.title)}
+                        className="btn btn-brand-outline-light"
+                      >
+                        <i className="bi bi-plus-circle"></i>
+                        <span>{ui.enrollBtn}</span>
+                      </button>
+                    )}
 
-                  {!progress.isEnrolled && (
                     <button
                       type="button"
-                      onClick={() => enrollCourse(course.slug, course.title)}
+                      onClick={() => toggleBookmarkCourse(course.slug, course.title)}
                       className="btn btn-brand-outline-light"
                     >
-                      <i className="bi bi-plus-circle"></i>
-                      <span>{ui.enrollBtn}</span>
+                      <i className={`bi ${isBookmarked ? 'bi-bookmark-fill text-accent' : 'bi-bookmark'}`}></i>
+                      <span>{isBookmarked ? ui.bookmarkedBtn : ui.bookmarkBtn}</span>
                     </button>
-                  )}
 
-                  <button
-                    type="button"
-                    onClick={() => toggleBookmarkCourse(course.slug, course.title)}
-                    className="btn btn-brand-outline"
-                  >
-                    <i className={`bi ${isBookmarked ? 'bi-bookmark-fill text-accent' : 'bi-bookmark'}`}></i>
-                    <span>{isBookmarked ? ui.bookmarkedBtn : ui.bookmarkBtn}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowCert(true)}
-                    className="btn btn-brand-outline"
-                    disabled={!progress.isCompleted}
-                    title={progress.isCompleted ? ui.takeCertBtn : `${progress.percent}%`}
-                  >
-                    <i className="bi bi-award"></i>
-                    <span>{progress.isCompleted ? ui.takeCertBtn : `Certificate (${progress.percent}%)`}</span>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowCert(true)}
+                      className="btn btn-brand-outline-light"
+                      disabled={!progress.isCompleted}
+                      title={progress.isCompleted ? ui.takeCertBtn : `${progress.percent}%`}
+                    >
+                      <i className="bi bi-award"></i>
+                      <span>{progress.isCompleted ? ui.takeCertBtn : `Certificate (${progress.percent}%)`}</span>
+                    </button>
+                  </motion.div>
+                </motion.div>
               </div>
 
-              {/* Progress & Quick Info Card */}
-              <div className="col-lg-4">
-                <div className="surface-card p-4">
-                  <h2 style={{ fontSize: '1.05rem', fontWeight: 800 }} className="mb-3">
+              {/* Open White-on-Cobalt Radial Progress Ring + Objectives */}
+              <div className="col-lg-5 sk-cobalt-ruled-col min-w-0">
+                <div className="mb-4">
+                  <CourseOrbitMotif
+                    percent={progress.percent}
+                    label={ui.progressLabel}
+                    sublabel={`${progress.completedCount} / ${allLessons.length} ${ui.lessonsLabel}`}
+                  />
+                </div>
+
+                <div className="pt-3 sk-cobalt-hairline-top">
+                  <div style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#7DD3FC' }} className="mb-2">
                     {ui.objectivesHeading}
-                  </h2>
-                  <ul className="d-flex flex-column gap-2 ps-3 mb-3" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                  </div>
+                  <ul className="d-flex flex-column gap-2 ps-3 mb-3" style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.9)' }}>
                     {course.objectives.map((obj, idx) => (
                       <li key={idx}><FormattedText text={obj} inline /></li>
                     ))}
                   </ul>
 
-                  <div className="pt-3 hairline-divider">
-                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }} className="mb-1">
-                      {ui.prereqHeading}:
+                  <div className="pt-3 sk-cobalt-hairline-top">
+                    <div style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7DD3FC' }} className="mb-1">
+                      {ui.prereqHeading}
                     </div>
-                    <p className="mb-0" style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    <p className="mb-0" style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.84)' }}>
                       {course.prerequisites.join(', ')}
                     </p>
                   </div>
@@ -416,37 +439,40 @@ function CoursePage() {
           </div>
         </section>
 
-        {/* Progressive 4-Tier Syllabus */}
-        <section className="py-5 sk-cobalt-surface-band">
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="row g-4">
-              <div className="col-lg-8">
-                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                  <h2 className="mb-0" style={{ fontSize: '1.55rem', fontWeight: 800 }}>
-                    {ui.syllabusHeading}
-                  </h2>
+        {/* Expressive Open Textbook Syllabus & Capstone Studio */}
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+          <div className="container py-2" style={{ maxWidth: '1160px' }}>
+            <div className="row g-5">
+              <div className="col-lg-8" style={{ minWidth: 0 }}>
+                <div className="d-flex flex-wrap align-items-end justify-content-between gap-2 pb-3 mb-3 sk-hairline-bottom">
+                  <div>
+                    <span className="section-kicker-orange">{language === 'en' ? 'Structured Curriculum' : 'Ndondomeko Yokonzedwa'}</span>
+                    <h2 className="mb-0" style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.9rem)', fontWeight: 800 }}>
+                      {ui.syllabusHeading}
+                    </h2>
+                  </div>
                   {progress.completedCount > 0 && (
-                    <span className="tabular-nums" style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--color-primary)' }}>
+                    <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--bs-link-color)' }}>
                       {progress.completedCount}/{allLessons.length} · {progress.percent}%
                     </span>
                   )}
                 </div>
 
-                {/* Progress Bar Strip */}
+                {/* Open Hairline Progress Strip */}
                 {(progress.isEnrolled || progress.completedCount > 0) && (
-                  <div className="surface-card p-3 mb-3">
+                  <div className="pb-3 mb-3 sk-hairline-bottom">
                     <div className="d-flex justify-content-between align-items-center mb-1" style={{ fontSize: '0.82rem' }}>
-                      <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>{ui.progressLabel}</span>
-                      <span className="tabular-nums" style={{ fontWeight: 700, color: 'var(--color-primary)' }}>
+                      <span style={{ fontWeight: 700, color: 'var(--bs-body-color)' }}>{ui.progressLabel}</span>
+                      <span className="tabular-nums" style={{ fontWeight: 700, color: 'var(--bs-link-color)' }}>
                         {progress.completedCount}/{allLessons.length} ({progress.percent}%)
                       </span>
                     </div>
-                    <div style={{ height: '6px', borderRadius: '4px', backgroundColor: 'var(--bg-surface-soft)', overflow: 'hidden' }}>
+                    <div style={{ height: '5px', borderRadius: '4px', backgroundColor: 'var(--bg-surface-soft)', overflow: 'hidden' }}>
                       <div
                         style={{
                           width: `${progress.percent}%`,
                           height: '100%',
-                          backgroundColor: progress.percent === 100 ? 'var(--color-accent)' : 'var(--color-primary)',
+                          backgroundColor: progress.percent === 100 ? 'var(--brand-accent)' : 'var(--bs-primary)',
                           transition: 'width 240ms ease'
                         }}
                       />
@@ -454,16 +480,15 @@ function CoursePage() {
                   </div>
                 )}
 
-                {/* Logical Course Modules Navigator + Tier Tabs + Quick-Jump Rail + Lesson Filter */}
-                <div className="surface-card p-3 mb-4 d-flex flex-column gap-3">
+                {/* Open Hairline Filter & Jump Controls */}
+                <div className="pb-4 mb-4 sk-hairline-bottom d-flex flex-column gap-3" style={{ minWidth: 0 }}>
                   {courseSections.length > 1 && (
-                    <div>
-                      <div className="mb-1" style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--text-subtle)', letterSpacing: '0.04em' }}>
-                        {language === 'en' ? 'COURSE MODULES (BEGINNER TO EXPERT)' : 'MAGAWO A COURSE (MODULES)'}
+                    <div style={{ minWidth: 0 }}>
+                      <div className="mb-2" style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--bs-secondary-color)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                        {language === 'en' ? 'Course Modules (Beginner to Expert)' : 'Magawo a Course (Modules)'}
                       </div>
                       <div
-                        className="d-flex align-items-center gap-2 overflow-x-auto pb-1"
-                        style={{ scrollbarWidth: 'thin' }}
+                        className="sk-nav-inline-links pb-1"
                         role="tablist"
                         aria-label="Filter syllabus by course module"
                       >
@@ -474,9 +499,9 @@ function CoursePage() {
                           onClick={() => setSectionFilter('all')}
                           className={`sk-track-link tabular-nums ${sectionFilter === 'all' ? 'active' : ''}`}
                           style={{
-                            border: `1px solid ${sectionFilter === 'all' ? 'var(--color-primary)' : 'var(--bs-border-color)'}`,
-                            backgroundColor: sectionFilter === 'all' ? '#004CF6' : 'var(--bg-surface-soft)',
-                            color: sectionFilter === 'all' ? '#FFFFFF' : 'var(--text-muted)',
+                            border: `1px solid ${sectionFilter === 'all' ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
+                            backgroundColor: sectionFilter === 'all' ? '#004CF6' : 'transparent',
+                            color: sectionFilter === 'all' ? '#FFFFFF' : 'var(--bs-secondary-color)',
                             cursor: 'pointer'
                           }}
                         >
@@ -497,9 +522,9 @@ function CoursePage() {
                               onClick={() => setSectionFilter(sec.id)}
                               className={`sk-track-link tabular-nums ${active ? 'active' : ''}`}
                               style={{
-                                border: `1px solid ${active ? 'var(--color-primary)' : 'var(--bs-border-color)'}`,
-                                backgroundColor: active ? '#004CF6' : 'var(--bg-surface-soft)',
-                                color: active ? '#FFFFFF' : 'var(--text-muted)',
+                                border: `1px solid ${active ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
+                                backgroundColor: active ? '#004CF6' : 'transparent',
+                                color: active ? '#FFFFFF' : 'var(--bs-secondary-color)',
                                 cursor: 'pointer'
                               }}
                               title={sec.title}
@@ -546,8 +571,7 @@ function CoursePage() {
 
                   {visibleIndexedModules.length > 1 && (
                     <div
-                      className="d-flex align-items-center gap-1 overflow-x-auto pb-1"
-                      style={{ scrollbarWidth: 'thin' }}
+                      className="sk-nav-inline-links pb-1"
                       aria-label="Quick-jump across modules"
                     >
                       {visibleIndexedModules.map(({ mod, origIndex }) => {
@@ -563,9 +587,9 @@ function CoursePage() {
                             onClick={() => jumpToModule(mod.id)}
                             className="sk-track-link tabular-nums"
                             style={{
-                              border: `1px solid ${isExpandedNow ? 'var(--color-primary)' : 'var(--border-subtle)'}`,
-                              backgroundColor: isExpandedNow ? 'var(--bg-surface-alt)' : 'var(--bg-surface-soft)',
-                              color: isFullyDone ? 'var(--color-accent)' : isExpandedNow ? 'var(--color-primary)' : 'var(--text-muted)',
+                              border: `1px solid ${isExpandedNow ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
+                              backgroundColor: isExpandedNow ? 'rgba(var(--bs-primary-rgb), 0.08)' : 'transparent',
+                              color: isFullyDone ? 'var(--brand-accent)' : isExpandedNow ? 'var(--bs-link-color)' : 'var(--bs-secondary-color)',
                               cursor: 'pointer',
                               whiteSpace: 'nowrap',
                               flexShrink: 0
@@ -581,10 +605,10 @@ function CoursePage() {
                   )}
 
                   <div className="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2">
-                    <div className="input-group input-group-sm" style={{ flex: '1 1 220px' }}>
+                    <div className="input-group input-group-sm" style={{ flex: '1 1 220px', minWidth: 0 }}>
                       <span
                         className="input-group-text"
-                        style={{ backgroundColor: 'var(--bg-surface-soft)', borderColor: 'var(--border-strong)', color: 'var(--text-subtle)' }}
+                        style={{ backgroundColor: 'var(--bg-surface-soft)', borderColor: 'var(--border-strong)', color: 'var(--bs-secondary-color)' }}
                       >
                         <i className="bi bi-search" aria-hidden="true"></i>
                       </span>
@@ -641,7 +665,8 @@ function CoursePage() {
                   </div>
                 </div>
 
-                <div className="d-flex flex-column gap-3">
+                {/* Open Chapter Headers + Hairline Unit Accordions */}
+                <div className="d-flex flex-column gap-4">
                   {(() => {
                     let lastRenderedSectionId = null
                     const renderedElements = []
@@ -674,43 +699,37 @@ function CoursePage() {
                           renderedElements.push(
                             <div
                               key={`section-header-${currentSecId}`}
-                              className="sk-split-card overflow-hidden mt-2"
+                              className="pt-4 pb-2 d-flex flex-wrap align-items-end justify-content-between gap-3"
+                              style={{ borderBottom: '2px solid var(--bs-primary)' }}
                             >
-                              <div className="row g-0 align-items-stretch">
-                                <div className="col-sm-3 sk-cobalt-woven px-3 py-3 d-flex flex-column justify-content-center">
-                                  <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#7DD3FC' }}>
-                                    {language === 'en' ? `MODULE ${secMeta.order}` : `GAWO ${secMeta.order}`}
+                              <div className="d-flex align-items-end gap-3" style={{ minWidth: 0 }}>
+                                <span className="sk-editorial-index flex-shrink-0" style={{ fontSize: '2rem' }}>
+                                  {secMeta.order}
+                                </span>
+                                <div style={{ minWidth: 0 }}>
+                                  <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--bs-link-color)' }}>
+                                    {language === 'en' ? `Module ${secMeta.order}` : `Gawo ${secMeta.order}`} · {secMeta.moduleCount} {ui.modulesLabel}
                                   </span>
-                                  <span className="tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#FFFFFF' }}>
-                                    {secMeta.moduleCount} {ui.modulesLabel}
-                                  </span>
-                                </div>
-                                <div
-                                  className="col-sm-9 px-4 py-3 d-flex flex-column justify-content-center"
-                                  style={{ backgroundColor: 'var(--bg-surface-soft)' }}
-                                >
-                                  <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
-                                    <h3 className="mb-0" style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                                      {secMeta.title}
-                                    </h3>
-                                    <span
-                                      className="tabular-nums"
-                                      style={{
-                                        fontSize: '0.75rem',
-                                        fontWeight: 700,
-                                        color: secMeta.doneCount === secMeta.lessonCount && secMeta.lessonCount > 0 ? 'var(--color-accent)' : 'var(--text-subtle)'
-                                      }}
-                                    >
-                                      {secMeta.doneCount}/{secMeta.lessonCount} {ui.lessonsLabel}
-                                    </span>
-                                  </div>
+                                  <h3 className="mb-0" style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                                    {secMeta.title}
+                                  </h3>
                                   {secMeta.desc && (
-                                    <p className="mb-0" style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                                    <p className="mb-0 mt-1" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)' }}>
                                       {secMeta.desc}
                                     </p>
                                   )}
                                 </div>
                               </div>
+                              <span
+                                className="tabular-nums flex-shrink-0"
+                                style={{
+                                  fontSize: '0.78rem',
+                                  fontWeight: 700,
+                                  color: secMeta.doneCount === secMeta.lessonCount && secMeta.lessonCount > 0 ? 'var(--brand-accent)' : 'var(--bs-secondary-color)'
+                                }}
+                              >
+                                {secMeta.doneCount}/{secMeta.lessonCount} {ui.lessonsLabel}
+                              </span>
                             </div>
                           )
                         }
@@ -720,28 +739,34 @@ function CoursePage() {
                       const isOpen = Boolean(normalizedQuery || statusFilter !== 'all' || isModuleExpanded(mod.id))
 
                       renderedElements.push(
-                        <div key={mod.id} id={`module-${mod.id}`} className="surface-card overflow-hidden">
+                        <div
+                          key={mod.id}
+                          id={`module-${mod.id}`}
+                          style={{
+                            borderTop: '1px solid var(--bs-border-color)',
+                            borderBottom: '1px solid var(--bs-border-color)'
+                          }}
+                        >
                           <div
-                            className={`px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 ${
+                            className={`px-3 px-md-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 ${
                               isOpen ? 'sk-cobalt-woven' : ''
                             }`}
                             style={{
-                              backgroundColor: isOpen ? undefined : 'var(--bg-surface-soft)',
-                              borderBottom: isOpen ? '1px solid rgba(255,255,255,0.18)' : 'none'
+                              backgroundColor: isOpen ? undefined : 'transparent'
                             }}
                           >
-                            <div style={{ flex: '1 1 280px' }}>
+                            <div style={{ flex: '1 1 240px', minWidth: 0 }}>
                               <div
-                                className="d-flex align-items-center gap-2 tabular-nums"
+                                className="d-flex flex-wrap align-items-center gap-2 tabular-nums"
                                 style={{
-                                  fontSize: '0.76rem',
+                                  fontSize: '0.75rem',
                                   fontWeight: 700,
-                                  color: isOpen ? '#7DD3FC' : 'var(--color-primary)'
+                                  color: isOpen ? '#7DD3FC' : 'var(--bs-link-color)'
                                 }}
                               >
                                 <span>{ui.moduleLabel} {origIndex + 1} · {mod.tier.toUpperCase()}</span>
-                                <span style={{ color: isOpen ? 'rgba(255,255,255,0.65)' : 'var(--text-subtle)' }}>·</span>
-                                <span style={{ color: isOpen ? '#FFFFFF' : modDoneCount === modLessons.length && modLessons.length > 0 ? 'var(--color-accent)' : 'var(--text-subtle)' }}>
+                                <span style={{ color: isOpen ? 'rgba(255,255,255,0.65)' : 'var(--bs-secondary-color)' }}>·</span>
+                                <span style={{ color: isOpen ? '#FFFFFF' : modDoneCount === modLessons.length && modLessons.length > 0 ? 'var(--brand-accent)' : 'var(--bs-secondary-color)' }}>
                                   {modDoneCount}/{modLessons.length} {ui.lessonsLabel}
                                 </span>
                               </div>
@@ -749,7 +774,7 @@ function CoursePage() {
                                 <Link
                                   to={`/learn/${course.slug}/module/${mod.id}`}
                                   className="text-decoration-none"
-                                  style={{ color: isOpen ? '#FFFFFF' : 'var(--text-main)' }}
+                                  style={{ color: isOpen ? '#FFFFFF' : 'var(--bs-body-color)' }}
                                 >
                                   {mod.title}
                                 </Link>
@@ -783,7 +808,7 @@ function CoursePage() {
                           </div>
 
                           {isOpen && (
-                            <div className="list-group list-group-flush">
+                            <div className="px-2 px-md-3">
                               {filteredModLessons.map((lesson) => {
                                 const isDone = completedList.includes(lesson.slug)
                                 const lessonKey = `${course.slug}/${lesson.slug}`
@@ -791,43 +816,47 @@ function CoursePage() {
                                 return (
                                   <div
                                     key={lesson.slug}
-                                    className="list-group-item px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
+                                    className="sk-syllabus-row flex-wrap"
                                   >
-                                    <div className="d-flex align-items-center gap-3">
+                                    <div className="d-flex align-items-center gap-3" style={{ flex: '1 1 240px', minWidth: 0 }}>
                                       <i
-                                        className={`bi ${isDone ? 'bi-check-circle-fill' : 'bi-circle'}`}
+                                        className={`bi ${isDone ? 'bi-check-circle-fill' : 'bi-circle'} flex-shrink-0`}
                                         style={{
-                                          color: isDone ? 'var(--color-primary)' : 'var(--text-subtle)',
-                                          fontSize: '1.15rem'
+                                          color: isDone ? 'var(--bs-link-color)' : 'var(--bs-secondary-color)',
+                                          fontSize: '1.12rem'
                                         }}
                                       ></i>
-                                      <div>
+                                      <div style={{ minWidth: 0 }}>
                                         <Link
                                           to={`/learn/${course.slug}/${lesson.slug}`}
-                                          className="text-decoration-none"
-                                          style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.96rem' }}
+                                          className="text-decoration-none d-block"
+                                          style={{ fontWeight: 700, color: 'var(--bs-body-color)', fontSize: '0.96rem' }}
                                         >
                                           {lesson.title}
                                         </Link>
-                                        <div className="tabular-nums" style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
+                                        <div className="tabular-nums" style={{ fontSize: '0.78rem', color: 'var(--bs-secondary-color)' }}>
                                           {lesson.level} · {lesson.duration} · Visual Guide + Code Lab + Quiz
                                         </div>
                                       </div>
                                     </div>
 
-                                    <div className="d-flex align-items-center gap-2">
+                                    <div className="d-flex align-items-center gap-2 flex-shrink-0">
                                       <button
                                         type="button"
                                         onClick={() => toggleBookmarkLesson(course.slug, lesson.slug, lesson.title)}
                                         aria-label={`Bookmark ${lesson.title}`}
+                                        aria-pressed={isLessonSaved}
+                                        className="d-inline-flex align-items-center justify-content-center rounded-2"
                                         style={{
-                                          border: 'none',
+                                          minWidth: '34px',
+                                          minHeight: '34px',
+                                          border: '1px solid var(--bs-border-color)',
                                           background: 'transparent',
-                                          color: isLessonSaved ? 'var(--color-accent)' : 'var(--text-subtle)',
+                                          color: isLessonSaved ? 'var(--brand-accent)' : 'var(--bs-secondary-color)',
                                           cursor: 'pointer'
                                         }}
                                       >
-                                        <i className={`bi ${isLessonSaved ? 'bi-bookmark-fill' : 'bi-bookmark'}`}></i>
+                                        <i className={`bi ${isLessonSaved ? 'bi-bookmark-fill' : 'bi-bookmark'}`} aria-hidden="true"></i>
                                       </button>
                                       <Link
                                         to={`/learn/${course.slug}/${lesson.slug}`}
@@ -857,8 +886,8 @@ function CoursePage() {
 
                     if (renderedElements.length === 0) {
                       return (
-                        <div className="surface-card p-4 text-center">
-                          <p className="mb-3" style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                        <div className="sk-lesson-section-accent text-center">
+                          <p className="mb-3" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.94rem' }}>
                             {ui.noFilteredLessonsMsg}
                           </p>
                           <button
@@ -877,62 +906,60 @@ function CoursePage() {
                 </div>
               </div>
 
-              {/* Capstone Project & Sources Column */}
-              <div className="col-lg-4">
-                <div className="card overflow-hidden mb-4">
-                  <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              {/* Open Editorial Capstone Project & Sources Column */}
+              <aside className="col-lg-4 sk-ruled-col" style={{ paddingTop: 0 }}>
+                <div className="sk-cobalt-woven p-4 rounded-3 mb-4">
+                  <div className="d-flex align-items-center justify-content-between mb-2 pb-2 sk-cobalt-hairline-bottom">
+                    <span style={{ fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#7DD3FC' }}>
                       {ui.capstoneKicker}
                     </span>
-                    <i className="bi bi-trophy" style={{ color: '#7DD3FC', fontSize: '1rem' }}></i>
+                    <i className="bi bi-trophy" style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
                   </div>
-                  <div className="p-4">
-                    <h3 className="mb-2" style={{ fontSize: '1.15rem', fontWeight: 800 }}>
-                      {course.capstoneProject.title}
-                    </h3>
-                    <p className="mb-3" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                      {course.capstoneProject.scenario}
-                    </p>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 700 }} className="mb-1">
-                      {ui.capstoneReq}
-                    </div>
-                    <ul className="ps-3 mb-3" style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                      {(course.capstoneProject.requirements || []).map((req, i) => (
-                        <li key={i}>{req}</li>
-                      ))}
-                    </ul>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 700 }} className="mb-1">
-                      {ui.capstoneDeliv}
-                    </div>
-                    <p className="mb-0" style={{ fontSize: '0.83rem', color: 'var(--text-subtle)' }}>
-                      {(course.capstoneProject.deliverables || []).join(' · ')}
-                    </p>
+                  <h3 className="mb-2" style={{ fontSize: '1.18rem', fontWeight: 800, color: '#FFFFFF' }}>
+                    {course.capstoneProject.title}
+                  </h3>
+                  <p className="mb-3" style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.88)' }}>
+                    {course.capstoneProject.scenario}
+                  </p>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7DD3FC', textTransform: 'uppercase', letterSpacing: '0.05em' }} className="mb-1">
+                    {ui.capstoneReq}
                   </div>
+                  <ul className="ps-3 mb-3" style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.88)' }}>
+                    {(course.capstoneProject.requirements || []).map((req, i) => (
+                      <li key={i}>{req}</li>
+                    ))}
+                  </ul>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#7DD3FC', textTransform: 'uppercase', letterSpacing: '0.05em' }} className="mb-1">
+                    {ui.capstoneDeliv}
+                  </div>
+                  <p className="mb-0" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)' }}>
+                    {(course.capstoneProject.deliverables || []).join(' · ')}
+                  </p>
                 </div>
 
                 {/* Citations & Related Courses */}
-                <div className="surface-card p-4 mb-4">
+                <div className="py-4 sk-hairline-top">
                   <h4 style={{ fontSize: '1rem', fontWeight: 800 }} className="mb-2">
                     {ui.referencesTitle}
                   </h4>
-                  <ul className="ps-3 mb-3" style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
+                  <ul className="ps-3 mb-3" style={{ fontSize: '0.83rem', color: 'var(--bs-secondary-color)' }}>
                     {sources.map((src) => (
                       <li key={src.id} className="mb-1">
-                        <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-primary)' }}>
+                        <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--bs-link-color)' }}>
                           {src.title}
                         </a>{' '}
-                        <span style={{ color: 'var(--text-subtle)' }}>({src.licenceName})</span>
+                        <span style={{ color: 'var(--bs-secondary-color)' }}>({src.licenceName})</span>
                       </li>
                     ))}
                   </ul>
-                  <Link to="/learn/licensing" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                  <Link to="/learn/licensing" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
                     {ui.openRegistry} &rarr;
                   </Link>
                 </div>
 
                 {course.relatedCourses?.length > 0 && (
-                  <div className="surface-card p-4">
-                    <h4 style={{ fontSize: '1rem', fontWeight: 800 }} className="mb-2">
+                  <div className="py-4 sk-hairline-top sk-hairline-bottom">
+                    <h4 style={{ fontSize: '1rem', fontWeight: 800 }} className="mb-3">
                       {ui.relatedTitle}
                     </h4>
                     <div className="d-flex flex-wrap gap-2">
@@ -948,7 +975,7 @@ function CoursePage() {
                     </div>
                   </div>
                 )}
-              </div>
+              </aside>
             </div>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import { useEffect, Component } from "react"
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom"
 import { Helmet, HelmetProvider } from 'react-helmet-async'
+import { MotionConfig } from 'framer-motion'
 import Home from './pages/Home'
 import About from './pages/About'
 import Profile from './pages/Profile'
@@ -172,9 +173,11 @@ export function AppRoutes() {
 export function AppProviders({ children, helmetContext }) {
   return (
     <HelmetProvider context={helmetContext}>
-      <ToastProvider>
-        <AcademyProvider>{children}</AcademyProvider>
-      </ToastProvider>
+      <MotionConfig reducedMotion="user">
+        <ToastProvider>
+          <AcademyProvider>{children}</AcademyProvider>
+        </ToastProvider>
+      </MotionConfig>
     </HelmetProvider>
   )
 }

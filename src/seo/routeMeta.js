@@ -307,7 +307,7 @@ export function resolveRouteSeo(rawUrl, baseUrlOverride) {
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       heading: title,
       summary:
-        'Maphunziro 54 a ukadaulo wa makompyuta mu Chichewa ndi English okhala ndi ma interactive sandboxes, ma quiz, ndi ma certificate.',
+        `Maphunziro ${ALL_COURSES.length} a ukadaulo wa makompyuta mu Chichewa ndi English okhala ndi ma interactive sandboxes, ma quiz, ndi ma certificate.`,
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://softkhlome.vercel.app/sitemap.xml
+Sitemap: https://softkhlome.web.app/sitemap.xml

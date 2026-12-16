@@ -107,14 +107,14 @@ function CodePlayground({
       await navigator.clipboard.writeText(code)
       showToast({
         type: 'success',
-        title: 'Code Yakoperedwa!',
-        message: 'Tsopano mutha kuimata (Paste) komwe mukufuna.'
+        title: language === 'en' ? 'Code Copied' : 'Code Yakoperedwa!',
+        message: language === 'en' ? 'You can now paste it wherever you need.' : 'Tsopano mutha kuimata (Paste) komwe mukufuna.'
       })
     } catch {
       showToast({
         type: 'error',
-        title: 'Kukopera kwalephereka',
-        message: 'Sankhani code ndi manja ndikukanikiza Ctrl+C.'
+        title: language === 'en' ? 'Copy failed' : 'Kukopera kwalephereka',
+        message: language === 'en' ? 'Select the code manually and press Ctrl+C.' : 'Sankhani code ndi manja ndikukanikiza Ctrl+C.'
       })
     }
   }
@@ -139,8 +139,9 @@ function CodePlayground({
     <div
       className="rounded-3 overflow-hidden my-3"
       style={{
-        backgroundColor: 'var(--bg-surface)',
-        border: '1px solid var(--border-subtle)',
+        maxWidth: '100%',
+        backgroundColor: 'var(--bs-secondary-bg)',
+        border: '1px solid var(--bs-border-color)',
         boxShadow: 'var(--shadow-sm)'
       }}
     >
@@ -149,15 +150,15 @@ function CodePlayground({
         className="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2"
         style={{
           backgroundColor: 'var(--bg-surface-soft)',
-          borderBottom: '1px solid var(--border-subtle)'
+          borderBottom: '1px solid var(--bs-border-color)'
         }}
       >
-        <div className="d-flex align-items-center gap-2">
-          <i className="bi bi-code-square" style={{ color: 'var(--color-primary)' }}></i>
-          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>
+        <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
+          <i className="bi bi-code-square flex-shrink-0" style={{ color: 'var(--bs-link-color)' }}></i>
+          <span className="text-truncate" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--bs-body-color)' }}>
             {title}
           </span>
-          <span className="d-none d-md-inline" style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
+          <span className="d-none d-md-inline flex-shrink-0" style={{ fontSize: '0.78rem', color: 'var(--bs-secondary-color)' }}>
             · {SANDBOX_LABELS[sandboxType] || sandboxType.toUpperCase()}
           </span>
         </div>
@@ -447,7 +448,9 @@ function CodePlayground({
 
           {!isSql && !result.error && (!result.output || result.output.length === 0) && (
             <div style={{ color: '#94a3b8' }}>
-              (Pulogalamu yayenda bwino popanda print/console.log)
+              {language === 'en'
+                ? '(Program executed cleanly with no print/console output)'
+                : '(Pulogalamu yayenda bwino popanda print/console.log)'}
             </div>
           )}
         </div>

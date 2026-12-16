@@ -6,6 +6,7 @@
     "trailingSlash": false,
     "ignore": [
       "firebase.json",
+      "index.html",
       "**/.*",
       "**/node_modules/**",
       ".vite/**"

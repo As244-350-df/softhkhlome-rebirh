@@ -1,128 +1,115 @@
 import React from 'react'
 import { techStack } from './TechStack'
 
+const SKILL_GROUPS = [
+  {
+    icon: 'bi-code-square',
+    tag: 'UI / UX',
+    title: 'Frontend Engineering',
+    summary: 'Accessible, mobile-first interfaces built with modular React components, responsive grids, and structured CSS.',
+    names: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'],
+    extra: ['TypeScript', 'Tailwind CSS', 'Responsive UX']
+  },
+  {
+    icon: 'bi-server',
+    tag: 'DATA / AUTH',
+    title: 'Backend, APIs & Databases',
+    summary: 'Server-rendered applications, REST endpoints, authentication workflows, and relational/document data persistence.',
+    names: ['Node.js', 'Express.js', 'Python', 'MySQL', 'MongoDB', 'Firebase'],
+    extra: ['REST APIs', 'Express SSR', 'Auth & Security']
+  },
+  {
+    icon: 'bi-palette',
+    tag: 'BRAND / VISUAL',
+    title: 'Design & Brand Systems',
+    summary: 'Editorial typography, interface prototyping, visual brand identities, and high-resolution marketing graphics.',
+    names: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator'],
+    extra: ['UI Systems', 'Posters & Banners', 'Wireframing']
+  },
+  {
+    icon: 'bi-tools',
+    tag: 'OPS / CMS',
+    title: 'CMS, Tooling & Deployment',
+    summary: 'Version-controlled workflows, fast module bundling, technical SEO, and production hosting setup.',
+    names: ['Git', 'GitHub', 'WordPress'],
+    extra: ['Vite', 'Postman', 'VS Code', 'Technical SEO']
+  }
+]
+
 function Skills() {
-  const frontendSkills = ['React 19', 'JavaScript (ES6+)', 'Tailwind CSS', 'Bootstrap 5', 'HTML5 / CSS3', 'Responsive UX']
-  const backendSkills = ['Node.js', 'Express', 'Python', 'Firebase', 'RESTful APIs', 'PostgreSQL', 'Auth & Security']
-  const toolsList = ['Git', 'GitHub', 'VS Code', 'Postman', 'Vite', 'Figma', 'Firebase Hosting']
+  const iconByName = new Map(techStack.map((item) => [item.name.toLowerCase(), item.icon]))
 
   return (
     <section className="py-5 sk-cobalt-surface-band">
       <div className="container py-4" style={{ maxWidth: '1120px' }}>
-        {/* Header Section */}
-        <div className="text-center mb-5">
-          <span className="section-kicker">Core Stack</span>
-          <h2 className="section-title">
-            Technical Skills <span className="text-primary-blue">&amp; Tooling</span>
+        <div className="mb-5">
+          <span className="section-kicker">Technical Capabilities</span>
+          <h2 className="section-title mb-2">
+            Grouped Stack <span className="text-primary-blue">&amp; Tooling</span>
           </h2>
-          <p className="section-subtitle">
-            Technologies, frameworks, and modern workflows powering our production launches.
+          <p className="mb-0" style={{ color: 'var(--bs-secondary-color)', maxWidth: '58ch' }}>
+            Core languages, frameworks, design software, and deployment tools organized by engineering discipline.
           </p>
         </div>
 
-        {/* Skills Grid */}
-        <div className="row g-3 mb-5 align-items-stretch">
-          {techStack.map((tech, idx) => (
-            <div className="col-lg-3 col-md-4 col-sm-6" key={idx}>
-              <div className="card h-100 overflow-hidden text-center">
-                <div className="sk-cobalt-woven" style={{ height: '6px' }} />
-                <div className="p-4">
-                  <div className="mb-3 d-flex justify-content-center">
-                    <img
-                      src={tech.icon}
-                      alt={`${tech.name} icon`}
-                      referrerPolicy="no-referrer"
-                      className="img-fluid"
-                      style={{ height: '44px', width: '44px' }}
-                      loading="lazy"
-                    />
+        {/* Open Discipline Chapters separated by Hairlines */}
+        <div className="d-flex flex-column">
+          {SKILL_GROUPS.map((group) => (
+            <div className="sk-editorial-row" key={group.title}>
+              <div className="row g-4 align-items-start">
+                <div className="col-lg-5">
+                  <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <i className={`bi ${group.icon}`} style={{ fontSize: '1.35rem', color: 'var(--bs-link-color)' }} aria-hidden="true"></i>
+                    <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--bs-link-color)' }}>
+                      {group.tag}
+                    </span>
                   </div>
-                  <h5 style={{ fontWeight: 700, color: 'var(--bs-body-color)', fontSize: '1.02rem', marginBottom: '0.4rem' }}>
-                    {tech.name}
-                  </h5>
-                  <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.84rem', margin: 0, lineHeight: 1.55 }}>
-                    {tech.description}
+                  <h3 style={{ fontWeight: 800, fontSize: '1.3rem', color: 'var(--bs-body-color)', marginBottom: '0.5rem' }}>
+                    {group.title}
+                  </h3>
+                  <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '0.75rem' }}>
+                    {group.summary}
                   </p>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--bs-link-color)', fontWeight: 600 }}>
+                    {group.extra.join(' · ')}
+                  </div>
+                </div>
+
+                <div className="col-lg-7">
+                  <div className="row g-2">
+                    {group.names.map((name) => {
+                      const iconSrc = iconByName.get(name.toLowerCase())
+                      return (
+                        <div className="col-6 col-sm-4" key={name}>
+                          <div
+                            className="p-3 d-flex align-items-center gap-2 h-100 sk-hairline-bottom"
+                            style={{
+                              backgroundColor: 'var(--bs-body-bg)',
+                              borderRadius: '8px'
+                            }}
+                          >
+                            {iconSrc && (
+                              <img
+                                src={iconSrc}
+                                alt=""
+                                aria-hidden="true"
+                                referrerPolicy="no-referrer"
+                                style={{ width: '22px', height: '22px', flexShrink: 0 }}
+                                loading="lazy"
+                              />
+                            )}
+                            <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--bs-body-color)' }}>
+                              {name}
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Skills Summary Pillars */}
-        <div className="row g-4 mb-4 align-items-stretch">
-          <div className="col-md-6">
-            <div className="card h-100 overflow-hidden d-flex flex-column justify-content-between">
-              <div>
-                <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-code-square" style={{ color: '#7DD3FC', fontSize: '1.2rem' }}></i>
-                    <h4 style={{ fontWeight: 700, margin: 0, fontSize: '1.08rem', color: '#FFFFFF' }}>
-                      Frontend Engineering
-                    </h4>
-                  </div>
-                  <span className="sk-cobalt-sky tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                    UI / UX
-                  </span>
-                </div>
-                <div className="p-4">
-                  <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Responsive, accessible, and fast interfaces using modern React, Framer Motion, and CSS architecture.
-                  </p>
-                  <div
-                    className="pt-3"
-                    style={{ borderTop: '1px solid var(--bs-border-color)', fontSize: '0.84rem', color: 'var(--bs-link-color)', fontWeight: 600 }}
-                  >
-                    {frontendSkills.join(' · ')}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-md-6">
-            <div className="card h-100 overflow-hidden d-flex flex-column justify-content-between">
-              <div>
-                <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-server" style={{ color: '#7DD3FC', fontSize: '1.2rem' }}></i>
-                    <h4 style={{ fontWeight: 700, margin: 0, fontSize: '1.08rem', color: '#FFFFFF' }}>
-                      Backend &amp; APIs
-                    </h4>
-                  </div>
-                  <span className="sk-cobalt-sky tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                    DATA / AUTH
-                  </span>
-                </div>
-                <div className="p-4">
-                  <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Dependable server-side logic, real-time channels, and database persistence for web and mobile clients.
-                  </p>
-                  <div
-                    className="pt-3"
-                    style={{ borderTop: '1px solid var(--bs-border-color)', fontSize: '0.84rem', color: 'var(--bs-link-color)', fontWeight: 600 }}
-                  >
-                    {backendSkills.join(' · ')}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Tools & Version Control Split Strip */}
-        <div className="sk-split-card overflow-hidden">
-          <div className="row g-0 align-items-stretch">
-            <div className="col-md-4 sk-cobalt-woven px-4 py-3 d-flex align-items-center gap-2 justify-content-center justify-content-md-start">
-              <i className="bi bi-tools" style={{ color: '#7DD3FC', fontSize: '1.15rem' }}></i>
-              <span style={{ fontWeight: 700, fontSize: '1rem', color: '#FFFFFF' }}>
-                Workflow &amp; Toolchain
-              </span>
-            </div>
-            <div className="col-md-8 px-4 py-3 d-flex align-items-center justify-content-center justify-content-md-end text-center text-md-end" style={{ fontSize: '0.88rem', color: 'var(--bs-secondary-color)', fontWeight: 600 }}>
-              {toolsList.join(' · ')}
-            </div>
-          </div>
         </div>
       </div>
     </section>

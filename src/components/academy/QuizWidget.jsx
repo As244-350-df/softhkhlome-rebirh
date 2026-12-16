@@ -38,18 +38,18 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
 
   return (
     <section
-      className="surface-card p-4 my-4"
+      className="sk-lesson-section-accent my-4"
       aria-labelledby="lesson-quiz-heading"
     >
-      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div className="d-flex flex-wrap align-items-end justify-content-between gap-2 pb-3 mb-4 sk-hairline-bottom">
         <div>
           <span className="section-kicker-orange mb-1">{ui.quizKicker}</span>
-          <h3 id="lesson-quiz-heading" className="mb-0" style={{ fontSize: '1.2rem', fontWeight: 800 }}>
+          <h2 id="lesson-quiz-heading" className="mb-0" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', fontWeight: 800 }}>
             {ui.quizHeading}
-          </h3>
+          </h2>
         </div>
         {previousScore && (
-          <div className="tabular-nums" style={{ fontSize: '0.84rem', color: 'var(--color-primary)', fontWeight: 700 }}>
+          <div className="tabular-nums" style={{ fontSize: '0.86rem', color: 'var(--bs-link-color)', fontWeight: 700 }}>
             {language === 'en' ? 'Best Score:' : 'Mbiri Yanu:'} {previousScore.score}/{previousScore.total}
           </div>
         )}
@@ -60,12 +60,22 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
           {questions.map((q, qIdx) => {
             const selected = answers[qIdx]
             return (
-              <fieldset key={qIdx} className="border-0 p-0 m-0">
+              <fieldset
+                key={qIdx}
+                className="border-0 p-0 m-0"
+                style={{
+                  paddingTop: qIdx > 0 ? '1.25rem' : 0,
+                  borderTop: qIdx > 0 ? '1px solid var(--bs-border-color)' : 'none'
+                }}
+              >
                 <legend
-                  className="mb-2"
-                  style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-main)' }}
+                  className="mb-3"
+                  style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--bs-body-color)', lineHeight: 1.5 }}
                 >
-                  {qIdx + 1}. <FormattedText text={q.question} inline />
+                  <span className="tabular-nums me-2" style={{ color: 'var(--bs-link-color)' }}>
+                    0{qIdx + 1}.
+                  </span>
+                  <FormattedText text={q.question} inline />
                 </legend>
 
                 <div className="d-flex flex-column gap-2">
@@ -73,15 +83,15 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                     const isSelected = selected === optIdx
                     const isCorrect = q.correctIndex === optIdx
 
-                    let borderColor = isSelected ? 'var(--color-primary)' : 'var(--border-subtle)'
-                    let bgColor = isSelected ? 'var(--bg-surface-alt)' : 'var(--bg-surface-soft)'
+                    let borderColor = isSelected ? 'var(--bs-primary)' : 'var(--bs-border-color)'
+                    let bgColor = isSelected ? 'rgba(var(--bs-primary-rgb), 0.08)' : 'var(--bs-body-bg)'
                     if (submitted) {
                       if (isCorrect) {
-                        borderColor = 'var(--color-primary)'
-                        bgColor = 'rgba(var(--color-primary-rgb), 0.12)'
+                        borderColor = 'var(--bs-primary)'
+                        bgColor = 'rgba(var(--bs-primary-rgb), 0.14)'
                       } else if (isSelected && !isCorrect) {
-                        borderColor = 'var(--color-accent)'
-                        bgColor = 'rgba(var(--color-accent-rgb), 0.12)'
+                        borderColor = 'var(--brand-accent)'
+                        bgColor = 'rgba(var(--brand-accent-rgb), 0.14)'
                       }
                     }
 
@@ -91,22 +101,24 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                         type="button"
                         onClick={() => handleSelect(qIdx, optIdx)}
                         disabled={submitted}
-                        className="text-start p-3 rounded-3 d-flex align-items-center justify-content-between gap-2"
+                        aria-pressed={isSelected}
+                        className="text-start p-3 rounded-3 d-flex align-items-center justify-content-between gap-2 w-100"
                         style={{
+                          minHeight: '44px',
                           border: `1px solid ${borderColor}`,
                           backgroundColor: bgColor,
-                          color: 'var(--text-main)',
+                          color: 'var(--bs-body-color)',
                           cursor: submitted ? 'default' : 'pointer',
-                          fontSize: '0.9rem',
+                          fontSize: '0.92rem',
                           fontWeight: isSelected ? 600 : 400
                         }}
                       >
-                        <span><FormattedText text={opt} inline /></span>
+                        <span style={{ minWidth: 0, wordBreak: 'break-word' }}><FormattedText text={opt} inline /></span>
                         {submitted && isCorrect && (
-                          <i className="bi bi-check-circle-fill" style={{ color: 'var(--color-primary)' }}></i>
+                          <i className="bi bi-check-circle-fill flex-shrink-0" style={{ color: 'var(--bs-link-color)' }}></i>
                         )}
                         {submitted && isSelected && !isCorrect && (
-                          <i className="bi bi-x-circle-fill" style={{ color: 'var(--color-accent)' }}></i>
+                          <i className="bi bi-x-circle-fill flex-shrink-0" style={{ color: 'var(--brand-accent)' }}></i>
                         )}
                       </button>
                     )
@@ -114,8 +126,9 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                 </div>
 
                 {submitted && q.explanation && (
-                  <div className="mt-2 mb-0" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    <strong>{ui.explanationLabel}</strong> <FormattedText text={q.explanation} inline />
+                  <div className="mt-2 mb-0" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)' }}>
+                    <strong style={{ color: 'var(--bs-body-color)' }}>{ui.explanationLabel}</strong>{' '}
+                    <FormattedText text={q.explanation} inline />
                   </div>
                 )}
               </fieldset>
@@ -123,7 +136,7 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
           })}
         </div>
 
-        <div className="d-flex flex-wrap align-items-center gap-2 mt-4">
+        <div className="d-flex flex-wrap align-items-center gap-2 mt-4 pt-3 sk-hairline-top">
           {!submitted ? (
             <button
               type="submit"

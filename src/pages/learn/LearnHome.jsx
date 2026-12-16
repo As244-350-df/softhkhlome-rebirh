@@ -1,13 +1,14 @@
 import React, { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { motion } from 'framer-motion'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
-import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
 import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import { SplitDiscMatrix } from '../../components/GeometricMotif'
+import { AcademyHeroArt } from '../../components/TechArtShowcase'
 import { useAcademy } from '../../context/academyContext'
 import {
   ALL_COURSES,
@@ -24,6 +25,23 @@ import {
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
 import heroImage from '../../assets/images/academy_hero_malawi_1796193950448.jpg'
+
+const heroContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.09, delayChildren: 0.04 }
+  }
+}
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+  }
+}
 
 function LearnHome() {
   const { state, language, updateLearnerProfile, getEarnedCertificatesCount } = useAcademy()
@@ -93,7 +111,7 @@ function LearnHome() {
         <meta property="og:title" content="Softkhlome Academy – Bilingual Chichewa &amp; English Tech Platform" />
         <meta
           property="og:description"
-          content="54+ complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes and certificates (coming soon)."
+          content={`${ALL_COURSES.length} complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes and certificates.`}
         />
         <meta property="og:url" content="https://softkhlome.web.app/learn" />
         <script type="application/ld+json">
@@ -123,129 +141,120 @@ function LearnHome() {
 
       <NavBar />
 
-      <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+      <main style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         <AcademyNavigator />
 
-        {/* Hero Banner (.sk-page-hero: #004CF6 Light / #060913 + radial cobalt Dark) */}
-        <section className="sk-page-hero py-5">
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
-              <AcademyBreadcrumbs
-                items={[
-                  { label: 'Home', to: '/' },
-                  { label: ui.brandAcademy }
-                ]}
-              />
+        {/* Artistic Kinetic Academy Hero Banner (Layered Aperture + Transparent Tech Vectors) */}
+        <section className="sk-page-hero py-5 overflow-hidden">
+          <div className="container py-lg-2" style={{ maxWidth: '1160px' }}>
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+              <span className="section-kicker mb-0">{ui.heroKicker}</span>
               <LanguageSwitch />
             </div>
 
-            <div className="row g-4 align-items-center">
+            <div className="row g-5 align-items-center">
               <div className="col-lg-7">
-                <span className="section-kicker">{ui.heroKicker}</span>
-                <h1 className="section-title mb-3">
-                  {ui.heroTitlePrefix}{' '}
-                  <span className="highlight-white">{ui.heroTitleAccent}</span>
-                </h1>
-                <p className="lead mb-4" style={{ maxWidth: '58ch' }}>
-                  {language === 'en'
-                    ? `${ALL_COURSES.length} complete courses and ${totalLessonsCount}+ lessons ${ui.heroSubtitleSuffix}`
-                    : `Maphunziro ${ALL_COURSES.length} okwanira ndi maphunziro ang’onoang’ono ${totalLessonsCount}+ ${ui.heroSubtitleSuffix}`}
-                </p>
+                <motion.div
+                  variants={heroContainerVariants}
+                  initial="hidden"
+                  animate="visible"
+                >
+                  <motion.h1
+                    variants={heroItemVariants}
+                    className="section-title mb-3"
+                    style={{ fontSize: 'clamp(2.2rem, 4.1vw, 3.35rem)', lineHeight: 1.1 }}
+                  >
+                    {ui.heroTitlePrefix}{' '}
+                    <span className="highlight-white">{ui.heroTitleAccent}</span>
+                  </motion.h1>
 
-                <div className="d-flex flex-wrap gap-3 mb-4">
-                  <a href="#course-catalog" className="btn btn-accent">
-                    <span>{ui.browseCoursesCta}</span>
-                    <i className="bi bi-arrow-down-right"></i>
-                  </a>
-                  <Link to="/learn/programming" className="btn btn-brand-outline-light">
-                    <i className="bi bi-code-slash"></i>
-                    <span>{ui.startCodingCta}</span>
-                  </Link>
-                  <Link to="/learn/computer-literacy" className="btn btn-brand-outline-light">
-                    <i className="bi bi-laptop"></i>
-                    <span>{ui.officeSkillsCta}</span>
-                  </Link>
-                </div>
+                  <motion.p variants={heroItemVariants} className="lead mb-4" style={{ maxWidth: '56ch' }}>
+                    {language === 'en'
+                      ? `${ALL_COURSES.length} complete courses and ${totalLessonsCount}+ lessons ${ui.heroSubtitleSuffix}`
+                      : `Maphunziro ${ALL_COURSES.length} okwanira ndi maphunziro ang’onoang’ono ${totalLessonsCount}+ ${ui.heroSubtitleSuffix}`}
+                  </motion.p>
 
-                <div className="hero-meta-strip d-flex flex-wrap gap-4 tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
-                  <span><i className="bi bi-collection-play me-1"></i> {ALL_COURSES.length} Full Courses</span>
-                  <span><i className="bi bi-journal-code me-1"></i> {totalLessonsCount}+ Bilingual Lessons</span>
-                  <span><i className="bi bi-terminal me-1"></i> Interactive Code Labs</span>
-                </div>
+                  <motion.div variants={heroItemVariants} className="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#course-catalog" className="btn btn-accent">
+                      <span>{ui.browseCoursesCta}</span>
+                      <i className="bi bi-arrow-down-right"></i>
+                    </a>
+                    <Link to="/learn/programming" className="btn btn-brand-outline-light">
+                      <i className="bi bi-code-slash"></i>
+                      <span>{ui.startCodingCta}</span>
+                    </Link>
+                    <Link to="/learn/computer-literacy" className="btn btn-brand-outline-light">
+                      <i className="bi bi-laptop"></i>
+                      <span>{ui.officeSkillsCta}</span>
+                    </Link>
+                  </motion.div>
+
+                  <motion.div
+                    variants={heroItemVariants}
+                    className="hero-meta-strip d-flex flex-wrap gap-4 tabular-nums pt-3 sk-cobalt-hairline-top"
+                    style={{ fontSize: '0.88rem', fontWeight: 600 }}
+                  >
+                    <span><i className="bi bi-collection-play me-1"></i> {ALL_COURSES.length} Full Courses</span>
+                    <span><i className="bi bi-journal-code me-1"></i> {totalLessonsCount}+ Bilingual Lessons</span>
+                    <span><i className="bi bi-terminal me-1"></i> Interactive Code Labs</span>
+                  </motion.div>
+                </motion.div>
               </div>
 
               <div className="col-lg-5">
-                <div
-                  className="rounded-4 overflow-hidden"
-                  style={{
-                    border: '1px solid rgba(255, 255, 255, 0.22)',
-                    boxShadow: 'var(--shadow-lg)'
-                  }}
-                >
-                  <img
-                    src={heroImage}
-                    alt="Malawian students practicing software engineering and computer science in Lilongwe"
-                    className="img-fluid w-100"
-                    style={{ objectFit: 'cover', maxHeight: '320px' }}
-                  />
-                </div>
+                <AcademyHeroArt
+                  imageSrc={heroImage}
+                  imageAlt="Malawian students practicing software engineering and computer science in Lilongwe"
+                />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Learner Dashboard Strip */}
-        <section className="py-4 sk-cobalt-surface-band">
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="sk-split-card overflow-hidden">
-              <div className="row g-0 align-items-stretch">
-                <div className="col-lg-7 p-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style={{ backgroundColor: 'var(--bg-surface-elevated)' }}>
-                  <div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--bs-link-color)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                      {ui.dashboardLabel}
-                    </div>
-                    <h2 className="mb-0" style={{ fontSize: '1.18rem', fontWeight: 800 }}>
-                      {state.learner.name ? `${ui.welcomeLearner}, ${state.learner.name}` : ui.dashboardTitleDefault}
-                    </h2>
+        {/* Open Learner Dashboard Ribbon */}
+        <section className="py-4 sk-hairline-bottom" style={{ backgroundColor: 'var(--bs-secondary-bg)' }}>
+          <div className="container py-1" style={{ maxWidth: '1160px' }}>
+            <div className="row g-4 align-items-center">
+              <div className="col-lg-7 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--bs-link-color)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                    {ui.dashboardLabel}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowProfileForm((prev) => !prev)}
-                    className="btn btn-primary btn-sm py-1 px-3"
-                    style={{ minHeight: '36px', fontSize: '0.82rem' }}
-                  >
-                    <i className="bi bi-person-gear"></i>
-                    <span>{state.learner.name ? ui.editProfile : ui.setName}</span>
-                  </button>
+                  <h2 className="mb-0" style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+                    {state.learner.name ? `${ui.welcomeLearner}, ${state.learner.name}` : ui.dashboardTitleDefault}
+                  </h2>
                 </div>
 
-                <div className="col-lg-5 sk-cobalt-woven p-3 p-lg-4 d-flex align-items-center">
-                  <div className="row g-2 w-100 text-center">
-                    <div className="col-4">
-                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
-                        <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.2rem', color: '#FFFFFF' }}>
-                          {state.enrolledCourses.length}
-                        </div>
-                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.enrolledStat}</div>
-                      </div>
+                <button
+                  type="button"
+                  onClick={() => setShowProfileForm((prev) => !prev)}
+                  className="btn btn-brand-outline btn-sm py-1 px-3"
+                  style={{ minHeight: '36px', fontSize: '0.82rem' }}
+                >
+                  <i className="bi bi-person-gear"></i>
+                  <span>{state.learner.name ? ui.editProfile : ui.setName}</span>
+                </button>
+              </div>
+
+              <div className="col-lg-5 sk-ruled-col" style={{ paddingTop: '0.5rem', paddingBottom: '0.5rem' }}>
+                <div className="row g-2 text-center">
+                  <div className="col-4">
+                    <div className="sk-editorial-index" style={{ fontSize: '1.65rem' }}>
+                      {state.enrolledCourses.length}
                     </div>
-                    <div className="col-4">
-                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
-                        <div className="tabular-nums sk-cobalt-sky" style={{ fontWeight: 800, fontSize: '1.2rem' }}>
-                          {completedLessonsTotal}
-                        </div>
-                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.completedStat}</div>
-                      </div>
+                    <div style={{ fontSize: '0.73rem', color: 'var(--bs-secondary-color)' }}>{ui.enrolledStat}</div>
+                  </div>
+                  <div className="col-4">
+                    <div className="sk-editorial-index" style={{ fontSize: '1.65rem', color: 'var(--brand-accent)' }}>
+                      {completedLessonsTotal}
                     </div>
-                    <div className="col-4">
-                      <div className="p-2 rounded-3" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}>
-                        <div className="tabular-nums" style={{ fontWeight: 800, fontSize: '1.2rem', color: '#FFFFFF' }}>
-                          {certsEarned}
-                        </div>
-                        <div style={{ fontSize: '0.73rem', color: 'rgba(255,255,255,0.86)' }}>{ui.certsStat}</div>
-                      </div>
+                    <div style={{ fontSize: '0.73rem', color: 'var(--bs-secondary-color)' }}>{ui.completedStat}</div>
+                  </div>
+                  <div className="col-4">
+                    <div className="sk-editorial-index" style={{ fontSize: '1.65rem' }}>
+                      {certsEarned}
                     </div>
+                    <div style={{ fontSize: '0.73rem', color: 'var(--bs-secondary-color)' }}>{ui.certsStat}</div>
                   </div>
                 </div>
               </div>
@@ -254,8 +263,7 @@ function LearnHome() {
             {showProfileForm && (
               <form
                 onSubmit={handleProfileSave}
-                className="mt-3 p-3 rounded-3 row g-2 align-items-end"
-                style={{ backgroundColor: 'var(--bg-surface-soft)', border: '1px solid var(--border-subtle)' }}
+                className="mt-3 pt-3 sk-hairline-top row g-2 align-items-end"
               >
                 <div className="col-md-4">
                   <label htmlFor="learner-name" className="form-label">
@@ -303,41 +311,37 @@ function LearnHome() {
             )}
 
             {(resumeItems.length > 0 || bookmarkedCourseObjects.length > 0 || state.learningHistory.length > 0) && (
-              <div className="row g-3 mt-2 pt-3 hairline-divider">
+              <div className="row g-3 mt-3 pt-3 sk-hairline-top">
                 {resumeItems.length > 0 && (
                   <div className="col-12">
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }} className="mb-2">
+                    <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--bs-secondary-color)', letterSpacing: '0.06em' }} className="mb-2">
                       {ui.resumeNextBtn.toUpperCase()}
                     </div>
-                    <div className="row g-2">
+                    <div className="row g-3">
                       {resumeItems.map(({ course, nextLesson, completedCount, totalLessons, percent }) => (
                         <div key={course.slug} className="col-md-4">
                           <Link
                             to={`/learn/${course.slug}/${nextLesson.slug}`}
-                            className="p-3 rounded-3 d-block text-decoration-none h-100"
-                            style={{
-                              backgroundColor: 'var(--bg-surface-soft)',
-                              border: '1px solid var(--border-subtle)'
-                            }}
+                            className="py-2 d-block text-decoration-none h-100 sk-hairline-bottom"
                           >
                             <div className="d-flex justify-content-between align-items-center mb-1">
-                              <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-main)' }}>
+                              <span style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
                                 {course.title}
                               </span>
-                              <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                              <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
                                 {percent}% ({completedCount}/{totalLessons})
                               </span>
                             </div>
-                            <div className="text-truncate mb-2" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                            <div className="text-truncate mb-2" style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>
                               <i className="bi bi-play-circle-fill text-accent me-1"></i>
                               {nextLesson.title}
                             </div>
-                            <div style={{ height: '4px', borderRadius: '3px', backgroundColor: 'var(--bg-surface)', overflow: 'hidden' }}>
+                            <div style={{ height: '4px', borderRadius: '3px', backgroundColor: 'var(--bs-border-color)', overflow: 'hidden' }}>
                               <div
                                 style={{
                                   width: `${percent}%`,
                                   height: '100%',
-                                  backgroundColor: percent === 100 ? 'var(--color-accent)' : 'var(--color-primary)'
+                                  backgroundColor: percent === 100 ? 'var(--brand-accent)' : 'var(--bs-primary)'
                                 }}
                               />
                             </div>
@@ -350,7 +354,7 @@ function LearnHome() {
 
                 {state.learningHistory.length > 0 && (
                   <div className="col-lg-6">
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }} className="mb-2">
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--bs-secondary-color)' }} className="mb-2">
                       {ui.recentHistory}
                     </div>
                     <div className="d-flex flex-wrap gap-2">
@@ -371,7 +375,7 @@ function LearnHome() {
 
                 {bookmarkedCourseObjects.length > 0 && (
                   <div className="col-lg-6">
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-subtle)' }} className="mb-2">
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--bs-secondary-color)' }} className="mb-2">
                       {ui.savedCourses}
                     </div>
                     <div className="d-flex flex-wrap gap-2">
@@ -397,307 +401,255 @@ function LearnHome() {
           </div>
         </section>
 
-        {/* 5 Learning Track Categories */}
-        <section className="py-5">
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="mb-4">
-              <span className="section-kicker">{ui.categoriesKicker}</span>
-              <h2 className="section-title mb-2" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
-                {ui.categoriesHeading}
-              </h2>
-              <p className="mb-0" style={{ color: 'var(--text-muted)', maxWidth: '64ch' }}>
-                {ui.categoriesDesc}
-              </p>
+        {/* 5 Learning Tracks as Expressive Editorial Directory */}
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+          <div className="container py-3" style={{ maxWidth: '1160px' }}>
+            <div className="row g-4 align-items-end pb-4 mb-2">
+              <div className="col-lg-7">
+                <span className="section-kicker">{ui.categoriesKicker}</span>
+                <h2 className="section-title mb-0" style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)' }}>
+                  {ui.categoriesHeading}
+                </h2>
+              </div>
+              <div className="col-lg-5">
+                <p className="mb-0" style={{ color: 'var(--bs-secondary-color)' }}>
+                  {ui.categoriesDesc}
+                </p>
+              </div>
             </div>
 
-            <div className="row g-3">
+            <div className="row g-4">
               {ACADEMY_CATEGORIES.map((rawCat, idx) => {
                 const cat = localizeCategory(rawCat, language)
                 const count = getCoursesByCategory(cat.slug).length
                 return (
-                  <div key={cat.slug} className="col-md-6 col-lg-4">
-                    <Link to={cat.route} className="text-decoration-none">
-                      <article className="card overflow-hidden h-100 d-flex flex-column justify-content-between">
-                        <div>
-                          <div className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between">
-                            <div className="d-flex align-items-center gap-2">
-                              <i className={`bi ${cat.icon}`} style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
-                              <span className="tabular-nums" style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
-                                TRACK 0{idx + 1}
-                              </span>
-                            </div>
-                            <span className="tabular-nums sk-cobalt-sky" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                              {count} Courses
-                            </span>
-                          </div>
-
-                          <div className="p-4">
-                            <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                              {language === 'en' ? cat.displayTitle : cat.chichewaTitle}
-                            </h3>
-                            <p className="mb-2" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--bs-link-color)' }}>
-                              {cat.title}
-                            </p>
-                            <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                              {language === 'en' ? cat.displayDescription : cat.description}
-                            </p>
-                          </div>
+                  <motion.div
+                    key={cat.slug}
+                    className="col-md-6 col-lg-4 min-w-0"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <Link
+                      to={cat.route}
+                      className="sk-track-card-link text-decoration-none d-flex flex-column justify-content-between pt-3 pb-4 h-100"
+                      style={{
+                        borderTop: '2px solid var(--bs-primary)',
+                        borderBottom: '1px solid var(--bs-border-color)'
+                      }}
+                    >
+                      <div>
+                        <div className="d-flex align-items-center justify-content-between mb-3">
+                          <i className={`bi ${rawCat.icon}`} style={{ fontSize: '1.35rem', color: 'var(--bs-link-color)' }} aria-hidden="true"></i>
+                          <span className="tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
+                            {count} Courses
+                          </span>
                         </div>
+                        <h3 className="sk-track-card-title sk-wrap-text mb-1" style={{ fontSize: '1.22rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                          {language === 'en' ? cat.displayTitle : cat.chichewaTitle}
+                        </h3>
+                        <p className="sk-wrap-text mb-2" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--bs-link-color)', lineHeight: 1.45 }}>
+                          {cat.title}
+                        </p>
+                        <p className="mb-3" style={{ fontSize: '0.9rem', color: 'var(--bs-secondary-color)', lineHeight: 1.6 }}>
+                          {language === 'en' ? cat.displayDescription : cat.description}
+                        </p>
+                      </div>
 
-                        <div className="px-4 py-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
-                          <span>{ui.enterTrack}</span>
-                          <i className="bi bi-arrow-right"></i>
-                        </div>
-                      </article>
+                      <div className="d-inline-flex align-items-center gap-2 pt-2 sk-hairline-top" style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
+                        <span>{ui.enterTrack}</span>
+                        <i className="bi bi-arrow-right"></i>
+                      </div>
                     </Link>
-                  </div>
+                  </motion.div>
                 )
               })}
 
-              {/* Source & Licensing Registry Card */}
-              <div className="col-md-6 col-lg-4">
-                <Link to="/learn/licensing" className="text-decoration-none">
-                  <article className="card overflow-hidden h-100 d-flex flex-column justify-content-between">
-                    <div>
-                      <div className="sk-cobalt-woven px-4 py-2 d-flex align-items-center justify-content-between">
-                        <div className="d-flex align-items-center gap-2">
-                          <i className="bi bi-file-earmark-check" style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
-                          <span style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.08em' }}>
-                            REGISTRY
-                          </span>
-                        </div>
-                        <span className="sk-cobalt-sky" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                          Compliance &amp; Citations
-                        </span>
-                      </div>
-
-                      <div className="p-4">
-                        <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)' }}>
-                          {ui.licensingTitle}
-                        </h3>
-                        <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                          {ui.licensingDesc}
-                        </p>
-                      </div>
+              {/* Source & Licensing Registry Entry */}
+              <motion.div
+                className="col-md-6 col-lg-4 min-w-0"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Link
+                  to="/learn/licensing"
+                  className="sk-track-card-link text-decoration-none d-flex flex-column justify-content-between pt-3 pb-4 h-100"
+                  style={{
+                    borderTop: '2px solid var(--brand-accent)',
+                    borderBottom: '1px solid var(--bs-border-color)'
+                  }}
+                >
+                  <div>
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <i className="bi bi-journal-check" style={{ fontSize: '1.35rem', color: 'var(--brand-accent)' }} aria-hidden="true"></i>
+                      <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--bs-secondary-color)' }}>
+                        Registry
+                      </span>
                     </div>
+                    <h3 className="sk-track-card-title sk-wrap-text mb-2" style={{ fontSize: '1.22rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                      {ui.licensingTitle}
+                    </h3>
+                    <p className="mb-3" style={{ fontSize: '0.9rem', color: 'var(--bs-secondary-color)', lineHeight: 1.6 }}>
+                      {ui.licensingDesc}
+                    </p>
+                  </div>
 
-                    <div className="px-4 py-3 hairline-divider d-flex align-items-center justify-content-between" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
-                      <span>{ui.openRegistry}</span>
-                      <i className="bi bi-arrow-right"></i>
-                    </div>
-                  </article>
+                  <div className="d-inline-flex align-items-center gap-2 pt-2 sk-hairline-top" style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
+                    <span>{ui.openRegistry}</span>
+                    <i className="bi bi-arrow-right"></i>
+                  </div>
                 </Link>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Balanced Woven Cobalt + White Editorial Mastery Showcase */}
-        <section className="py-5 sk-cobalt-surface-band">
-          <div className="container py-2" style={{ maxWidth: '1160px' }}>
-            <div className="row g-4 align-items-stretch">
-              {/* Left Tall Woven Cobalt Showcase Poster */}
+        {/* Full-Bleed Electric Cobalt Mastery Spread (No Card Shells) */}
+        <section className="py-5 sk-cobalt-band">
+          <div className="container py-3" style={{ maxWidth: '1160px' }}>
+            <div className="row g-5 align-items-start">
               <div className="col-lg-5">
-                <div
-                  className="sk-cobalt-woven h-100 p-4 p-md-5 d-flex flex-column justify-content-between"
-                  style={{ borderRadius: '18px', boxShadow: 'var(--shadow-lg)' }}
+                <div className="mb-4">
+                  <SplitDiscMatrix rows={3} cols={6} size={22} gap={11} variant="on-cobalt" />
+                </div>
+
+                <span className="section-kicker">Softkhlome Academy</span>
+                <h2
+                  className="section-title mb-3"
+                  style={{ fontSize: 'clamp(1.75rem, 2.9vw, 2.4rem)', lineHeight: 1.12 }}
                 >
-                  <div>
-                    <div className="d-flex align-items-center justify-content-between mb-3">
-                      <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        Softkhlome Academy
-                      </span>
-                      <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: '#7DD3FC' }}>
-                        EN / NY
-                      </span>
-                    </div>
+                  {language === 'en' ? 'BEGINNER TO SENIOR MASTERY' : 'KUYAMBIRA PACHIYAMBI MPAKA UKADAULO'}
+                </h2>
+                <p
+                  className="mb-4"
+                  style={{ fontSize: '0.95rem', color: '#7DD3FC', fontWeight: 600 }}
+                >
+                  {language === 'en'
+                    ? 'Live Browser Sandboxes · Interactive Flow Diagrams · Certificates'
+                    : 'Ma Code Labs · Zithunzi Zomvetsera · Ziphaso'}
+                </p>
 
-                    <h2
-                      className="mb-1"
-                      style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.3rem)', fontWeight: 800, lineHeight: 1.1, color: '#FFFFFF' }}
-                    >
-                      {language === 'en' ? 'BEGINNER TO SENIOR MASTERY' : 'KUYAMBIRA PACHIYAMBI MPAKA UKADAULO'}
-                    </h2>
-                    <p
-                      className="mb-3"
-                      style={{ fontSize: '0.88rem', fontWeight: 600, color: '#7DD3FC', letterSpacing: '0.03em' }}
-                    >
-                      {language === 'en'
-                        ? 'Live Browser Sandboxes · Flow Diagrams · Certificates'
-                        : 'Ma Code Labs · Zithunzi Zomvetsera · Ziphaso'}
-                    </p>
-
-                    <hr style={{ borderColor: 'rgba(255,255,255,0.26)', opacity: 1, margin: '0 0 1.5rem' }} />
-
-                    <div className="mb-4">
-                      <SplitDiscMatrix rows={3} cols={6} size={22} gap={11} variant="on-cobalt" />
-                    </div>
+                <div className="row g-0 pt-3 mb-4 sk-cobalt-hairline-top">
+                  <div className="col-4 sk-cobalt-ruled-col" style={{ paddingLeft: 0 }}>
+                    <span className="sk-display-light-num d-block" style={{ fontSize: '2rem', color: '#FFFFFF' }}>
+                      {ALL_COURSES.length}
+                    </span>
+                    <span style={{ fontSize: '0.76rem', color: 'rgba(255,255,255,0.82)' }}>Full Courses</span>
                   </div>
+                  <div className="col-4 sk-cobalt-ruled-col">
+                    <span className="sk-display-light-num d-block" style={{ fontSize: '2rem', color: '#7DD3FC' }}>
+                      60+
+                    </span>
+                    <span style={{ fontSize: '0.76rem', color: 'rgba(255,255,255,0.82)' }}>Units / Course</span>
+                  </div>
+                  <div className="col-4 sk-cobalt-ruled-col">
+                    <span className="sk-display-light-num d-block" style={{ fontSize: '2rem', color: '#FFFFFF' }}>
+                      {totalLessonsCount.toLocaleString()}
+                    </span>
+                    <span style={{ fontSize: '0.76rem', color: 'rgba(255,255,255,0.82)' }}>Live Lessons</span>
+                  </div>
+                </div>
 
-                  <div>
-                    <div className="row g-2 text-start mb-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.22)' }}>
-                      <div className="col-4">
-                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#FFFFFF' }}>
-                          {ALL_COURSES.length}
-                        </span>
-                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Full Courses</span>
-                      </div>
-                      <div className="col-4">
-                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#7DD3FC' }}>
-                          60+
-                        </span>
-                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Units / Course</span>
-                      </div>
-                      <div className="col-4">
-                        <span className="sk-display-light-num d-block" style={{ fontSize: '1.85rem', color: '#FFFFFF' }}>
-                          {totalLessonsCount.toLocaleString()}
-                        </span>
-                        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.82)' }}>Live Lessons</span>
-                      </div>
-                    </div>
+                <div className="d-flex flex-wrap gap-2">
+                  <a href="#course-catalog" className="btn btn-accent">
+                    <span>{language === 'en' ? 'Browse All Courses' : 'Onani Maphunziro Onse'}</span>
+                    <i className="bi bi-arrow-down-short"></i>
+                  </a>
+                  <Link to="/learn/python" className="btn btn-brand-outline-light">
+                    <span>Python</span>
+                  </Link>
+                </div>
+              </div>
 
-                    <div className="d-flex flex-wrap gap-2">
-                      <a href="#course-catalog" className="btn btn-accent flex-grow-1">
-                        <span>{language === 'en' ? 'Browse All Courses' : 'Onani Maphunziro Onse'}</span>
-                        <i className="bi bi-arrow-down-short"></i>
-                      </a>
-                      <Link to="/learn/python" className="btn btn-brand-outline-light">
-                        <span>Python</span>
+              {/* Right Column: Open Hairline Curriculum Directory + Experience Level Selector */}
+              <div className="col-lg-7">
+                <div className="mb-5">
+                  <h3 className="mb-3" style={{ fontSize: '1.18rem', fontWeight: 800, color: '#FFFFFF' }}>
+                    {language === 'en' ? 'CURRICULUM DIRECTORY' : 'MAGAWO A MAPHUNZIRO'}
+                  </h3>
+
+                  <div className="row gx-3 gy-1">
+                    {ACADEMY_CATEGORIES.map((rawCat) => {
+                      const locCat = localizeCategory(rawCat, language)
+                      return (
+                        <div key={rawCat.slug} className="col-sm-6 min-w-0">
+                          <Link
+                            to={rawCat.route}
+                            className="sk-cobalt-row d-flex align-items-start justify-content-between gap-2 text-decoration-none h-100"
+                            style={{ color: '#FFFFFF', fontSize: '0.88rem', fontWeight: 600 }}
+                          >
+                            <span className="sk-wrap-text pe-1 d-flex align-items-start gap-2" style={{ flex: '1 1 0%', lineHeight: 1.42 }}>
+                              <i className={`bi ${rawCat.icon} flex-shrink-0`} style={{ color: '#7DD3FC', marginTop: '2px' }} aria-hidden="true"></i>
+                              <span>{language === 'en' ? locCat.displayTitle : locCat.title}</span>
+                            </span>
+                            <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC', marginTop: '2px' }}></i>
+                          </Link>
+                        </div>
+                      )
+                    })}
+                    <div className="col-sm-6 min-w-0">
+                      <Link
+                        to="/learn/licensing"
+                        className="sk-cobalt-row d-flex align-items-start justify-content-between gap-2 text-decoration-none h-100"
+                        style={{ color: '#FFFFFF', fontSize: '0.88rem', fontWeight: 600 }}
+                      >
+                        <span className="sk-wrap-text pe-1 d-flex align-items-start gap-2" style={{ flex: '1 1 0%', lineHeight: 1.42 }}>
+                          <i className="bi bi-journal-check flex-shrink-0" style={{ color: '#7DD3FC', marginTop: '2px' }} aria-hidden="true"></i>
+                          <span>{ui.licensingTitle}</span>
+                        </span>
+                        <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC', marginTop: '2px' }}></i>
                       </Link>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Right Column: Two Balanced Blue/White Split Cards */}
-              <div className="col-lg-7 d-flex flex-column gap-4">
-                {/* Top Card: White Title Strip + Woven Cobalt 2-Column Track Directory */}
-                <div className="sk-split-card">
-                  <div
-                    className="px-4 py-3 d-flex align-items-center justify-content-between gap-2 flex-wrap"
-                    style={{ backgroundColor: 'var(--bs-body-bg)', borderBottom: '1px solid var(--bs-border-color)' }}
-                  >
-                    <h3 className="mb-0" style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
-                      {language === 'en' ? 'CURRICULUM ' : 'MAGAWO '}
-                      <span className="text-primary-blue">{language === 'en' ? 'DIRECTORY' : 'A MAPHUNZIRO'}</span>
-                    </h3>
-                    <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--bs-secondary-color)' }}>
-                      5 Tracks · 1 Registry
-                    </span>
-                  </div>
+                <div className="pt-4 sk-cobalt-hairline-top">
+                  <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FFFFFF' }}>
+                    {language === 'en' ? 'FILTER BY EXPERIENCE LEVEL' : 'SANKHANI MSINKHU'}
+                  </h3>
+                  <p className="mb-3" style={{ fontSize: '0.86rem', color: 'rgba(255,255,255,0.82)' }}>
+                    {language === 'en'
+                      ? 'Select any stage below to jump directly to matching courses in the catalog.'
+                      : 'Dinani gawo liri lonse kuti muwone maphunziro oyenerera m’munsimu.'}
+                  </p>
 
-                  <div className="sk-cobalt-woven p-4">
-                    <div className="row g-2 tabular-nums">
-                      {ACADEMY_CATEGORIES.map((rawCat, idx) => {
-                        const locCat = localizeCategory(rawCat, language)
-                        return (
-                          <div key={rawCat.slug} className="col-sm-6">
-                            <Link
-                              to={rawCat.route}
-                              className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
-                              style={{
-                                borderBottom: '1px solid rgba(255,255,255,0.16)',
-                                color: '#FFFFFF',
-                                fontSize: '0.86rem',
-                                fontWeight: 600
-                              }}
-                            >
-                              <span className="text-truncate pe-2">
-                                0{idx + 1}. {language === 'en' ? locCat.displayTitle : locCat.title}
-                              </span>
-                              <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
-                            </Link>
-                          </div>
-                        )
-                      })}
-                      <div className="col-sm-6">
-                        <Link
-                          to="/learn/licensing"
-                          className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
-                          style={{
-                            borderBottom: '1px solid rgba(255,255,255,0.16)',
-                            color: '#FFFFFF',
-                            fontSize: '0.86rem',
-                            fontWeight: 600
-                          }}
+                  <div className="d-flex flex-wrap align-items-center gap-3">
+                    {DIFFICULTY_TIERS.map((tier, idx) => {
+                      const tones = [
+                        { bg: '#93B4FF', fg: '#060913' },
+                        { bg: '#FFFFFF', fg: '#004CF6' },
+                        { bg: '#7DD3FC', fg: '#060913' },
+                        { bg: '#021B6B', fg: '#FFFFFF' }
+                      ][idx % 4]
+                      const isSelected = selectedDifficulty === tier.id
+                      return (
+                        <a
+                          key={tier.id}
+                          href="#course-catalog"
+                          onClick={() => setSelectedDifficulty(tier.id)}
+                          className="d-flex align-items-center gap-2 text-decoration-none"
+                          style={{ color: '#FFFFFF' }}
                         >
-                          <span className="text-truncate pe-2">06. {ui.licensingTitle}</span>
-                          <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Card: Vertical Woven Cobalt Rail + 4 Interactive Tier Filter Tokens */}
-                <div className="sk-split-card flex-grow-1">
-                  <div className="row g-0 h-100 align-items-stretch">
-                    <div className="col-sm-3 sk-cobalt-woven p-4 d-flex flex-column justify-content-between">
-                      <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.85)' }}>
-                        Skill Levels
-                      </span>
-                      <div>
-                        <span className="sk-display-light-num d-block" style={{ fontSize: '2.2rem', color: '#FFFFFF' }}>
-                          04
-                        </span>
-                        <span style={{ fontSize: '0.75rem', color: '#7DD3FC', fontWeight: 600 }}>
-                          Progressive Tiers
-                        </span>
-                      </div>
-                    </div>
-
-                    <div
-                      className="col-sm-9 p-4 d-flex flex-column justify-content-between"
-                      style={{ backgroundColor: 'var(--bs-body-bg)' }}
-                    >
-                      <div>
-                        <h3 className="mb-1" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
-                          {language === 'en' ? 'FILTER BY ' : 'SANKHANI '}
-                          <span className="text-primary-blue">{language === 'en' ? 'EXPERIENCE LEVEL' : 'MSINKHU'}</span>
-                        </h3>
-                        <p className="mb-3" style={{ fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>
-                          {language === 'en'
-                            ? 'Click any stage below to jump directly to matching courses in the catalog.'
-                            : 'Dinani gawo liri lonse kuti muwone maphunziro oyenerera m’munsimu.'}
-                        </p>
-                      </div>
-
-                      <div className="d-flex flex-wrap align-items-center gap-3">
-                        {DIFFICULTY_TIERS.map((tier, idx) => {
-                          const tones = [
-                            { bg: '#93B4FF', fg: '#060913' },
-                            { bg: '#004CF6', fg: '#FFFFFF' },
-                            { bg: '#7DD3FC', fg: '#060913' },
-                            { bg: '#021B6B', fg: '#FFFFFF' }
-                          ][idx % 4]
-                          const isSelected = selectedDifficulty === tier.id
-                          return (
-                            <a
-                              key={tier.id}
-                              href="#course-catalog"
-                              onClick={() => setSelectedDifficulty(tier.id)}
-                              className="d-flex align-items-center gap-2 text-decoration-none"
-                              style={{ color: 'var(--bs-body-color)' }}
-                            >
-                              <span
-                                className="sk-token-circle"
-                                style={{
-                                  width: '44px',
-                                  height: '44px',
-                                  fontSize: '0.92rem',
-                                  backgroundColor: tones.bg,
-                                  color: tones.fg,
-                                  border: isSelected ? '2px solid var(--brand-accent)' : '2px solid transparent'
-                                }}
-                              >
-                                {tier.id.charAt(0)}
-                              </span>
-                              <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{tier.id}</span>
-                            </a>
-                          )
-                        })}
-                      </div>
-                    </div>
+                          <span
+                            className="sk-token-circle"
+                            style={{
+                              width: '44px',
+                              height: '44px',
+                              fontSize: '0.92rem',
+                              backgroundColor: tones.bg,
+                              color: tones.fg,
+                              border: isSelected ? '2px solid var(--brand-accent)' : '2px solid rgba(255,255,255,0.28)'
+                            }}
+                          >
+                            {tier.id.charAt(0)}
+                          </span>
+                          <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{tier.id}</span>
+                        </a>
+                      )
+                    })}
                   </div>
                 </div>
               </div>
@@ -707,20 +659,19 @@ function LearnHome() {
 
         {/* Full Searchable Course Catalog */}
         <section id="course-catalog" className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="row g-3 align-items-end mb-4">
+          <div className="container py-2" style={{ maxWidth: '1160px' }}>
+            <div className="row g-3 align-items-end pb-4 mb-4 sk-hairline-bottom">
               <div className="col-lg-6">
                 <span className="section-kicker-orange">{ui.catalogKicker}</span>
                 <h2 className="section-title mb-1" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
                   {ui.catalogHeading} ({filteredCourses.length})
                 </h2>
               </div>
-              <div className="col-lg-6 d-flex flex-column align-items-lg-end gap-2">
-                <LanguageSwitch compact />
+              <div className="col-lg-6">
                 <div className="input-group">
                   <span
                     className="input-group-text"
-                    style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--border-strong)', color: 'var(--text-subtle)' }}
+                    style={{ backgroundColor: 'var(--bg-input)', borderColor: 'var(--border-strong)', color: 'var(--bs-secondary-color)' }}
                   >
                     <i className="bi bi-search"></i>
                   </span>
@@ -737,7 +688,7 @@ function LearnHome() {
             </div>
 
             {/* Category & Difficulty Segmented Filter Bar */}
-            <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+            <div className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-3 mb-4">
               <div className="segmented-control" role="tablist" aria-label="Filter by category">
                 <button
                   type="button"
@@ -780,12 +731,12 @@ function LearnHome() {
             </div>
 
             {filteredCourses.length === 0 ? (
-              <div className="surface-card p-5 text-center">
-                <i className="bi bi-search fs-2 mb-2 d-block" style={{ color: 'var(--text-subtle)' }}></i>
+              <div className="sk-lesson-section-accent text-center">
+                <i className="bi bi-search fs-2 mb-2 d-block" style={{ color: 'var(--bs-secondary-color)' }}></i>
                 <h3 style={{ fontWeight: 800 }}>
                   {language === 'en' ? 'No courses match your search' : 'Palibe maphunziro apezeka ndi mawu amenewo'}
                 </h3>
-                <p style={{ color: 'var(--text-muted)' }}>
+                <p style={{ color: 'var(--bs-secondary-color)' }}>
                   {language === 'en'
                     ? 'Try clearing filters or searching terms like "TypeScript", "Excel", "Linux", or "SQL".'
                     : 'Yesani kuchotsa fyuluta kapena kusaka mawu ena monga "TypeScript", "Excel", kapena "Linux".'}

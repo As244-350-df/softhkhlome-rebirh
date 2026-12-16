@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { motion, useReducedMotion } from 'framer-motion'
 import NavBar from '../components/NavBar'
@@ -8,7 +9,7 @@ import Services from '../components/Services.jsx'
 import ProfileProjects from '../components/ProfileProjects.jsx'
 import webDevImg from "../assets/Web Development.png"
 import FounderImg from "../assets/Polish_20250527_105337925.png"
-import Experience from "../components/Experience"
+import { ALL_COURSES } from '../data/academy'
 import { SplitDiscMatrix } from "../components/GeometricMotif"
 
 const fadeInUp = {
@@ -83,14 +84,14 @@ function About() {
         })}
         </script>
       </Helmet>
-      
+
       <NavBar pageName={pageName} />
-      
-      <div style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+
+      <main style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         {/* Hero Section */}
-        <section className="sk-page-hero pt-5 pb-0 overflow-hidden">
-          <div className="container pt-4 h-100" style={{ maxWidth: '1120px' }}>
-            <div className="row align-items-end g-4 g-lg-5 my-0 h-100 bottom-0">
+        <section className="sk-page-hero sk-page-hero-tall pt-5 pb-0 overflow-hidden">
+          <div className="container pt-3" style={{ maxWidth: '1120px' }}>
+            <div className="row align-items-end g-4 g-lg-5 my-0">
               <div className="col-lg-6 pb-4 pb-lg-5 mb-lg-3">
                 <motion.div
                   initial="hidden"
@@ -99,7 +100,7 @@ function About() {
                   custom={0}
                 >
                   <span className="section-kicker">About Softkhlome</span>
-                  <h1 className="section-title mb-3" style={{ fontSize: 'clamp(2.35rem, 4vw, 3.4rem)' }}>
+                  <h1 className="section-title mb-3" style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.3rem)' }}>
                     Pioneering Modern Web Engineering in Malawi
                   </h1>
                 </motion.div>
@@ -111,10 +112,11 @@ function About() {
                   variants={fadeInUp}
                   custom={1}
                 >
-                  Discover our founding vision, technical rigor, and commitment to building fast digital products that grow Malawian businesses.
+                  Discover our founding vision, technical rigor, and three unified service pillars—web development, graphic design, and Softkhlome Academy.
                 </motion.p>
 
                 <motion.div
+                  className="d-flex flex-wrap gap-3"
                   initial="hidden"
                   animate="visible"
                   variants={fadeInUp}
@@ -122,8 +124,11 @@ function About() {
                 >
                   <a href="#contact" className="btn btn-accent btn-lg">
                     <span>Collaborate With Us</span>
-                    <i className="bi bi-arrow-right"></i>
+                    <i className="bi bi-arrow-right" aria-hidden="true"></i>
                   </a>
+                  <Link to="/learn" className="btn btn-brand-outline-light btn-lg">
+                    <span>Softkhlome Academy</span>
+                  </Link>
                 </motion.div>
               </div>
 
@@ -139,9 +144,9 @@ function About() {
                   }
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="img-fluid d-block h-100 w-100"
+                  className="img-fluid d-block"
                   style={{
-                    maxHeight: '590px',
+                    maxHeight: '520px',
                     width: 'auto',
                     objectFit: 'contain',
                     objectPosition: 'bottom center'
@@ -152,218 +157,194 @@ function About() {
           </div>
         </section>
 
-        {/* Origin and About Section */}
+        {/* Origin & Values: Open Ruled Two-Column Editorial Split */}
         <section className="py-5 sk-cobalt-surface-band">
-          <div className="container py-3" style={{ maxWidth: '1120px' }}>
-            <div className="row g-4 justify-content-center">
-              <div className="col-lg-6">
-                <motion.div
-                  className="card h-100 overflow-hidden"
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -4 }}
-                >
-                  <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center gap-2">
-                      <i className="bi bi-lightbulb" style={{ color: '#7DD3FC', fontSize: '1.15rem' }}></i>
-                      <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.08rem', color: '#FFFFFF' }}>
-                        Our Origin
-                      </h4>
-                    </div>
-                    <span className="sk-cobalt-sky tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                      EST. 2024
-                    </span>
-                  </div>
-                  <div className="card-body p-4">
-                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
-                      Softkhlome was founded in 2024 by <strong>Brian Kamwera</strong>. What began as a personal showcase of web engineering capabilities quickly evolved into a full-scale digital studio. Passionate about software architecture and modern UI standards, Brian created Softkhlome to bring world-class responsive development to businesses and individuals throughout Malawi.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-
-              <div className="col-lg-6">
-                <motion.div
-                  className="card h-100 overflow-hidden"
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -4 }}
-                >
-                  <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center gap-2">
-                      <i className="bi bi-shield-check" style={{ color: '#7DD3FC', fontSize: '1.15rem' }}></i>
-                      <h4 style={{ margin: 0, fontWeight: 700, fontSize: '1.08rem', color: '#FFFFFF' }}>
-                        What We Stand For
-                      </h4>
-                    </div>
-                    <span className="sk-cobalt-sky tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                      CORE VALUES
-                    </span>
-                  </div>
-                  <div className="card-body p-4">
-                    <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
-                      Operating with a client-first philosophy, we view every project as a strategic partnership. Our core pillars—innovation, quality, and transparent communication—ensure that every web application, UI design, and technical consultation produces tangible, long-term business value.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Mission Section (#004CF6 Electric Cobalt Showcase Band) */}
-        <section className="sk-cobalt-band py-5">
-          <div className="container py-3" style={{ maxWidth: '1120px' }}>
-            <div className="row justify-content-center text-center mb-5">
-              <div className="col-12 col-lg-8">
-                <span className="section-kicker">Guiding Purpose</span>
-                <h2 className="section-title">
-                  Our Mission <span className="sk-cobalt-sky">&amp; Principles</span>
+          <div className="container py-4" style={{ maxWidth: '1120px' }}>
+            <div className="row g-0 sk-hairline-top sk-hairline-bottom">
+              <motion.div
+                className="col-md-6 sk-ruled-col"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45 }}
+              >
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <i className="bi bi-compass" style={{ fontSize: '1.35rem', color: 'var(--bs-link-color)' }} aria-hidden="true"></i>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--bs-link-color)' }}>
+                    Founded 2024 · Lilongwe
+                  </span>
+                </div>
+                <h2 style={{ fontWeight: 800, fontSize: '1.45rem', color: 'var(--bs-body-color)', marginBottom: '0.75rem' }}>
+                  Our Origin
                 </h2>
-                <p className="section-subtitle">What guides our engineering and client collaboration every single day.</p>
-              </div>
-            </div>
+                <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.72, fontSize: '0.96rem', margin: 0 }}>
+                  Softkhlome was founded in 2024 by <strong style={{ color: 'var(--bs-body-color)' }}>Brian Kamwera</strong>. What began as a personal showcase of web engineering capabilities quickly evolved into a full-scale digital agency and technology company offering custom web builds, graphic design, and Softkhlome Academy throughout Malawi.
+                </p>
+              </motion.div>
 
-            <div className="row g-4 align-items-center justify-content-center">
-              <div className="col-lg-6">
-                <motion.div
-                  className="card p-4 p-md-5 h-100"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <div className="d-flex align-items-center justify-content-between mb-3">
-                    <div className="d-flex align-items-center justify-content-center" style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'rgba(var(--bs-primary-rgb), 0.12)', color: 'var(--bs-link-color)' }}>
-                      <i className="bi bi-bullseye fs-3"></i>
-                    </div>
-                    <SplitDiscMatrix rows={2} cols={4} size={14} gap={6} />
-                  </div>
-                  <h4 style={{ fontWeight: 700, color: 'var(--bs-body-color)', marginBottom: '0.75rem' }}>
-                    Empowering African Brands
-                  </h4>
-                  <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1rem' }}>
-                    Our mission is to empower businesses and individuals through innovative web solutions that drive growth, enhance user experiences, and foster digital transformation. We are committed to delivering high-quality, scalable applications.
-                  </p>
-                  <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', margin: 0 }}>
-                    Our core values of integrity, innovation, and client partnership guide every milestone.
-                  </p>
-                </motion.div>
-              </div>
-              <div className="col-lg-6">
-                <motion.img
-                  src={webDevImg}
-                  alt="Web Development Mission"
-                  className="img-fluid rounded-4 shadow-lg"
-                  loading="lazy"
-                  style={{ width: '100%', maxHeight: '360px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.2)' }}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                />
-              </div>
+              <motion.div
+                className="col-md-6 sk-ruled-col"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: 0.08 }}
+              >
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <i className="bi bi-gem" style={{ fontSize: '1.35rem', color: 'var(--brand-accent)' }} aria-hidden="true"></i>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--bs-link-color)' }}>
+                    Core Values
+                  </span>
+                </div>
+                <h2 style={{ fontWeight: 800, fontSize: '1.45rem', color: 'var(--bs-body-color)', marginBottom: '0.75rem' }}>
+                  What We Stand For
+                </h2>
+                <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.72, fontSize: '0.96rem', margin: 0 }}>
+                  Operating with a client-first philosophy, we view every project as a strategic partnership. Our core pillars—innovation, quality, and transparent communication—ensure that every web application, UI design, and technical consultation produces tangible, long-term business value.
+                </p>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Team Section */}
-        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)', borderTop: '1px solid var(--bs-border-color)' }}>
-          <div className="container py-3" style={{ maxWidth: '1120px' }}>
-            <div className="row justify-content-center text-center mb-5">
-              <div className="col-12 col-lg-8">
-                <span className="section-kicker">Leadership</span>
-                <h2 className="section-title">The Face Behind Softkhlome</h2>
-                <p className="section-subtitle">Meet the founder dedicated to your digital success.</p>
-              </div>
-            </div>
+        {/* Mission Section (#004CF6 Electric Cobalt Open Asymmetric Spread) */}
+        <section className="sk-cobalt-band py-5">
+          <div className="container py-4" style={{ maxWidth: '1120px' }}>
+            <div className="row g-5 align-items-center">
+              <motion.div
+                className="col-lg-6"
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+              >
+                <div className="d-flex align-items-center justify-content-between mb-3">
+                  <span className="section-kicker mb-0">Guiding Purpose</span>
+                  <SplitDiscMatrix rows={2} cols={4} size={14} gap={6} variant="on-cobalt" />
+                </div>
 
-            <div className="row g-4 align-items-stretch justify-content-center">
-              <div className="col-lg-5">
-                <motion.div
-                  className="card overflow-hidden h-100 d-flex flex-column justify-content-between"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                >
+                <h2 className="section-title mb-3">
+                  Empowering <span className="sk-cobalt-sky">African Brands</span>
+                </h2>
+
+                <p className="sk-cobalt-woven-muted mb-3" style={{ lineHeight: 1.72, fontSize: '0.98rem' }}>
+                  Our mission is to empower businesses and individuals through innovative web solutions that drive growth, enhance user experiences, and foster digital transformation. We are committed to delivering high-quality, scalable applications.
+                </p>
+                <p className="sk-cobalt-woven-muted mb-0" style={{ lineHeight: 1.72, fontSize: '0.98rem' }}>
+                  Our core values of integrity, innovation, and client partnership guide every milestone from discovery to deployment.
+                </p>
+              </motion.div>
+
+              <motion.div
+                className="col-lg-6"
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+              >
+                <div className="sk-art-frame" style={{ aspectRatio: '16 / 10' }}>
                   <img
-                    src={FounderImg}
-                    alt="Brian Kamwera - Founder"
-                    className="img-fluid w-100"
-                    style={{ height: '360px', objectFit: 'cover', objectPosition: 'center top' }}
+                    src={webDevImg}
+                    alt="Web Development Mission"
+                    className="w-100 h-100"
                     loading="lazy"
+                    style={{ objectFit: 'cover' }}
                   />
-                  <div className="sk-cobalt-woven p-3 text-center">
-                    <h5 style={{ margin: 0, fontWeight: 700, color: '#FFFFFF' }}>Brian Kamwera</h5>
-                    <p className="sk-cobalt-sky" style={{ margin: '4px 0 0', fontSize: '0.85rem', fontWeight: 600 }}>
-                      Founder &amp; Lead Developer
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-
-              <div className="col-lg-7">
-                <motion.div
-                  className="card overflow-hidden h-100 d-flex flex-column justify-content-between"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                >
-                  <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                      Direct Engineering Practice
-                    </span>
-                    <span className="sk-cobalt-sky tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                      Lilongwe, MW
-                    </span>
-                  </div>
-                  <div className="p-4 p-md-5 d-flex flex-column justify-content-between flex-grow-1">
-                    <div>
-                      <h4 style={{ fontWeight: 700, color: 'var(--bs-body-color)', marginBottom: '1rem' }}>
-                        A Dedicated Independent Practice
-                      </h4>
-                      <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.7, fontSize: '0.92rem', marginBottom: '1.5rem' }}>
-                        Softkhlome operates with agile focus. When you work with us, you communicate directly with the engineer building your product—no lost requirements in account manager layers. As we expand, we are bringing on top regional talent to scale enterprise engagements.
-                      </p>
-                    </div>
-
-                    <div className="row g-0 pt-3" style={{ borderTop: '1px solid var(--bs-border-color)' }}>
-                      <div className="col-6">
-                        <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--bs-link-color)', fontFamily: 'Poppins, sans-serif' }}>
-                          50+
-                        </span>
-                        <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>Projects Completed</p>
-                      </div>
-                      <div className="col-6">
-                        <span className="stat-number d-block" style={{ margin: 0, fontWeight: 800, fontSize: '1.75rem', color: 'var(--bs-body-color)', fontFamily: 'Poppins, sans-serif' }}>
-                          100%
-                        </span>
-                        <p style={{ margin: '2px 0 0', fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>Client Satisfaction</p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        <Experience pageName={pageName} />
+        {/* Leadership Section: Open Portrait + Engineering Manifesto */}
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)', borderTop: '1px solid var(--bs-border-color)' }}>
+          <div className="container py-4" style={{ maxWidth: '1120px' }}>
+            <div className="row g-5 align-items-center">
+              <motion.div
+                className="col-lg-5"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+              >
+                <figure className="mb-0">
+                  <div className="sk-art-frame mb-3" style={{ aspectRatio: '4 / 4.2', backgroundColor: 'var(--bg-surface-soft)' }}>
+                    <img
+                      src={FounderImg}
+                      alt="Brian Kamwera - Founder"
+                      className="w-100 h-100"
+                      style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="pt-2 sk-hairline-top d-flex align-items-baseline justify-content-between gap-2 flex-wrap">
+                    <strong style={{ fontSize: '1.15rem', color: 'var(--bs-body-color)' }}>Brian Kamwera</strong>
+                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--bs-link-color)' }}>
+                      Founder &amp; Lead Developer
+                    </span>
+                  </figcaption>
+                </figure>
+              </motion.div>
 
-        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+              <motion.div
+                className="col-lg-7"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.08 }}
+              >
+                <span className="section-kicker">Leadership</span>
+                <h2 className="section-title mb-3">
+                  One Unified Company, Direct Accountability
+                </h2>
+
+                <p style={{ color: 'var(--bs-secondary-color)', lineHeight: 1.72, fontSize: '0.96rem', marginBottom: '1.5rem' }}>
+                  Softkhlome operates with focused engineering discipline across client software delivery, brand identity design, and bilingual digital skills training through Softkhlome Academy. Clients collaborate directly with the founder leading technical architecture from discovery to launch.
+                </p>
+
+                <div className="d-flex flex-wrap gap-3 mb-5">
+                  <Link to="/developer" className="btn btn-primary">
+                    <i className="bi bi-person-badge" aria-hidden="true"></i>
+                    <span>Meet the Founder</span>
+                  </Link>
+                  <Link to="/learn" className="btn btn-brand-outline">
+                    <i className="bi bi-mortarboard" aria-hidden="true"></i>
+                    <span>Explore Softkhlome Academy</span>
+                  </Link>
+                </div>
+
+                <div className="row g-0 pt-4 sk-hairline-top tabular-nums">
+                  <div className="col-4 sk-ruled-col py-2">
+                    <span className="sk-editorial-index d-block" style={{ fontSize: '2rem' }}>
+                      2024
+                    </span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>Founded in Lilongwe</span>
+                  </div>
+                  <div className="col-4 sk-ruled-col py-2">
+                    <span className="sk-editorial-index d-block" style={{ fontSize: '2rem' }}>
+                      {ALL_COURSES.length}
+                    </span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>Academy Courses</span>
+                  </div>
+                  <div className="col-4 sk-ruled-col py-2">
+                    <span className="sk-editorial-index d-block" style={{ fontSize: '2rem' }}>
+                      3
+                    </span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>Unified Pillars</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-5 sk-cobalt-surface-band">
           <ProfileProjects />
         </section>
-        
+
         <Services />
         <Contact />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </>
   )
 }

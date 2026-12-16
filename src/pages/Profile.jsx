@@ -1,5 +1,4 @@
-import React, { useEffect, useRef } from 'react'
-import anime from 'animejs/lib/anime.es.js'
+import React from 'react'
 import { Helmet } from 'react-helmet-async'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
@@ -8,24 +7,12 @@ import Skills from '../components/Skills'
 import Experience from '../components/Experience'
 import Contact from '../components/Contact'
 import ProfileProjects from '../components/ProfileProjects'
+
 function Profile() {
-  const pageName="Profile"
-  const pageRef = useRef(null)
-
-  useEffect(() => {
-    if (!pageRef.current) return
-
-    anime.timeline({ easing: 'easeOutExpo', duration: 650 })
-      .add({
-        targets: pageRef.current.querySelectorAll('.profile-animate'),
-        translateY: [30, 0],
-        opacity: [0, 1],
-        delay: anime.stagger(90),
-      })
-  }, [])
+  const pageName = 'Profile'
 
   return (
-    <div className='Profile page'>
+    <div className="Profile page">
       <Helmet>
         <title>Brian Kamwera – Web Developer in Lilongwe, Malawi</title>
         <meta name="description" content="Meet Brian Kamwera, founder and full-stack web developer at Softkhlome. Explore his skills, experience, and live client work." />
@@ -108,15 +95,17 @@ function Profile() {
         })}
         </script>
       </Helmet>
-      <div ref={pageRef}>
-        <div className="profile-animate"><NavBar pageName={pageName}/></div>
-        <div className="profile-animate"><DevDesc/></div>
-        <div className="profile-animate"><Skills/></div>
-        <div className="profile-animate"><Experience pageName={pageName}/></div>
-        <div className="profile-animate"><ProfileProjects/></div>
-        <div className="profile-animate"><Contact/></div>
-        <div className="profile-animate"><Footer/></div>
-      </div>
+      <NavBar pageName={pageName} />
+      <main>
+        <DevDesc />
+        <section className="py-5" style={{ backgroundColor: 'var(--bs-secondary-bg)', borderTop: '1px solid var(--bs-border-color)' }}>
+          <ProfileProjects />
+        </section>
+        <Experience pageName={pageName} />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   )
 }

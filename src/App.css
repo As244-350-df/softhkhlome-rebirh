@@ -9,7 +9,7 @@ body {
   min-height: 100vh;
   background-color: var(--bs-body-bg);
   color: var(--bs-body-color);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -266,7 +266,21 @@ body.dark .btn-theme-toggle:hover {
   color: #FFFFFF;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   transition: background-color 220ms ease;
-  height: 91vh;
+  height: auto;
+  min-height: clamp(300px, 40vh, 440px);
+}
+
+.sk-page-hero-tall {
+  min-height: clamp(440px, 66vh, 620px);
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (max-width: 991px) {
+  .sk-page-hero-tall {
+    min-height: auto;
+    display: block;
+  }
 }
 
 [data-bs-theme="dark"] .sk-page-hero,

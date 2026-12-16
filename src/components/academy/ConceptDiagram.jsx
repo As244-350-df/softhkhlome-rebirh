@@ -7,24 +7,18 @@ import React, { useState } from 'react'
 
 function DiagramShell({ title, subtitle, badge, children }) {
   return (
-    <div
-      className="rounded-3 p-3 p-md-4 mt-3"
-      style={{
-        backgroundColor: 'var(--bg-surface-soft)',
-        border: '1px solid var(--border-subtle)'
-      }}
-    >
-      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div className="sk-hairline-top sk-hairline-bottom py-4 my-4">
+      <div className="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
         <div>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary)', letterSpacing: '0.03em' }}>
+          <div style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--bs-link-color)', letterSpacing: '0.07em', textTransform: 'uppercase' }}>
             {badge}
           </div>
-          <h4 className="mb-0" style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--text-main)' }}>
+          <h3 className="mb-0 mt-1" style={{ fontSize: '1.12rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
             {title}
-          </h4>
+          </h3>
         </div>
         {subtitle && (
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>
             {subtitle}
           </span>
         )}

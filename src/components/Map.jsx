@@ -1,13 +1,9 @@
 import React from 'react'
 
-function Map({ zoom, lat, lon }) {
-  const delta = 0.035
-  const left = lon - delta
-  const right = lon + delta
-  const top = lat + delta
-  const bottom = lat - delta
-  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${left}%2C${bottom}%2C${right}%2C${top}&layer=mapnik&marker=${lat}%2C${lon}`
-  const externalMapUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${zoom}/${lat}/${lon}`
+function Map({ zoom = 14, lat, lon }) {
+  const effectiveZoom = Math.max(zoom || 14, 13)
+  const src = `https://maps.google.com/maps?q=${lat},${lon}&t=k&z=${effectiveZoom}&ie=UTF8&iwloc=&output=embed`
+  const externalMapUrl = `https://www.google.com/maps/@?api=1&map_action=map&center=${lat},${lon}&zoom=${effectiveZoom}&basemap=satellite`
 
   return (
     <div
@@ -15,18 +11,19 @@ function Map({ zoom, lat, lon }) {
       style={{
         borderRadius: '12px',
         overflow: 'hidden',
-        backgroundColor: 'rgba(255, 255, 255, 0.06)',
-        border: '1px solid rgba(255, 255, 255, 0.16)'
+        backgroundColor: '#060913',
+        border: '1px solid rgba(255, 255, 255, 0.18)'
       }}
     >
       <div style={{ width: '100%', height: '165px', position: 'relative' }}>
         <iframe
-          title="Softkhlome Studio Location - Lilongwe, Malawi"
+          title="Softkhlome Studio Satellite Map - Lilongwe, Malawi"
           width="100%"
           height="100%"
           scrolling="no"
           src={src}
           loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
           style={{ display: 'block', width: '100%', height: '100%', border: 0 }}
         />
       </div>
@@ -36,12 +33,12 @@ function Map({ zoom, lat, lon }) {
         style={{
           borderTop: '1px solid rgba(255, 255, 255, 0.12)',
           fontSize: '0.78rem',
-          color: 'rgba(255, 255, 255, 0.78)'
+          color: 'rgba(255, 255, 255, 0.82)'
         }}
       >
         <span className="d-inline-flex align-items-center gap-1">
-          <i className="bi bi-geo-alt-fill" style={{ color: '#ff9233' }}></i>
-          <span>Lilongwe, MW</span>
+          <i className="bi bi-globe-europe-africa" style={{ color: '#7DD3FC' }} aria-hidden="true"></i>
+          <span>Satellite · Lilongwe</span>
         </span>
         <a
           href={externalMapUrl}
@@ -49,7 +46,7 @@ function Map({ zoom, lat, lon }) {
           rel="noopener noreferrer"
           style={{ color: '#ff9233', fontWeight: 600, fontSize: '0.78rem' }}
         >
-          Open Map <i className="bi bi-arrow-up-right"></i>
+          Satellite View <i className="bi bi-arrow-up-right" aria-hidden="true"></i>
         </a>
       </div>
     </div>

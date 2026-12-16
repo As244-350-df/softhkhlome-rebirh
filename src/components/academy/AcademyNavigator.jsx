@@ -114,11 +114,11 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
       }}
     >
       <div className="container" style={{ maxWidth: '1200px' }}>
-        <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-2">
+        <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-2" style={{ minWidth: 0 }}>
           {/* Track Links Strip */}
           <div
-            className="d-flex align-items-center gap-1 overflow-x-auto pb-1 pb-lg-0"
-            style={{ scrollbarWidth: 'thin' }}
+            className="sk-nav-inline-links pb-1 pb-lg-0"
+            style={{ minWidth: 0, flex: '1 1 auto' }}
           >
             <Link
               to="/learn"
@@ -147,7 +147,7 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
           </div>
 
           {/* Instant Course & Lesson Quick-Jump Search */}
-          <div ref={containerRef} className="position-relative" style={{ minWidth: '280px', flex: '0 1 380px' }}>
+          <div ref={containerRef} className="position-relative" style={{ width: '100%', maxWidth: '340px', flex: '0 1 340px', minWidth: 0 }}>
             <div className="input-group input-group-sm">
               <span
                 className="input-group-text"
@@ -208,7 +208,7 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
                           aria-selected={active}
                           onMouseEnter={() => setHighlightIndex(idx)}
                           onClick={() => handleSelectResult(item)}
-                          className="w-100 text-start px-3 py-2 border-0 d-flex align-items-center justify-content-between gap-2"
+                          className="sk-search-option w-100 text-start px-3 py-2 border-0 d-flex align-items-center justify-content-between gap-2"
                           style={{
                             backgroundColor: active ? 'var(--bg-surface-alt)' : 'transparent',
                             color: 'var(--text-main)',

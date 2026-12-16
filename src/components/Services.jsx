@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { services } from './services.js'
 
@@ -21,16 +22,16 @@ function Services() {
   return (
     <section className="py-5 sk-cobalt-surface-band" id="services">
       <div className="container py-4" style={{ maxWidth: '1120px' }}>
-        {/* Balanced Split Header: Editorial Display Left + Segmented Filter Right */}
-        <div className="row g-4 align-items-end mb-4">
+        {/* Editorial Split Header + Segmented Filter */}
+        <div className="row g-4 align-items-end mb-5">
           <motion.div
             className="col-lg-6"
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45 }}
           >
-            <span className="section-kicker">01. Capabilities &amp; Solutions</span>
+            <span className="section-kicker">Our Services</span>
             <h2 className="section-title mb-2">
               Web Engineering <span className="text-primary-blue">&amp; Brand Systems</span>
             </h2>
@@ -73,145 +74,109 @@ function Services() {
           </div>
         </div>
 
-        {/* Asymmetric Split Bento Grid */}
-        <div className="row g-4 mt-1 align-items-stretch">
+        {/* Open Alternating Magazine Spreads (Zero Card Wrappers) */}
+        <div className="d-flex flex-column">
           {filteredServices.map((service, index) => {
             const originalIndex = services.findIndex((s) => s.name === service.name)
             const deliverables = serviceCategories[originalIndex] || []
-            const isMarquee = filter === 'all' && originalIndex === 0
+            const isEven = index % 2 === 1
 
             return (
-              <div
-                className={isMarquee ? 'col-12' : filter === 'all' ? 'col-12 col-md-6' : 'col-12 col-lg-9 mx-auto'}
+              <motion.article
                 key={service.name}
+                className="sk-editorial-row"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45 }}
               >
-                <motion.div
-                  className="card h-100 overflow-hidden"
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                >
-                  <div className={`row g-0 h-100 ${isMarquee ? 'align-items-stretch' : 'flex-column'}`}>
-                    {/* Image Column or Split Visual */}
-                    <div className={isMarquee ? 'col-lg-5' : 'w-100'}>
-                      <div
-                        className="position-relative h-100"
-                        style={{
-                          minHeight: isMarquee ? '270px' : '210px',
-                          maxHeight: isMarquee ? '100%' : '220px',
-                          overflow: 'hidden'
-                        }}
-                      >
-                        <img
-                          src={service.image}
-                          className="w-100 h-100"
-                          alt={service.name}
-                          referrerPolicy="no-referrer"
-                          style={{ objectFit: 'cover' }}
-                          loading="lazy"
-                        />
-                        <div
-                          className="position-absolute bottom-0 start-0 end-0 px-3 py-2 sk-cobalt-woven"
-                          style={{ opacity: 0.96 }}
-                        >
-                          <div className="d-flex align-items-center justify-content-between">
-                            <span style={{ fontSize: '0.74rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                              {isMarquee ? 'Flagship Practice' : 'Studio Capability'}
-                            </span>
-                            <span className="tabular-nums sk-cobalt-sky" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                              0{originalIndex + 1} / 0{services.length}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+                <div className={`row g-4 g-lg-5 align-items-center ${isEven ? 'flex-lg-row-reverse' : ''}`}>
+                  {/* Borderless Editorial Photography Column */}
+                  <div className="col-lg-5">
+                    <div className="sk-art-frame" style={{ aspectRatio: '16 / 10' }}>
+                      <img
+                        src={service.image}
+                        className="w-100 h-100"
+                        alt={service.name}
+                        referrerPolicy="no-referrer"
+                        style={{ objectFit: 'cover' }}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="pt-2">
+                      <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--bs-link-color)' }}>
+                        {originalIndex === 0 ? 'Flagship Practice' : 'Studio Capability'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Open Typographic Narrative + Deliverables + Investment Line */}
+                  <div className="col-lg-7">
+                    <div className="mb-2">
+                      <i className={`${service.icon}`} style={{ color: 'var(--bs-link-color)', fontSize: '1.45rem' }} aria-hidden="true"></i>
                     </div>
 
-                    {/* Content Column */}
-                    <div className={`${isMarquee ? 'col-lg-7' : 'flex-grow-1'} d-flex flex-column justify-content-between`}>
-                      <div className="p-4">
-                        <div className="d-flex align-items-center justify-content-between mb-2">
-                          <span
-                            className="tabular-nums"
-                            style={{
-                              fontFamily: 'Poppins, sans-serif',
-                              fontWeight: 700,
-                              fontSize: '0.78rem',
-                              letterSpacing: '0.06em',
-                              textTransform: 'uppercase',
-                              color: 'var(--bs-link-color)'
-                            }}
+                    <h3 style={{ fontWeight: 800, fontSize: 'clamp(1.4rem, 2.3vw, 1.85rem)', marginBottom: '0.65rem', color: 'var(--bs-body-color)' }}>
+                      {service.name}
+                    </h3>
+
+                    <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.96rem', lineHeight: 1.68, marginBottom: '1.35rem', maxWidth: '58ch' }}>
+                      {service.description}
+                    </p>
+
+                    <div className="row g-2 mb-4">
+                      {deliverables.map((item, dIdx) => (
+                        <div key={dIdx} className="col-sm-6">
+                          <div
+                            className="py-2 d-flex align-items-center gap-2 sk-hairline-bottom"
+                            style={{ fontSize: '0.87rem', color: 'var(--bs-body-color)', fontWeight: 500 }}
                           >
-                            0{originalIndex + 1}. Capability
-                          </span>
-                          <i className={`${service.icon}`} style={{ color: 'var(--bs-link-color)', fontSize: '1.15rem' }}></i>
+                            <i className="bi bi-check2" style={{ color: 'var(--bs-link-color)', fontWeight: 700, fontSize: '1rem' }} aria-hidden="true"></i>
+                            <span>{item}</span>
+                          </div>
                         </div>
+                      ))}
+                    </div>
 
-                        <h3 style={{ fontWeight: 800, fontSize: isMarquee ? '1.5rem' : '1.25rem', marginBottom: '0.6rem', color: 'var(--bs-body-color)' }}>
-                          {service.name}
-                        </h3>
-                        <p style={{ color: 'var(--bs-secondary-color)', fontSize: '0.91rem', lineHeight: 1.6, marginBottom: '1.2rem' }}>
-                          {service.description}
-                        </p>
-
-                        <div className="row g-2 mb-2">
-                          {deliverables.map((item, dIdx) => (
-                            <div key={dIdx} className="col-sm-6">
-                              <div className="d-flex align-items-center gap-2" style={{ fontSize: '0.85rem', color: 'var(--bs-body-color)' }}>
-                                <i className="bi bi-check2" style={{ color: 'var(--bs-link-color)', fontWeight: 700, fontSize: '1rem' }}></i>
-                                <span>{item}</span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
+                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                      <div>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--bs-secondary-color)', display: 'block' }}>
+                          Estimated Investment · per {service.unit.toLowerCase()}
+                        </span>
+                        <span className="price-number" style={{ fontWeight: 800, color: 'var(--bs-body-color)', fontSize: '1.12rem' }}>
+                          {service.priceRange}
+                        </span>
                       </div>
 
-                      {/* Rich Woven Cobalt Footer Strip across all Capability Cards */}
-                      <div className="px-4 py-3 d-flex align-items-center justify-content-between gap-3 flex-wrap sk-cobalt-woven sk-card-cobalt-foot">
-                        <div>
-                          <span
-                            style={{
-                              fontSize: '0.74rem',
-                              color: 'rgba(255,255,255,0.85)',
-                              display: 'block'
-                            }}
-                          >
-                            Estimated Investment · per {service.unit.toLowerCase()}
-                          </span>
-                          <span
-                            className="price-number"
-                            style={{
-                              fontWeight: 700,
-                              color: '#FFFFFF',
-                              fontSize: '1.02rem'
-                            }}
-                          >
-                            {service.priceRange}
-                          </span>
-                        </div>
-
+                      <div className="d-flex align-items-center gap-2 flex-wrap">
+                        {originalIndex === 2 && (
+                          <Link to="/learn" className="btn btn-accent">
+                            <span>Open Academy</span>
+                            <i className="bi bi-journal-code" aria-hidden="true"></i>
+                          </Link>
+                        )}
                         <a
                           href="#contact"
-                          className={`btn btn-sm ${isMarquee ? 'btn-accent' : 'btn-brand-outline-light'}`}
+                          className={`btn ${originalIndex === 0 ? 'btn-accent' : 'btn-primary'}`}
                         >
                           <span>Discuss Project</span>
-                          <i className="bi bi-arrow-right"></i>
+                          <i className="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                       </div>
                     </div>
                   </div>
-                </motion.div>
-              </div>
+                </div>
+              </motion.article>
             )
           })}
         </div>
 
-        {/* Clean Unboxed Transparency Strip */}
+        {/* Clean Unboxed Transparency Note */}
         <div
-          className="mt-4 pt-3 d-flex align-items-center justify-content-center gap-2 text-center"
+          className="mt-4 pt-2 d-flex align-items-center justify-content-center gap-2 text-center flex-wrap"
           style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}
         >
-          <i className="bi bi-shield-check" style={{ color: 'var(--color-accent)', fontSize: '1rem' }}></i>
+          <i className="bi bi-shield-check" style={{ color: 'var(--color-accent)', fontSize: '1rem' }} aria-hidden="true"></i>
           <span>
             <strong style={{ color: 'var(--text-main)' }}>Transparent Estimates:</strong> Agreed milestones and fixed project boundaries before kickoff—zero surprise fees.
           </span>

@@ -1,12 +1,13 @@
 import React, { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { motion } from 'framer-motion'
 import NavBar from '../../components/NavBar'
 import Footer from '../../components/Footer'
-import AcademyBreadcrumbs from '../../components/academy/AcademyBreadcrumbs'
 import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
+import { TrackHeroArt } from '../../components/TechArtShowcase'
 import { useAcademy } from '../../context/academyContext'
 import {
   ACADEMY_CATEGORIES,
@@ -18,6 +19,23 @@ import {
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
 import csImage from '../../assets/images/academy_cs_systems_1796193950461.jpg'
+
+const trackHeroContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.03 }
+  }
+}
+
+const trackHeroItem = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.52, ease: [0.16, 1, 0.3, 1] }
+  }
+}
 
 function LearnCategory({ categorySlug }) {
   const { language } = useAcademy()
@@ -47,7 +65,7 @@ function LearnCategory({ categorySlug }) {
   return (
     <>
       <Helmet>
-        <title>{`${category.title} – Softkhlome Academy (Chichewa / English) available for now`}</title>
+        <title>{`${category.title} – Softkhlome Academy (Chichewa / English)`}</title>
         <meta name="description" content={category.displayDescription || category.description} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />
@@ -81,81 +99,63 @@ function LearnCategory({ categorySlug }) {
 
       <NavBar />
 
-      <main style={{ backgroundColor: 'var(--bg-canvas)' }}>
+      <main style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         <AcademyNavigator activeCategorySlug={categorySlug} />
-        <section className="sk-page-hero py-5">
+
+        {/* Artistic Track Hero with Transparent Track-Specific Tech Artwork */}
+        <section className="sk-page-hero py-5 overflow-hidden">
           <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
-              <AcademyBreadcrumbs
-                items={[
-                  { label: 'Home', to: '/' },
-                  { label: 'Academy', to: '/learn' },
-                  { label: language === 'en' ? category.displayTitle : category.title }
-                ]}
-              />
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+              <span className="section-kicker sk-wrap-text mb-0">{category.title}</span>
               <LanguageSwitch />
             </div>
 
-            <div className="row g-4 align-items-center">
-              <div className="col-lg-8">
-                <span className="section-kicker">{category.title}</span>
-                <h1 className="section-title mb-2">
-                  {language === 'en' ? category.displayTitle : category.chichewaTitle}
-                </h1>
-                <p className="lead mb-3">
-                  {language === 'en' ? category.displayDescription : category.description}
-                </p>
-                <div
-                  className="hero-surface-box p-3 rounded-3 mb-4"
-                  style={{ fontSize: '0.9rem' }}
-                >
-                  <strong style={{ color: 'var(--bs-link-color)' }}>
-                    {language === 'en' ? 'Recommended Path: ' : 'Njira Yoyenera Yophunzirira: '}
-                  </strong>
-                  <span>
-                    {language === 'en' ? category.displayPathSummary : category.learningPathSummary}
-                  </span>
-                </div>
-                <div className="d-flex flex-wrap gap-2">
-                  <a href="#track-courses" className="btn btn-accent">
-                    <span>{language === 'en' ? 'Explore Track Courses' : 'Onani Maphunziro'}</span>
-                    <i className="bi bi-arrow-down-right"></i>
-                  </a>
-                  <Link to="/learn" className="btn btn-brand-outline-light">
-                    <i className="bi bi-grid"></i>
-                    <span>{language === 'en' ? 'All Tracks' : 'Magulu Onse'}</span>
-                  </Link>
-                </div>
+            <div className="row g-5 align-items-center">
+              <div className="col-lg-7 min-w-0">
+                <motion.div variants={trackHeroContainer} initial="hidden" animate="visible">
+                  <motion.h1 variants={trackHeroItem} className="section-title sk-wrap-text mb-3">
+                    {language === 'en' ? category.displayTitle : category.chichewaTitle}
+                  </motion.h1>
+                  <motion.p variants={trackHeroItem} className="lead mb-4" style={{ maxWidth: '58ch' }}>
+                    {language === 'en' ? category.displayDescription : category.description}
+                  </motion.p>
+                  <motion.div variants={trackHeroItem} className="d-flex flex-wrap gap-2">
+                    <a href="#track-courses" className="btn btn-accent">
+                      <span>{language === 'en' ? 'Explore Track Courses' : 'Onani Maphunziro'}</span>
+                      <i className="bi bi-arrow-down-right"></i>
+                    </a>
+                    <Link to="/learn" className="btn btn-brand-outline-light">
+                      <i className="bi bi-grid"></i>
+                      <span>{language === 'en' ? 'All Tracks' : 'Magulu Onse'}</span>
+                    </Link>
+                  </motion.div>
+                </motion.div>
               </div>
 
-              {categorySlug === 'computer-science' && (
-                <div className="col-lg-4">
-                  <div className="rounded-3 overflow-hidden" style={{ border: '1px solid rgba(255, 255, 255, 0.22)' }}>
-                    <img
-                      src={csImage}
-                      alt="Computer architecture, Linux, databases, and networks diagram"
-                      className="img-fluid w-100"
-                      style={{ maxHeight: '220px', objectFit: 'cover' }}
-                    />
-                  </div>
-                </div>
-              )}
+              <div className="col-lg-5">
+                <TrackHeroArt
+                  trackSlug={categorySlug}
+                  photoSrc={categorySlug === 'computer-science' ? csImage : undefined}
+                  photoAlt="Computer architecture, Linux, databases, and networks diagram"
+                />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Recommended Order & Course Cards */}
-        <section id="track-courses" className="py-5 sk-cobalt-surface-band">
-          <div className="container" style={{ maxWidth: '1160px' }}>
-            <div className="row g-3 align-items-center justify-content-between mb-4">
+        {/* Minimalist Unboxed Hairline Courses Catalog */}
+        <section id="track-courses" className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+          <div className="container py-2" style={{ maxWidth: '1160px' }}>
+            <div className="row g-3 align-items-end justify-content-between pb-4 mb-4 sk-hairline-bottom">
               <div className="col-md-7">
-                <h2 className="mb-1" style={{ fontSize: '1.5rem', fontWeight: 800 }}>
+                <span className="section-kicker-orange">{category.title}</span>
+                <h2 className="mb-1" style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.05rem)', fontWeight: 800 }}>
                   {language === 'en' ? `Courses in This Track (${courses.length})` : `Maphunziro M’gululi (${courses.length})`}
                 </h2>
-                <p className="mb-0" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                <p className="mb-0" style={{ fontSize: '0.9rem', color: 'var(--bs-secondary-color)' }}>
                   {language === 'en'
-                    ? 'Every course progresses step-by-step from Beginner to Expert with structured modules, quizzes, and interactive coding labs.'
-                    : 'Phunziro lirilonse lili ndi magawo oyambira mpaka ukadaulo wapamwamba, ma quiz, ndi ma coding lab.'}
+                    ? 'Every course progresses step-by-step from complete beginner to expert mastery with modules, visual diagrams, quizzes, and coding labs.'
+                    : 'Phunziro lirilonse lili ndi magawo oyambira mosavuta mpaka ukadaulo wapamwamba, zithunzi zomvetsera, ma quiz, ndi ma coding lab.'}
                 </p>
               </div>
               <div className="col-md-5">
@@ -170,71 +170,70 @@ function LearnCategory({ categorySlug }) {
               </div>
             </div>
 
-            <div className="row g-4 mb-5">
+            <div className="row g-4">
               {courses.map((course) => (
                 <div key={course.slug} className="col-md-6 col-lg-4">
                   <CourseCard course={course} />
                 </div>
               ))}
             </div>
+          </div>
+        </section>
 
-            {/* Balanced White-Header + Woven-Cobalt Recommended Sequence Card */}
-            <div className="sk-split-card mb-4">
-              <div
-                className="px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2"
-                style={{ backgroundColor: 'var(--bs-body-bg)', borderBottom: '1px solid var(--bs-border-color)' }}
-              >
-                <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+        {/* Open Electric Cobalt Recommended Sequence & Other Tracks Band */}
+        <section className="py-5 sk-cobalt-band">
+          <div className="container py-2" style={{ maxWidth: '1160px' }}>
+            <div className="row g-4 align-items-end pb-4 mb-4 sk-cobalt-hairline-bottom">
+              <div className="col-md-8">
+                <span className="section-kicker">{language === 'en' ? 'Curriculum Flow' : 'Ndondomeko'}</span>
+                <h2 className="section-title mb-0" style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2rem)' }}>
                   {ui.recommendedOrderTitle}
-                </h3>
-                <span className="tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--bs-secondary-color)' }}>
-                  {category.recommendedOrder.length} {language === 'en' ? 'Ordered Courses' : 'Maphunziro Mwandondomeko'}
-                </span>
+                </h2>
               </div>
-
-              <div className="sk-cobalt-woven p-4">
-                <div className="row g-2 tabular-nums">
-                  {category.recommendedOrder.map((slug, idx) => {
-                    const target = localizeCourse(getCourseBySlug(slug), language)
-                    if (!target) return null
-                    return (
-                      <div key={slug} className="col-sm-6 col-lg-4">
-                        <Link
-                          to={`/learn/${target.slug}`}
-                          className="d-flex align-items-center justify-content-between py-2 text-decoration-none"
-                          style={{
-                            borderBottom: '1px solid rgba(255, 255, 255, 0.16)',
-                            color: '#FFFFFF',
-                            fontSize: '0.86rem',
-                            fontWeight: 600
-                          }}
-                        >
-                          <span className="text-truncate pe-2">
-                            <span style={{ color: '#7DD3FC', fontWeight: 700, marginRight: '6px' }}>
-                              {String(idx + 1).padStart(2, '0')}.
-                            </span>
-                            {target.title}
-                          </span>
-                          <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC' }}></i>
-                        </Link>
-                      </div>
-                    )
-                  })}
-                </div>
+              <div className="col-md-4 text-md-end tabular-nums" style={{ fontSize: '0.86rem', fontWeight: 600, color: '#7DD3FC' }}>
+                {category.recommendedOrder.length} {language === 'en' ? 'Ordered Courses' : 'Maphunziro Mwandondomeko'}
               </div>
             </div>
 
-            {/* Other Categories Quick Switcher */}
-            <div className="pt-3 hairline-divider">
-              <h4 className="mb-3" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+            <div className="row g-3 mb-5 tabular-nums">
+              {category.recommendedOrder.map((slug, idx) => {
+                const target = localizeCourse(getCourseBySlug(slug), language)
+                if (!target) return null
+                return (
+                  <div key={slug} className="col-sm-6 col-lg-4 min-w-0">
+                    <Link
+                      to={`/learn/${target.slug}`}
+                      className="sk-cobalt-row d-flex align-items-start justify-content-between gap-2 text-decoration-none h-100"
+                      style={{ color: '#FFFFFF', fontSize: '0.92rem', fontWeight: 600 }}
+                    >
+                      <span className="sk-wrap-text pe-1" style={{ flex: '1 1 0%', lineHeight: 1.42 }}>
+                        <span style={{ color: '#7DD3FC', fontWeight: 700, marginRight: '8px' }}>
+                          {idx + 1}.
+                        </span>
+                        {target.title}
+                      </span>
+                      <i className="bi bi-arrow-right flex-shrink-0" style={{ color: '#7DD3FC', marginTop: '2px' }}></i>
+                    </Link>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="pt-4 sk-cobalt-hairline-top">
+              <h3 className="mb-3" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'rgba(255,255,255,0.88)' }}>
                 {ui.otherCategoriesTitle}
-              </h4>
+              </h3>
               <div className="d-flex flex-wrap gap-2">
                 {ACADEMY_CATEGORIES.filter((c) => c.slug !== categorySlug).map((c) => {
                   const locOther = localizeCategory(c, language)
                   return (
-                    <Link key={c.slug} to={c.route} className="btn btn-brand-outline btn-sm">
-                      <i className={`bi ${c.icon}`}></i>
+                    <Link
+                      key={c.slug}
+                      to={c.route}
+                      className="btn btn-brand-outline-light btn-sm sk-wrap-text text-start"
+                      style={{ whiteSpace: 'normal', maxWidth: '100%' }}
+                    >
+                      <i className={`bi ${c.icon} flex-shrink-0`}></i>
                       <span>{language === 'en' ? locOther.displayTitle : c.title}</span>
                     </Link>
                   )

@@ -16,63 +16,67 @@ export function SimplifiedExplanationBlock({ component = {}, language = 'ny' }) 
   return (
     <section
       id={component.sectionId || 'sec-visual-guide'}
-      className="card overflow-hidden mb-4"
+      className="sk-lesson-section-accent my-4"
     >
-      <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {ui.visualFigureLabel}
-        </span>
-        <i className="bi bi-diagram-3" style={{ color: '#7DD3FC', fontSize: '1.05rem' }}></i>
-      </div>
-      <div className="p-4">
-        <div className="mb-3">
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-0">
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 sk-hairline-bottom">
+        <div>
+          <span
+            className="d-inline-block mb-1"
+            style={{
+              fontSize: '0.73rem',
+              fontWeight: 700,
+              letterSpacing: '0.09em',
+              textTransform: 'uppercase',
+              color: 'var(--bs-link-color)'
+            }}
+          >
+            {ui.visualFigureLabel}
+          </span>
+          <h2 style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', fontWeight: 800 }} className="mb-0">
             {component.title || ui.beginnerGuideHeading}
           </h2>
         </div>
+        <i className="bi bi-diagram-3" style={{ color: 'var(--bs-link-color)', fontSize: '1.25rem' }} aria-hidden="true"></i>
+      </div>
 
       {(whatIsIt || realLifeAnalogy) && (
-        <div className="row g-3 mb-3">
+        <div className="row g-0 pt-2">
           {whatIsIt && (
-            <div className={realLifeAnalogy ? 'col-md-6' : 'col-12'}>
+            <div className={`${realLifeAnalogy ? 'col-md-6' : 'col-12'} sk-ruled-col`}>
               <div
-                className="p-3 rounded-3 h-100"
                 style={{
-                  backgroundColor: 'var(--bg-surface-soft)',
-                  border: '1px solid var(--border-subtle)'
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  color: 'var(--bs-link-color)'
                 }}
+                className="mb-2"
               >
-                <div
-                  style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-primary)' }}
-                  className="mb-1"
-                >
-                  {component.whatIsItLabel || ui.whatIsItLabel}
-                </div>
-                <div style={{ fontSize: '0.92rem', color: 'var(--text-main)' }}>
-                  <FormattedText text={whatIsIt} />
-                </div>
+                {component.whatIsItLabel || ui.whatIsItLabel}
+              </div>
+              <div style={{ fontSize: '0.94rem', color: 'var(--bs-body-color)', lineHeight: 1.65 }}>
+                <FormattedText text={whatIsIt} />
               </div>
             </div>
           )}
 
           {realLifeAnalogy && (
-            <div className={whatIsIt ? 'col-md-6' : 'col-12'}>
+            <div className={`${whatIsIt ? 'col-md-6' : 'col-12'} sk-ruled-col`}>
               <div
-                className="p-3 rounded-3 h-100"
                 style={{
-                  backgroundColor: 'var(--bg-surface-soft)',
-                  border: '1px solid var(--border-subtle)'
+                  fontSize: '0.76rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  color: 'var(--brand-accent)'
                 }}
+                className="mb-2"
               >
-                <div
-                  style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--color-accent)' }}
-                  className="mb-1"
-                >
-                  {component.analogyLabel || ui.analogyLabel}
-                </div>
-                <div style={{ fontSize: '0.92rem', color: 'var(--text-main)' }}>
-                  <FormattedText text={realLifeAnalogy} />
-                </div>
+                {component.analogyLabel || ui.analogyLabel}
+              </div>
+              <div style={{ fontSize: '0.94rem', color: 'var(--bs-body-color)', lineHeight: 1.65 }}>
+                <FormattedText text={realLifeAnalogy} />
               </div>
             </div>
           )}
@@ -80,32 +84,36 @@ export function SimplifiedExplanationBlock({ component = {}, language = 'ny' }) 
       )}
 
       {steps.length > 0 && (
-        <div className={keyTakeaway ? 'mb-3' : 'mb-0'}>
+        <div className={`pt-4 sk-hairline-top ${keyTakeaway ? 'pb-3' : 'pb-0'}`}>
           <div
-            style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-subtle)' }}
-            className="mb-2"
+            style={{
+              fontSize: '0.76rem',
+              fontWeight: 800,
+              letterSpacing: '0.07em',
+              textTransform: 'uppercase',
+              color: 'var(--bs-secondary-color)'
+            }}
+            className="mb-3"
           >
             {ui.howItWorksLabel}
           </div>
-          <div className="row g-2">
+          <div className="row g-0">
             {steps.map((stepText, idx) => (
-              <div key={idx} className="col-md-4">
+              <div key={idx} className="col-md-4 sk-ruled-col" style={{ paddingTop: '0.5rem', paddingBottom: '0.5rem' }}>
                 <div
-                  className="p-3 rounded-3 h-100"
                   style={{
-                    backgroundColor: 'var(--bs-body-bg)',
-                    border: '1px solid var(--bs-border-color)'
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    color: 'var(--bs-secondary-color)'
                   }}
+                  className="mb-1"
                 >
-                  <div
-                    className="tabular-nums mb-1"
-                    style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--color-primary)' }}
-                  >
-                    {isEn ? `STEP ${idx + 1}` : `SITEPE ${idx + 1}`}
-                  </div>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-                    <FormattedText text={stepText} inline />
-                  </div>
+                  {isEn ? `Step ${idx + 1}` : `Sitepe ${idx + 1}`}
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--bs-secondary-color)', lineHeight: 1.6 }}>
+                  <FormattedText text={stepText} inline />
                 </div>
               </div>
             ))}
@@ -115,21 +123,18 @@ export function SimplifiedExplanationBlock({ component = {}, language = 'ny' }) 
 
       {keyTakeaway && (
         <div
-          className="p-3 rounded-3"
+          className="pt-3 mt-2 sk-hairline-top"
           style={{
-            backgroundColor: 'var(--bg-surface-soft)',
-            border: '1px solid var(--border-accent)',
-            fontSize: '0.88rem',
-            color: 'var(--text-main)'
+            fontSize: '0.9rem',
+            color: 'var(--bs-body-color)'
           }}
         >
-          <strong style={{ color: 'var(--color-primary)' }}>
+          <strong style={{ color: 'var(--bs-link-color)' }}>
             {isEn ? 'Beginner Takeaway:' : 'Mfundo Yofunika:'}{' '}
           </strong>
           <FormattedText text={keyTakeaway} inline />
         </div>
       )}
-      </div>
     </section>
   )
 }
@@ -140,7 +145,7 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
 
   if (component.guide && component.guide.diagramType) {
     return (
-      <div className="mb-4">
+      <div className="my-4">
         <ConceptDiagram guide={component.guide} language={language} />
       </div>
     )
@@ -150,21 +155,18 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
   if (steps.length === 0) return null
 
   return (
-    <div
-      className="surface-card p-3 p-md-4 mb-4"
-      style={{ backgroundColor: 'var(--bg-surface-soft)' }}
-    >
+    <div className="sk-hairline-top sk-hairline-bottom py-4 my-4">
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <div>
-          <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-            {isEn ? 'INTERACTIVE FLOW DIAGRAM' : 'CHITHUNZI CHA NDONDOMEKO'}
+          <div style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'var(--bs-link-color)' }}>
+            {isEn ? 'Interactive Flow Diagram' : 'Chithunzi cha Ndondomeko'}
           </div>
-          <h3 className="mb-0" style={{ fontSize: '1.05rem', fontWeight: 800 }}>
+          <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
             {component.title || (isEn ? 'How It Flows Step by Step' : 'Mmene Zikuyendera Sitepe ndi Sitepe')}
           </h3>
         </div>
         {component.subtitle && (
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--bs-secondary-color)' }}>
             {component.subtitle}
           </span>
         )}
@@ -181,10 +183,11 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
                 onClick={() => setSelectedStep(idx)}
                 className={`p-3 rounded-3 flex-fill text-start ${isMiddleHighlight ? 'sk-cobalt-woven' : ''}`}
                 style={{
+                  minWidth: 0,
                   backgroundColor: isMiddleHighlight ? undefined : 'var(--bs-secondary-bg)',
-                  color: isMiddleHighlight ? '#FFFFFF' : 'var(--text-main)',
+                  color: isMiddleHighlight ? '#FFFFFF' : 'var(--bs-body-color)',
                   border: isSelected
-                    ? '2px solid var(--color-primary)'
+                    ? '2px solid var(--bs-primary)'
                     : '1px solid var(--bs-border-color)',
                   cursor: 'pointer'
                 }}
@@ -194,12 +197,12 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
                   style={{
                     fontSize: '0.72rem',
                     fontWeight: 800,
-                    color: isMiddleHighlight ? '#FFFFFF' : 'var(--color-primary)'
+                    color: isMiddleHighlight ? '#7DD3FC' : 'var(--bs-link-color)'
                   }}
                 >
                   {node.tag || (isEn ? `STEP ${idx + 1}` : `SITEPE ${idx + 1}`)}
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '0.92rem' }} className="mt-1">
+                <div style={{ fontWeight: 800, fontSize: '0.94rem' }} className="mt-1">
                   {node.label}
                 </div>
                 {node.detail && (
@@ -207,7 +210,7 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
                     className="mt-1"
                     style={{
                       fontSize: '0.82rem',
-                      color: isMiddleHighlight ? 'rgba(255,255,255,0.92)' : 'var(--text-muted)'
+                      color: isMiddleHighlight ? 'rgba(255,255,255,0.92)' : 'var(--bs-secondary-color)'
                     }}
                   >
                     {node.detail}
@@ -215,11 +218,11 @@ export function BeginnerFlowDiagramBlock({ component = {}, language = 'ny' }) {
                 )}
               </button>
               {idx < steps.length - 1 && (
-                <div className="d-flex align-items-center justify-content-center py-1" aria-hidden="true">
-                  <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                <div className="d-flex align-items-center justify-content-center py-1 flex-shrink-0" aria-hidden="true">
+                  <svg width="24" height="18" viewBox="0 0 26 18" fill="none">
                     <path
                       d="M2 9H22M22 9L16 3M22 9L16 15"
-                      stroke={selectedStep >= idx ? '#FF5A36' : 'var(--color-primary)'}
+                      stroke={selectedStep >= idx ? '#FF5A36' : 'var(--bs-primary)'}
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -268,11 +271,19 @@ export function BeginnerCodeBlock({ component = {}, language = 'ny' }) {
   }
 
   return (
-    <section id={component.sectionId} className="mb-4">
+    <section id={component.sectionId} className="sk-lesson-section">
       {component.heading && (
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }} className="mb-2">
-          {component.heading}
-        </h2>
+        <div className="mb-3">
+          <span
+            className="d-inline-block mb-1"
+            style={{ fontSize: '0.73rem', fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--bs-link-color)' }}
+          >
+            {isEn ? 'Interactive Practice' : 'Kuyesa Pano'}
+          </span>
+          <h2 style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.5rem)', fontWeight: 800 }} className="mb-0">
+            {component.heading}
+          </h2>
+        </div>
       )}
 
       {interactive ? (
@@ -292,7 +303,7 @@ export function BeginnerCodeBlock({ component = {}, language = 'ny' }) {
           }}
         >
           <div
-            className="d-flex align-items-center justify-content-between px-3 py-2"
+            className="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2"
             style={{
               backgroundColor: 'rgba(255,255,255,0.04)',
               borderBottom: '1px solid rgba(255,255,255,0.08)'
@@ -311,7 +322,7 @@ export function BeginnerCodeBlock({ component = {}, language = 'ny' }) {
               <span>{isEn ? 'Copy' : 'Kopera'}</span>
             </button>
           </div>
-          <div className="p-3" style={{ overflowX: 'auto' }}>
+          <div className="p-3" style={{ overflowX: 'auto', maxWidth: '100%' }}>
             {lines.map((lineText, idx) => {
               const active = idx === selectedLine && showLineInspector
               return (
@@ -342,70 +353,69 @@ export function BeginnerCodeBlock({ component = {}, language = 'ny' }) {
       )}
 
       {(showLineInspector || component.expectedOutput) && (
-        <div className="row g-3 mt-1">
+        <div className="row g-4 mt-3">
           {showLineInspector && (
-            <div className={component.expectedOutput ? 'col-lg-7' : 'col-12'}>
-              <div className="card overflow-hidden h-100">
-                <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                  <h3 style={{ fontSize: '0.96rem', fontWeight: 800, color: '#FFFFFF' }} className="mb-0">
-                    {ui.lineByLineHeading}
-                  </h3>
-                  <i className="bi bi-code-slash" style={{ color: '#7DD3FC', fontSize: '1rem' }}></i>
-                </div>
-                <div className="p-4 d-flex flex-column gap-2">
-                  {lineByLine.map((item, idx) => {
-                    const isFocused = idx === selectedLine
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setSelectedLine(idx)}
-                        className="p-2 rounded-2 text-start w-100"
-                        style={{
-                          backgroundColor: 'var(--bg-surface-soft)',
-                          border: isFocused
-                            ? '1px solid var(--color-primary)'
-                            : '1px solid var(--border-subtle)',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        <code style={{ color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.84rem' }}>
+            <div className={component.expectedOutput ? 'col-lg-7' : 'col-12'} style={{ minWidth: 0 }}>
+              <div className="d-flex align-items-center justify-content-between pb-2 mb-2 sk-hairline-bottom">
+                <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--bs-body-color)' }} className="mb-0">
+                  {ui.lineByLineHeading}
+                </h3>
+                <i className="bi bi-code-slash" style={{ color: 'var(--bs-link-color)', fontSize: '1rem' }} aria-hidden="true"></i>
+              </div>
+              <div>
+                {lineByLine.map((item, idx) => {
+                  const isFocused = idx === selectedLine
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSelectedLine(idx)}
+                      className="sk-syllabus-row text-start w-100 border-start-0 border-end-0 bg-transparent"
+                      style={{
+                        borderBottom: idx === lineByLine.length - 1 ? '1px solid var(--bs-border-color)' : 'none',
+                        backgroundColor: isFocused ? 'rgba(var(--bs-primary-rgb), 0.06)' : 'transparent',
+                        cursor: 'pointer',
+                        display: 'block'
+                      }}
+                    >
+                      <div style={{ wordBreak: 'break-word' }}>
+                        <code style={{ color: 'var(--bs-link-color)', fontWeight: 700, fontSize: '0.84rem' }}>
                           {item.line}
                         </code>
-                        <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                          <FormattedText text={item.meaning} inline />
-                        </div>
-                      </button>
-                    )
-                  })}
-                </div>
+                      </div>
+                      <div style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)', marginTop: '3px', lineHeight: 1.55 }}>
+                        <FormattedText text={item.meaning} inline />
+                      </div>
+                    </button>
+                  )
+                })}
               </div>
             </div>
           )}
 
           {component.expectedOutput && (
-            <div className={showLineInspector ? 'col-lg-5' : 'col-12'}>
-              <div className="card overflow-hidden h-100">
-                <div className="sk-cobalt-woven sk-card-cobalt-head d-flex align-items-center justify-content-between">
-                  <h3 style={{ fontSize: '0.96rem', fontWeight: 800, color: '#FFFFFF' }} className="mb-0">
-                    {ui.expectedOutputHeading}
-                  </h3>
-                  <i className="bi bi-terminal" style={{ color: '#7DD3FC', fontSize: '1rem' }}></i>
-                </div>
-                <div className="p-4">
-                  <pre
-                    className="p-3 rounded-2 mb-0"
-                    style={{
-                      backgroundColor: '#070d1a',
-                      color: '#e2e8f0',
-                      fontSize: '0.84rem',
-                      whiteSpace: 'pre-wrap'
-                    }}
-                  >
-                    {component.expectedOutput}
-                  </pre>
-                </div>
+            <div className={showLineInspector ? 'col-lg-5' : 'col-12'} style={{ minWidth: 0 }}>
+              <div className="d-flex align-items-center justify-content-between pb-2 mb-2 sk-hairline-bottom">
+                <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--bs-body-color)' }} className="mb-0">
+                  {ui.expectedOutputHeading}
+                </h3>
+                <i className="bi bi-terminal" style={{ color: 'var(--bs-link-color)', fontSize: '1rem' }} aria-hidden="true"></i>
               </div>
+              <pre
+                className="p-3 rounded-3 mb-0"
+                style={{
+                  backgroundColor: '#070d1a',
+                  color: '#e2e8f0',
+                  fontSize: '0.84rem',
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  border: '1px solid var(--bs-border-color)',
+                  maxWidth: '100%',
+                  overflowX: 'auto'
+                }}
+              >
+                {component.expectedOutput}
+              </pre>
             </div>
           )}
         </div>

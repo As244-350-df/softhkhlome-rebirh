@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -10,21 +10,7 @@ function CookieConsent() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(true)
   const [marketingEnabled, setMarketingEnabled] = useState(false)
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      try {
-        const saved = localStorage.getItem(CONSENT_STORAGE_KEY)
-        if (!saved) {
-          setVisible(true)
-        }
-      } catch {
-        setVisible(true)
-      }
-    }, 450)
-    return () => clearTimeout(timer)
-  }, [])
-
-  const saveConsent = (preferences) => {
+  const saveConsent = useCallback((preferences) => {
     try {
       localStorage.setItem(
         CONSENT_STORAGE_KEY,
@@ -38,7 +24,42 @@ function CookieConsent() {
       // Ignore storage failures in restricted contexts
     }
     setVisible(false)
-  }
+  }, [])
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(CONSENT_STORAGE_KEY)
+        if (!saved) {
+          setVisible(true)
+        }
+      } catch {
+        setVisible(true)
+      }
+    }, 450)
+
+    const handleReset = () => {
+      setShowDetails(true)
+      setVisible(true)
+    }
+    window.addEventListener('softkhlome:reset-cookies', handleReset)
+
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('softkhlome:reset-cookies', handleReset)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!visible) return undefined
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        saveConsent({ analytics: false, marketing: false })
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [visible, saveConsent])
 
   return (
     <AnimatePresence>
@@ -81,7 +102,7 @@ function CookieConsent() {
               >
                 <i className="bi bi-shield-check"></i>
               </div>
-              <h5
+              <h2
                 id="cookie-consent-title"
                 style={{
                   margin: 0,
@@ -91,24 +112,26 @@ function CookieConsent() {
                 }}
               >
                 Cookie Preferences
-              </h5>
+              </h2>
             </div>
 
             <button
               type="button"
               onClick={() => saveConsent({ analytics: false, marketing: false })}
               aria-label="Decline optional cookies and close"
+              className="d-inline-flex align-items-center justify-content-center rounded-2"
               style={{
-                border: 'none',
+                minWidth: '36px',
+                minHeight: '36px',
+                border: '1px solid var(--border-subtle)',
                 background: 'transparent',
                 color: 'var(--text-subtle)',
-                fontSize: '1.1rem',
-                padding: '2px 6px',
+                fontSize: '1rem',
                 cursor: 'pointer',
                 lineHeight: 1
               }}
             >
-              <i className="bi bi-x-lg"></i>
+              <i className="bi bi-x-lg" aria-hidden="true"></i>
             </button>
           </div>
 

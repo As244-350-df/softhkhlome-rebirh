@@ -1,15 +1,15 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 import { Helmet } from 'react-helmet-async'
 import NavBar from '../components/NavBar'
 import Introduction from '../components/Introduction'
 import Services from '../components/Services.jsx'
 import WhyChooseUs from '../components/WhyChooseUs'
+import AcademyShowcase from '../components/AcademyShowcase.jsx'
 import Contact from '../components/Contact'
 import AboutUs from '../components/AboutUs'
 import FaqSection from '../components/FaqSection'
 import Footer from '../components/Footer'
 import ProjStackTest from '../components/ProjStackTest'
-import Loader from '../components/Loader.jsx'
 import Points from '../components/Points.jsx'
 import CookieConsent from '../components/CookieConsent.jsx'
 import { malawiWebFaqs } from '../data/faqData'
@@ -90,21 +90,20 @@ function Home() {
         </script>
       </Helmet>
 
-      <Suspense fallback={<Loader />}>
-        <NavBar />
-        <Introduction />
-        <main className="w-100">
-          <Points />
-          <Services />
-          <WhyChooseUs />
-          <ProjStackTest />
-          <AboutUs />
-          <FaqSection />
-          <Contact />
-        </main>
-        <Footer />
-        <CookieConsent />
-      </Suspense>
+      <NavBar />
+      <Introduction />
+      <main className="w-100">
+        <Points />
+        <Services />
+        <WhyChooseUs />
+        <AcademyShowcase />
+        <ProjStackTest />
+        <AboutUs />
+        <FaqSection />
+        <Contact />
+      </main>
+      <Footer />
+      <CookieConsent />
     </>
   )
 }

@@ -1,10 +1,19 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useAcademy } from '../../context/academyContext'
 import { localizeCourse } from '../../data/academy'
 
 function CertificateModal({ course, onClose }) {
   const { state, language, updateLearnerProfile } = useAcademy()
   const [nameInput, setNameInput] = useState(state.learner.name || '')
+
+  useEffect(() => {
+    if (!course) return undefined
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [course, onClose])
 
   if (!course) return null
   const loc = localizeCourse(course, language)
@@ -38,16 +47,17 @@ function CertificateModal({ course, onClose }) {
         style={{ maxWidth: '720px', backgroundColor: 'var(--bg-surface)' }}
       >
         <div className="d-flex align-items-center justify-content-between mb-3">
-          <h4 id="certificate-modal-title" className="mb-0" style={{ fontWeight: 800 }}>
-            Certificate of Completion
-          </h4>
+          <h2 id="certificate-modal-title" className="mb-0" style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+            {isEn ? 'Certificate of Completion' : 'Chitupa Chomaliza Maphunziro'}
+          </h2>
           <button
             type="button"
             onClick={onClose}
             className="btn btn-brand-outline btn-sm"
-            aria-label="Close certificate modal"
+            style={{ minWidth: '36px', minHeight: '36px' }}
+            aria-label={isEn ? 'Close certificate modal' : 'Tsekani chitupa'}
           >
-            <i className="bi bi-x-lg"></i>
+            <i className="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
 
@@ -78,9 +88,9 @@ function CertificateModal({ course, onClose }) {
           <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-accent)', letterSpacing: '0.08em' }}>
             SOFTKHLOME ACADEMY · LILONGWE, MALAWI
           </div>
-          <h2 className="mt-2 mb-1" style={{ fontWeight: 800, color: 'var(--text-main)' }}>
+          <h3 className="mt-2 mb-1" style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)' }}>
             {isEn ? 'Certificate of Completion' : 'Chitupa Chomizira Maphunziro'}
-          </h2>
+          </h3>
           <p className="mb-3" style={{ fontSize: '0.88rem', color: 'var(--text-subtle)' }}>
             Certificate of Completion (Bilingual Chichewa / English Technical Curriculum)
           </p>
@@ -126,10 +136,10 @@ function CertificateModal({ course, onClose }) {
             className="btn btn-brand-accent"
           >
             <i className="bi bi-printer"></i>
-            <span>Print / Save as PDF</span>
+            <span>{isEn ? 'Print / Save as PDF' : 'Sindikizani / Sungani PDF'}</span>
           </button>
           <button type="button" onClick={onClose} className="btn btn-brand-outline">
-            Tsekani
+            {isEn ? 'Close' : 'Tsekani'}
           </button>
         </div>
       </div>

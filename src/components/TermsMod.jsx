@@ -1,76 +1,65 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import anime from 'animejs/lib/anime.es.js'
 import NavBar from './NavBar'
 import Footer from './Footer'
 
+const TERMS_ACCEPT_STORAGE_KEY = 'softkhlome_terms_accepted'
+
+const TERMS_SECTIONS = [
+  {
+    id: 'acceptance',
+    title: 'Acceptance & Responsible Use',
+    body: 'By using Softkhlome, you agree that you have read, understood, and accepted these Terms and Conditions, including our Privacy Policy and any other policies published on the site. You agree to use the service responsibly and lawfully, to avoid any action that could harm the website, interfere with other users, or violate applicable regulations. Softkhlome retains the right to update, modify, or discontinue any part of the service at any time without notice. Continued access after such changes constitutes your acceptance of the revised terms.'
+  },
+  {
+    id: 'intellectual-property',
+    title: 'Intellectual Property & Account Responsibility',
+    body: 'You acknowledge that all content, text, images, logos, trademarks, and software presented on Softkhlome are owned by Softkhlome or its licensors. These materials are provided for your personal, non-commercial use only. Reproduction, distribution, adaptation, or republication without express written permission is prohibited. You are responsible for maintaining the confidentiality of your account credentials and for all activity occurring under your account.'
+  },
+  {
+    id: 'warranties-liability',
+    title: 'Warranties & Limitation of Liability',
+    body: 'Softkhlome makes no warranty that the service will be uninterrupted, error-free, or secure. We are not liable for any direct, indirect, incidental, special, or consequential damages that may arise from your use of the website, to the extent permitted by law. You agree that any disputes will be governed by applicable law and that our liability is limited to the fullest extent allowed.'
+  },
+  {
+    id: 'legal-inquiries',
+    title: 'General Scope & Inquiries',
+    body: 'This section describes our general terms and is not a substitute for legal advice. If you have any questions or require clarification, please contact us before accepting. Acceptance indicates your consent to these terms and your agreement to abide by the policies and guidelines described here.'
+  }
+]
+
 function TermsMod() {
   const [accepted, setAccepted] = useState(false)
-  const [modalOpen, setModalOpen] = useState(false)
-  const lastFocusedElement = useRef(null)
-  const sectionRef = useRef(null)
-  const modalRef = useRef(null)
 
   useEffect(() => {
-    const animatePage = () => {
-      if (!sectionRef.current) return
-
-      anime.timeline({ easing: 'easeOutExpo', duration: 650 })
-        .add({
-          targets: sectionRef.current.querySelectorAll('.terms-animate'),
-          translateY: [30, 0],
-          opacity: [0, 1],
-          delay: anime.stagger(80),
-        })
-    }
-
-    const handleModalShow = () => {
-      setModalOpen(true)
-      lastFocusedElement.current = document.activeElement
-      if (modalRef.current) {
-        anime.timeline({ easing: 'easeOutExpo', duration: 500 })
-          .add({
-            targets: modalRef.current.querySelectorAll('.terms-modal-animate'),
-            translateY: [20, 0],
-            opacity: [0, 1],
-            delay: anime.stagger(60),
-          })
+    const timer = setTimeout(() => {
+      try {
+        if (localStorage.getItem(TERMS_ACCEPT_STORAGE_KEY) === 'true') {
+          setAccepted(true)
+        }
+      } catch {
+        // Ignore storage errors
       }
-    }
-
-    const handleModalHide = () => {
-      setModalOpen(false)
-      if (lastFocusedElement.current) {
-        lastFocusedElement.current.focus()
-      }
-    }
-
-    animatePage()
-
-    const modalElement = document.getElementById('termsModal')
-    if (modalElement) {
-      modalRef.current = modalElement
-      modalElement.addEventListener('show.bs.modal', handleModalShow)
-      modalElement.addEventListener('hide.bs.modal', handleModalHide)
-
-      return () => {
-        modalElement.removeEventListener('show.bs.modal', handleModalShow)
-        modalElement.removeEventListener('hide.bs.modal', handleModalHide)
-      }
-    }
+    }, 0)
+    return () => clearTimeout(timer)
   }, [])
 
   const handleAccept = () => {
     setAccepted(true)
-    const modalElement = document.getElementById('termsModal')
-    if (modalElement && window.bootstrap && window.bootstrap.Modal) {
-      const modal = window.bootstrap.Modal.getInstance(modalElement)
-      if (modal) {
-        modal.hide()
-      } else {
-        const newModal = new window.bootstrap.Modal(modalElement)
-        newModal.hide()
-      }
+    try {
+      localStorage.setItem(TERMS_ACCEPT_STORAGE_KEY, 'true')
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  const handleReset = () => {
+    setAccepted(false)
+    try {
+      localStorage.removeItem(TERMS_ACCEPT_STORAGE_KEY)
+    } catch {
+      // Ignore storage errors
     }
   }
 
@@ -130,134 +119,103 @@ function TermsMod() {
 
       <NavBar />
 
-      <div style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '80vh' }} inert={modalOpen ? "" : undefined} ref={sectionRef}>
+      <main style={{ backgroundColor: 'var(--bs-body-bg)', minHeight: '80vh' }}>
         <section className="sk-page-hero py-5">
-          <div className="container py-2 text-center terms-animate">
+          <div className="container py-2 text-center" style={{ maxWidth: '880px' }}>
             <span className="section-kicker">Service Agreement</span>
             <h1 className="section-title mb-3">Terms and Conditions</h1>
             <p className="section-subtitle mb-4">
-              Please review our standard engagement terms and guidelines. Your acceptance confirms your agreement to the operational and service policies for Softkhlome.
+              Review Softkhlome&apos;s operational and service agreement covering our agency services and Softkhlome Academy platform.
             </p>
-            <button
-              className="btn btn-accent btn-lg"
-              data-bs-toggle="modal"
-              data-bs-target="#termsModal"
-            >
-              <i className="bi bi-file-earmark-text"></i>
-              <span>Review Full Terms</span>
-            </button>
+            <div className="d-flex justify-content-center flex-wrap gap-3">
+              <a href="#terms-sections" className="btn btn-accent">
+                <span>Read All Terms</span>
+                <i className="bi bi-arrow-down-short" aria-hidden="true"></i>
+              </a>
+              <Link to="/policy" className="btn btn-brand-outline-light">
+                <i className="bi bi-shield-check" aria-hidden="true"></i>
+                <span>Privacy Policy</span>
+              </Link>
+            </div>
           </div>
         </section>
 
-        <div className="container py-5">
-          <div className="row justify-content-center">
-            <div className="col-12 col-lg-8">
-              <div className="card p-4 p-md-5 text-center terms-animate">
-                <h2 className="h4 fw-bold mb-2">Agreement Summary &amp; Status</h2>
-                <p className="mb-4" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.95rem' }}>
-                  Open the full operational agreement to inspect our service scope, intellectual property clauses, and liability limitations.
-                </p>
+        <section id="terms-sections" className="py-5">
+          <div className="container" style={{ maxWidth: '860px' }}>
+            <div className="d-flex flex-column mb-5">
+              {TERMS_SECTIONS.map((section) => (
+                <article
+                  key={section.id}
+                  id={section.id}
+                  className="sk-editorial-row"
+                >
+                  <div className="row g-3 align-items-baseline">
+                    <div className="col-md-4">
+                      <h2 className="h5 mb-0" style={{ fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                        {section.title}
+                      </h2>
+                    </div>
+                    <div className="col-md-8">
+                      <p className="mb-0" style={{ lineHeight: 1.78, color: 'var(--bs-secondary-color)' }}>
+                        {section.body}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
 
-                <div className="d-flex justify-content-center gap-3 flex-wrap terms-animate mb-3">
+            <div className="sk-lesson-section-accent text-center">
+              <h2 className="h4 fw-bold mb-2" style={{ color: 'var(--bs-body-color)' }}>
+                Agreement Acknowledgment
+              </h2>
+              <p className="mb-4 mx-auto" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.95rem', maxWidth: '58ch' }}>
+                Confirm below to record your acknowledgment in this browser, or contact our Lilongwe studio if you need clarification before engaging our services.
+              </p>
+
+              <div className="d-flex justify-content-center gap-3 flex-wrap mb-3">
+                <button
+                  type="button"
+                  className="btn btn-accent btn-lg"
+                  onClick={handleAccept}
+                  disabled={accepted}
+                >
+                  <i className="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span>{accepted ? 'Terms Accepted' : 'Accept Terms'}</span>
+                </button>
+                {accepted && (
                   <button
-                    className="btn btn-primary btn-lg"
-                    data-bs-toggle="modal"
-                    data-bs-target="#termsModal"
-                  >
-                    <i className="bi bi-file-earmark-text"></i>
-                    <span>Open Agreement</span>
-                  </button>
-                  <button
+                    type="button"
                     className="btn btn-brand-outline btn-lg"
-                    onClick={() => setAccepted(false)}
-                    disabled={!accepted}
+                    onClick={handleReset}
                   >
-                    {accepted ? '✓ Terms Accepted' : 'Pending Acceptance'}
+                    Reset Acceptance
                   </button>
-                </div>
-
-                <div className="mt-3 terms-animate">
-                  {accepted ? (
-                    <div
-                      className="p-3 rounded-3"
-                      style={{
-                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                        color: '#10b981',
-                        fontWeight: 600,
-                        fontSize: '0.9rem',
-                        border: '1px solid rgba(16, 185, 129, 0.25)'
-                      }}
-                    >
-                      ✓ Thank you! You have accepted Softkhlome&apos;s Terms of Service.
-                    </div>
-                  ) : (
-                    <div
-                      className="p-3 rounded-3"
-                      style={{
-                        backgroundColor: 'var(--bs-body-bg)',
-                        color: 'var(--bs-secondary-color)',
-                        fontSize: '0.88rem',
-                        border: '1px solid var(--bs-border-color)'
-                      }}
-                    >
-                      Please click <strong>Review Full Terms</strong> above to read and accept the conditions.
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
+
+              {accepted ? (
+                <p role="status" className="mb-0" style={{ color: 'var(--bs-link-color)', fontWeight: 600, fontSize: '0.9rem' }}>
+                  <i className="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+                  Thank you. Your acknowledgment of Softkhlome&apos;s Terms of Service is saved in this browser.
+                </p>
+              ) : (
+                <p role="status" className="mb-0" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.88rem' }}>
+                  Questions about a project contract or Academy licensing? Reach us at{' '}
+                  <a href="mailto:softkhlome@gmail.com" style={{ color: 'var(--bs-link-color)', fontWeight: 600 }}>
+                    softkhlome@gmail.com
+                  </a>{' '}
+                  or inspect our{' '}
+                  <Link to="/learn/licensing" style={{ color: 'var(--bs-link-color)', fontWeight: 600 }}>
+                    Sources &amp; Licensing Registry
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           </div>
-        </div>
-
-        {/* Bootstrap Modal */}
-        <div className="modal fade" id="termsModal" tabIndex="-1" aria-labelledby="termsModalLabel">
-          <div className="modal-dialog modal-xl modal-dialog-centered">
-            <div
-              className="modal-content shadow-lg"
-              ref={modalRef}
-              style={{
-                backgroundColor: 'var(--bs-secondary-bg)',
-                border: '1px solid var(--bs-border-color)',
-                borderRadius: '18px'
-              }}
-            >
-              <div className="modal-header border-bottom terms-modal-animate" style={{ borderColor: 'var(--bs-border-color)' }}>
-                <div>
-                  <h5 className="modal-title fw-bold terms-modal-animate" id="termsModalLabel" style={{ color: 'var(--bs-link-color)' }}>
-                    Terms and Conditions of Service
-                  </h5>
-                  <p className="mb-0 terms-modal-animate" style={{ fontSize: '0.85rem', color: 'var(--bs-secondary-color)' }}>
-                    Please read the following operational agreement before accepting.
-                  </p>
-                </div>
-                <button type="button" className="btn-close terms-modal-animate" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div className="modal-body terms-modal-animate p-4" style={{ maxHeight: '65vh', overflowY: 'auto' }}>
-                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
-                  By using Softkhlome, you agree that you have read, understood, and accepted these Terms and Conditions, including our Privacy Policy and any other policies published on the site. You agree to use the service responsibly and lawfully, to avoid any action that could harm the website, interfere with other users, or violate applicable regulations. Softkhlome retains the right to update, modify, or discontinue any part of the service at any time without notice. Continued access after such changes constitutes your acceptance of the revised terms.
-                </p>
-                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
-                  You acknowledge that all content, text, images, logos, trademarks, and software presented on Softkhlome are owned by Softkhlome or its licensors. These materials are provided for your personal, non-commercial use only. Reproduction, distribution, adaptation, or republication without express written permission is prohibited. You are responsible for maintaining the confidentiality of your account credentials and for all activity occurring under your account.
-                </p>
-                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
-                  Softkhlome makes no warranty that the service will be uninterrupted, error-free, or secure. We are not liable for any direct, indirect, incidental, special, or consequential damages that may arise from your use of the website, to the extent permitted by law. You agree that any disputes will be governed by applicable law and that our liability is limited to the fullest extent allowed.
-                </p>
-                <p className="mb-4 terms-modal-animate" style={{ lineHeight: 1.7, color: 'var(--bs-secondary-color)' }}>
-                  This section describes our general terms and is not a substitute for legal advice. If you have any questions or require clarification, please contact us before accepting. Acceptance indicates your consent to these terms and your agreement to abide by the policies and guidelines described here.
-                </p>
-              </div>
-              <div className="modal-footer border-top terms-modal-animate" style={{ borderColor: 'var(--bs-border-color)' }}>
-                <button type="button" className="btn btn-brand-outline terms-modal-animate" data-bs-dismiss="modal">
-                  Close
-                </button>
-                <button type="button" className="btn btn-accent terms-modal-animate" onClick={handleAccept}>
-                  Accept Terms
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        </section>
+      </main>
 
       <Footer />
     </>

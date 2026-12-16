@@ -96,7 +96,7 @@ function NavBar() {
             style={{ width: 'auto', maxHeight: '40px' }}
           />
           <span style={{ letterSpacing: '-0.03em', fontWeight: 600 }}>
-            Softkhlome<span className="brand-dot"></span>
+            Softkhlome<span className="brand-dot">.</span>
           </span>
         </Link>
 
@@ -123,7 +123,7 @@ function NavBar() {
             </li>
             <li className="nav-item">
               <NavLink to="/learn" className="nav-link" onClick={closeMobileMenu}>
-                Learn
+                Academy
               </NavLink>
             </li>
             <li className="nav-item">
@@ -175,15 +175,6 @@ function NavBar() {
               ></i>
               <span>{isDark ? 'Light' : 'Dark'}</span>
             </button>
-
-            <Link
-              to="/developer"
-              className="btn btn-primary btn-sm"
-              onClick={closeMobileMenu}
-            >
-              <i className="bi bi-person-badge"></i>
-              <span>Developer</span>
-            </Link>
           </div>
         </div>
       </div>
