@@ -46,8 +46,20 @@ function CodePlayground({
   const [showSolution, setShowSolution] = useState(false)
   const [consoleLogs, setConsoleLogs] = useState([])
   const { showToast } = useToast()
-  const { language } = useAcademy()
+  const { language, updateLiveCodeContext, openTutor } = useAcademy()
   const ui = getAcademyUi(language)
+
+  useEffect(() => {
+    const outSummary = result?.output
+      ? result.output.map((entry) => entry.text).filter(Boolean).slice(0, 8).join('\n')
+      : ''
+    updateLiveCodeContext({
+      sandboxType,
+      activeCode: code,
+      lastRunError: result?.error || '',
+      lastRunOutput: outSummary
+    })
+  }, [code, sandboxType, result, updateLiveCodeContext])
 
   useEffect(() => {
     if (!isPreviewMode) return undefined
@@ -221,6 +233,23 @@ function CodePlayground({
 
           <button
             type="button"
+            onClick={() =>
+              openTutor(
+                language === 'en'
+                  ? 'Walk me through how this code snippet works step by step.'
+                  : 'Chonde ndifotokozereni momwe code iyi ikugwirira ntchito sitepe ndi sitepe.'
+              )
+            }
+            className="btn btn-brand-outline btn-sm py-1 px-2"
+            style={{ minHeight: '32px', fontSize: '0.78rem' }}
+            title={language === 'en' ? 'Ask AI Tutor about this code' : 'Funsani Mphunzitsi za code iyi'}
+          >
+            <i className="bi bi-chat-square-text" style={{ color: 'var(--bs-link-color)' }}></i>
+            <span>{language === 'en' ? 'Ask Tutor' : 'Funsani Tutor'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleRun}
             disabled={running}
             className="btn btn-brand-accent btn-sm py-1 px-3"
@@ -389,15 +418,32 @@ function CodePlayground({
 
           {result.error && (
             <div
-              className="p-2 rounded-2 mb-2"
+              className="p-2 rounded-2 mb-2 d-flex flex-wrap align-items-center justify-content-between gap-2"
               style={{
                 backgroundColor: 'rgba(248, 113, 113, 0.14)',
                 border: '1px solid rgba(248, 113, 113, 0.42)',
                 color: '#FECACA'
               }}
             >
-              <strong>{language === 'en' ? 'Error: ' : 'Zolakwika (Error): '}</strong>
-              {result.error}
+              <div>
+                <strong>{language === 'en' ? 'Error: ' : 'Zolakwika (Error): '}</strong>
+                {result.error}
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openTutor(
+                    language === 'en'
+                      ? 'Why did my code give this error and how should I fix it?'
+                      : 'Chifukwa chiyani code yanga yapereka vuto ili, ndipo ndikonze bwanji?'
+                  )
+                }
+                className="btn btn-brand-outline-light btn-sm py-1 px-2"
+                style={{ minHeight: '28px', fontSize: '0.75rem' }}
+              >
+                <i className="bi bi-chat-square-text"></i>
+                <span>{language === 'en' ? 'Explain Error' : 'Fotokozani Vuto'}</span>
+              </button>
             </div>
           )}
 

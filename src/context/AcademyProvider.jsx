@@ -49,7 +49,11 @@ function loadSavedState() {
 
 export function AcademyProvider({ children }) {
   const [state, setState] = useState(DEFAULT_STATE)
+  const [studyContext, setStudyContextState] = useState(null)
+  const [tutorOpen, setTutorOpen] = useState(false)
+  const [pendingPrompt, setPendingPrompt] = useState(null)
   const hasHydratedRef = useRef(false)
+  const lastStudySigRef = useRef('')
   const { showToast } = useToast()
 
   useEffect(() => {
@@ -295,6 +299,58 @@ export function AcademyProvider({ children }) {
     })
   }, [showToast])
 
+  const setStudyContext = useCallback((nextCtx) => {
+    if (!nextCtx) {
+      if (lastStudySigRef.current === '') return
+      lastStudySigRef.current = ''
+      setStudyContextState(null)
+      return
+    }
+    const sig = JSON.stringify(nextCtx)
+    if (sig === lastStudySigRef.current) return
+    lastStudySigRef.current = sig
+    setStudyContextState((prev) => ({
+      ...nextCtx,
+      activeCode: prev && prev.route === nextCtx.route ? prev.activeCode : nextCtx.lessonCode || '',
+      lastRunError: prev && prev.route === nextCtx.route ? prev.lastRunError : '',
+      lastRunOutput: prev && prev.route === nextCtx.route ? prev.lastRunOutput : ''
+    }))
+  }, [])
+
+  const updateLiveCodeContext = useCallback((patch) => {
+    setStudyContextState((prev) => {
+      if (!prev) return prev
+      const next = {
+        ...prev,
+        ...(patch || {})
+      }
+      if (
+        prev.activeCode === next.activeCode &&
+        prev.lastRunError === next.lastRunError &&
+        prev.lastRunOutput === next.lastRunOutput &&
+        prev.sandboxType === next.sandboxType
+      ) {
+        return prev
+      }
+      return next
+    })
+  }, [])
+
+  const openTutor = useCallback((promptText = '') => {
+    setTutorOpen(true)
+    if (typeof promptText === 'string' && promptText.trim()) {
+      setPendingPrompt({ id: Date.now(), text: promptText.trim() })
+    }
+  }, [])
+
+  const closeTutor = useCallback(() => {
+    setTutorOpen(false)
+  }, [])
+
+  const clearPendingPrompt = useCallback(() => {
+    setPendingPrompt(null)
+  }, [])
+
   const contextValue = useMemo(
     () => ({
       state,
@@ -311,7 +367,16 @@ export function AcademyProvider({ children }) {
       updateLearnerProfile,
       getCourseProgress,
       getEarnedCertificatesCount,
-      resetProgress
+      resetProgress,
+      studyContext,
+      setStudyContext,
+      updateLiveCodeContext,
+      tutorOpen,
+      setTutorOpen,
+      openTutor,
+      closeTutor,
+      pendingPrompt,
+      clearPendingPrompt
     }),
     [
       state,
@@ -327,7 +392,15 @@ export function AcademyProvider({ children }) {
       updateLearnerProfile,
       getCourseProgress,
       getEarnedCertificatesCount,
-      resetProgress
+      resetProgress,
+      studyContext,
+      setStudyContext,
+      updateLiveCodeContext,
+      tutorOpen,
+      openTutor,
+      closeTutor,
+      pendingPrompt,
+      clearPendingPrompt
     ]
   )
 

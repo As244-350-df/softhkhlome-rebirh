@@ -65,7 +65,8 @@ function CoursePage() {
     toggleBookmarkCourse,
     toggleBookmarkLesson,
     getCourseProgress,
-    recordVisit
+    recordVisit,
+    setStudyContext
   } = useAcademy()
 
   const ui = getAcademyUi(language)
@@ -166,6 +167,21 @@ function CoursePage() {
       })
     }
   }, [activeCourseSlug, activeCourseTitle, recordVisit])
+
+  useEffect(() => {
+    if (!rawCourse || !course) return
+    const cat = localizeCategory(getCategoryBySlug(course.category), language)
+    setStudyContext({
+      pageType: 'course',
+      language,
+      route: `/learn/${course.slug}`,
+      categoryTitle: cat?.displayTitle || cat?.title || '',
+      courseTitle: course.chichewaTitle || course.title,
+      courseSlug: course.slug,
+      introduction: stripFormatting(course.description || ''),
+      sandboxType: course.sandboxType || ''
+    })
+  }, [rawCourse, course, language, setStudyContext])
 
   if (!rawCourse || !course) {
     return (

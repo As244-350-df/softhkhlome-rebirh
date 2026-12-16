@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
@@ -11,8 +11,20 @@ import { useAcademy } from '../../context/academyContext'
 import { LICENSING_POLICY_SUMMARY, SOURCE_LICENSING_REGISTRY } from '../../data/academy'
 
 function LicensingRegistry() {
-  const { language } = useAcademy()
+  const { language, setStudyContext } = useAcademy()
   const isEn = language === 'en'
+
+  useEffect(() => {
+    setStudyContext({
+      pageType: 'licensing',
+      language,
+      route: '/learn/licensing',
+      courseTitle: isEn ? 'Source & Licensing Registry' : 'Magwero a Maphunziro & Ufulu',
+      introduction: isEn
+        ? 'Official technical documentation citations and open-source licensing attributions for Softkhlome Academy.'
+        : 'Magwero ovomerezeka ndi ufulu wa zolemba zathu pa Softkhlome Academy.'
+    })
+  }, [language, isEn, setStudyContext])
   const [filterType, setFilterType] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
 

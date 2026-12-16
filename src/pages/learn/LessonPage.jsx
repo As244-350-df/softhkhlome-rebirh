@@ -59,7 +59,9 @@ function LessonPage() {
     language,
     markLessonComplete,
     toggleBookmarkLesson,
-    recordVisit
+    recordVisit,
+    setStudyContext,
+    openTutor
   } = useAcademy()
 
   const ui = getAcademyUi(language)
@@ -79,6 +81,40 @@ function LessonPage() {
       })
     }
   }, [resolvedCourseSlug, resolvedCourseTitle, resolvedLessonSlug, resolvedLessonTitle, recordVisit])
+
+  useEffect(() => {
+    if (!resolved) return
+    const locCourse = localizeCourse(resolved.course, language)
+    const locLesson = localizeLesson(resolved.lesson, language, resolved.course)
+    const parentMod = resolved.course.modules?.find((m) => m.id === resolved.lesson.moduleId)
+    const explanationSummary = (locLesson.explanationSections || [])
+      .slice(0, 3)
+      .map((s) => `${stripFormatting(s.heading)}: ${stripFormatting(s.body)}`)
+      .join('\n')
+
+    setStudyContext({
+      pageType: 'lesson',
+      language,
+      route: `/learn/${resolved.course.slug}/${resolved.lesson.slug}`,
+      courseTitle: locCourse.chichewaTitle || locCourse.title,
+      courseSlug: resolved.course.slug,
+      stageTitle: language === 'en' ? parentMod?.stageTitleEn || '' : parentMod?.stageTitle || '',
+      unitTitle: language === 'en' ? parentMod?.titleEn || parentMod?.title || '' : parentMod?.title || '',
+      unitTier: parentMod?.tier || locLesson.level || '',
+      lessonTitle: stripFormatting(locLesson.title),
+      lessonSlug: locLesson.slug,
+      lessonLevel: locLesson.level || '',
+      introduction: stripFormatting(locLesson.introduction || ''),
+      whatIsIt: stripFormatting(locLesson.beginnerGuide?.whatIsIt || ''),
+      realLifeAnalogy: stripFormatting(locLesson.beginnerGuide?.realLifeAnalogy || ''),
+      explanationSummary,
+      syntaxNotes: stripFormatting(locLesson.syntaxNotes || ''),
+      lessonCode: locLesson.codeExample || '',
+      expectedOutput: locLesson.expectedOutput || '',
+      commonMistakes: (locLesson.commonMistakes || []).map((m) => stripFormatting(m)),
+      sandboxType: locLesson.sandboxType || resolved.course.sandboxType || ''
+    })
+  }, [resolved, language, setStudyContext])
 
   if (!resolved) {
     return (
@@ -513,6 +549,15 @@ function LessonPage() {
                   </div>
 
                   <div className="d-flex flex-wrap align-items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openTutor()}
+                      className="btn btn-brand-outline btn-sm py-1 px-2"
+                      style={{ minHeight: '32px', fontSize: '0.78rem' }}
+                    >
+                      <i className="bi bi-chat-square-text" style={{ color: 'var(--bs-link-color)' }}></i>
+                      <span>{language === 'en' ? 'Ask Tutor' : 'Funsani Tutor'}</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => toggleBookmarkLesson(course.slug, lesson.slug, lesson.title)}

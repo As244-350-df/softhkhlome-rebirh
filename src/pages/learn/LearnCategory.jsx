@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
@@ -37,11 +37,22 @@ const trackHeroItem = {
 }
 
 function LearnCategory({ categorySlug }) {
-  const { language } = useAcademy()
+  const { language, setStudyContext } = useAcademy()
   const ui = getAcademyUi(language)
   const rawCategory = getCategoryBySlug(categorySlug)
   const category = localizeCategory(rawCategory, language)
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    if (!category) return
+    setStudyContext({
+      pageType: 'category',
+      language,
+      route: category.route || `/learn/${categorySlug}`,
+      categoryTitle: category.displayTitle || category.title,
+      introduction: category.displayDescription || category.description || ''
+    })
+  }, [category, categorySlug, language, setStudyContext])
 
   const courses = useMemo(() => {
     const base = getCoursesByCategory(categorySlug)

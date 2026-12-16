@@ -1,9 +1,11 @@
+import 'dotenv/config'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import express from 'express'
 import compression from 'compression'
+import { registerAcademyTutorRoutes } from './server/academyTutorRoute.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const isProduction = process.env.NODE_ENV === 'production'
@@ -26,6 +28,8 @@ async function createSsrServer({ startServer = true } = {}) {
   app.get('/healthz', (_req, res) => {
     res.status(200).json({ status: 'ok', mode: isProduction ? 'production' : 'development' })
   })
+
+  registerAcademyTutorRoutes(app)
 
   let vite = null
   let prodTemplate = ''
@@ -106,12 +110,16 @@ async function createSsrServer({ startServer = true } = {}) {
 
   // Route-aware SSR handler for all application paths
   app.use(async (req, res) => {
+    const reqUrl = req.originalUrl || '/'
+    const cleanPath = reqUrl.split('?')[0]
+
+    if (cleanPath.startsWith('/api/')) {
+      return res.status(404).json({ error: 'API route not found.' })
+    }
+
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return res.status(405).send('Method Not Allowed')
     }
-
-    const reqUrl = req.originalUrl || '/'
-    const cleanPath = reqUrl.split('?')[0]
 
     // Avoid rendering HTML shells for missing static asset requests
     if (STATIC_EXT_RE.test(cleanPath) && !cleanPath.endsWith('.html')) {

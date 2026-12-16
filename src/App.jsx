@@ -15,6 +15,7 @@ import CoursePage from './pages/learn/CoursePage'
 import ModulePage from './pages/learn/ModulePage'
 import LessonPage from './pages/learn/LessonPage'
 import LicensingRegistry from './pages/learn/LicensingRegistry'
+import AcademyTutorSidebar from './components/academy/AcademyTutorSidebar'
 import { ToastProvider } from './components/GlobalToast'
 import { AcademyProvider } from './context/AcademyProvider'
 import './index.css'
@@ -179,6 +180,12 @@ function NotFound() {
   )
 }
 
+function AcademyTutorMount() {
+  const { pathname } = useLocation()
+  if (!pathname.startsWith('/learn')) return null
+  return <AcademyTutorSidebar />
+}
+
 export function AppRoutes() {
   return (
     <>
@@ -210,6 +217,7 @@ export function AppRoutes() {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <AcademyTutorMount />
       </AppErrorBoundary>
     </>
   )

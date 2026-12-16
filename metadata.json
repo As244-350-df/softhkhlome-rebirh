@@ -1,4 +1,7 @@
 {
   "name": "Softkhlome",
-  "description": "Leading web design and development company in Malawi providing modern digital solutions and services."
+  "description": "Leading web design and development company in Malawi providing modern digital solutions and services.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

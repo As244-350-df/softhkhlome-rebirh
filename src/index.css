@@ -1431,4 +1431,94 @@ body.dark .sk-lesson-section-accent {
   }
 }
 
+/* ========================================================
+   Floating Side-Rail Study Tutor Drawer (Academy)
+   ======================================================== */
+.sk-tutor-rail-btn {
+  position: fixed;
+  right: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 1045;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  padding: 0.72rem 0.85rem;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: -4px 8px 24px rgba(0, 27, 115, 0.24);
+  transition: transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+}
+
+.sk-tutor-rail-btn:hover {
+  transform: translateY(-50%) translateX(-4px);
+  box-shadow: -6px 10px 28px rgba(0, 27, 115, 0.34);
+}
+
+.sk-tutor-rail-btn:focus-visible {
+  outline: 2px solid #7DD3FC;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .sk-tutor-rail-btn {
+    top: auto;
+    bottom: 16px;
+    right: 14px;
+    transform: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 0.62rem 0.9rem;
+  }
+  .sk-tutor-rail-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.sk-tutor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(6, 9, 19, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.sk-tutor-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  z-index: 1055;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border-left: 1px solid var(--bs-border-color);
+  box-shadow: -12px 0 36px rgba(2, 6, 23, 0.22);
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 240ms var(--ease-out-expo), visibility 240ms ease;
+}
+
+.sk-tutor-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-tutor-rail-btn,
+  .sk-tutor-drawer {
+    transition: none !important;
+  }
+}
+
+
 

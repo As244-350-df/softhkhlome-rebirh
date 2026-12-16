@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
@@ -43,8 +43,21 @@ const heroItemVariants = {
 }
 
 function LearnHome() {
-  const { state, language, updateLearnerProfile, getEarnedCertificatesCount } = useAcademy()
+  const { state, language, updateLearnerProfile, getEarnedCertificatesCount, setStudyContext } = useAcademy()
   const ui = getAcademyUi(language)
+
+  useEffect(() => {
+    setStudyContext({
+      pageType: 'home',
+      language,
+      route: '/learn',
+      courseTitle: 'Softkhlome Academy Catalog',
+      introduction:
+        language === 'en'
+          ? '54 structured courses across 5 tracks (Programming, Web Development, Databases, Computer Science, and Workplace Digital Skills).'
+          : 'Maphunziro 54 m’magulu 5 kuyambira pa oyamba mpaka ukadaulo.'
+    })
+  }, [language, setStudyContext])
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedDifficulty, setSelectedDifficulty] = useState('all')
