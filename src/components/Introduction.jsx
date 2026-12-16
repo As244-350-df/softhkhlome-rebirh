@@ -123,8 +123,8 @@ function Introduction() {
                     className="d-flex align-items-center justify-content-center justify-content-lg-start gap-3 mb-3 flex-wrap"
                   >
                     <p className="hero-kicker d-inline-flex align-items-center flex-wrap gap-2 mb-0">
-                      <i className="bi bi-compass" style={{ color: '#7DD3FC' }} aria-hidden="true"></i>
-                      <span>Lilongwe, Malawi</span>
+                      <i className="bi bi-compass d-none" style={{ color: '#7DD3FC' }} aria-hidden="true"></i>
+                      <span className='d-none'>Lilongwe, Malawi</span>
                     </p>
                   </motion.div>
 
@@ -134,7 +134,7 @@ function Introduction() {
                     style={{ maxWidth: '16ch' }}
                   >
                     Custom Web Development &amp; Design in{' '}
-                    <span className="highlight-white">Malawi</span>.
+                    <span className="color-accent">Malawi</span>.
                   </motion.h1>
 
                   <motion.p
@@ -186,7 +186,7 @@ function Introduction() {
                           border: '1px solid rgba(255, 255, 255, 0.38)',
                           backgroundColor: 'rgba(6, 9, 19, 0.45)',
                           color: '#FFFFFF',
-                          display: 'inline-flex',
+                          display: 'none',
                           alignItems: 'center',
                           justifyContent: 'center',
                           cursor: 'pointer',
@@ -233,7 +233,7 @@ function Introduction() {
                           border: '1px solid rgba(255, 255, 255, 0.38)',
                           backgroundColor: 'rgba(6, 9, 19, 0.45)',
                           color: '#FFFFFF',
-                          display: 'inline-flex',
+                          display: 'none',
                           alignItems: 'center',
                           justifyContent: 'center',
                           cursor: 'pointer',

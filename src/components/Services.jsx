@@ -159,7 +159,7 @@ function Services() {
                           href="#contact"
                           className={`btn ${originalIndex === 0 ? 'btn-accent' : 'btn-primary'}`}
                         >
-                          <span>Discuss Project</span>
+                          <span>{service.name !== "Web Development Courses" ? 'Discuss Project' : 'Learn More'}</span>
                           <i className="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                       </div>

@@ -147,7 +147,7 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
           </div>
 
           {/* Instant Course & Lesson Quick-Jump Search */}
-          <div ref={containerRef} className="position-relative" style={{ width: '100%', maxWidth: '340px', flex: '0 1 340px', minWidth: 0 }}>
+          <div ref={containerRef} className="position-relative" style={{ width: '100%', maxWidth: '340px', flex: '0 1 auto', minWidth: 0 }}>
             <div className="input-group input-group-sm">
               <span
                 className="input-group-text"

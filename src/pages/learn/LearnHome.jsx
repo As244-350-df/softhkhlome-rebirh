@@ -8,7 +8,7 @@ import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import { SplitDiscMatrix } from '../../components/GeometricMotif'
-import { AcademyHeroArt } from '../../components/TechArtShowcase'
+import { HeroTechSculpture } from '../../components/TechArtShowcase'
 import { useAcademy } from '../../context/academyContext'
 import {
   ALL_COURSES,
@@ -24,7 +24,6 @@ import {
   localizeLesson
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
-import heroImage from '../../assets/images/academy_hero_malawi_1796193950448.jpg'
 
 const heroContainerVariants = {
   hidden: { opacity: 0 },
@@ -202,10 +201,7 @@ function LearnHome() {
               </div>
 
               <div className="col-lg-5">
-                <AcademyHeroArt
-                  imageSrc={heroImage}
-                  imageAlt="Malawian students practicing software engineering and computer science in Lilongwe"
-                />
+                <HeroTechSculpture />
               </div>
             </div>
           </div>

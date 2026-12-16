@@ -18,7 +18,6 @@ import {
   localizeCourse
 } from '../../data/academy'
 import { getAcademyUi } from '../../data/academy/uiTranslations'
-import csImage from '../../assets/images/academy_cs_systems_1796193950461.jpg'
 
 const trackHeroContainer = {
   hidden: { opacity: 0 },
@@ -133,11 +132,7 @@ function LearnCategory({ categorySlug }) {
               </div>
 
               <div className="col-lg-5">
-                <TrackHeroArt
-                  trackSlug={categorySlug}
-                  photoSrc={categorySlug === 'computer-science' ? csImage : undefined}
-                  photoAlt="Computer architecture, Linux, databases, and networks diagram"
-                />
+                <TrackHeroArt trackSlug={categorySlug} />
               </div>
             </div>
           </div>

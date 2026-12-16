@@ -711,3 +711,104 @@ body.dark .sk-cobalt-band .card {
 .bottom-0 {
   bottom: 0 !important;
 }
+
+/* ========================================================
+   Full-page section transitions (primary public pages)
+   ======================================================== */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  body.scroll-transitions-enabled {
+    scroll-behavior: smooth;
+  }
+
+  body.scroll-transitions-enabled .navbar-intro,
+  body.scroll-transitions-enabled main > section,
+  body.scroll-transitions-enabled main > div.scroll-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  body.scroll-transitions-enabled {
+    scroll-snap-type: y proximity;
+  }
+
+  body.scroll-transitions-enabled .navbar-intro,
+  body.scroll-transitions-enabled main > section,
+  body.scroll-transitions-enabled main > div.scroll-section {
+    transform: perspective(1200px) translateY(3vh) scale(0.92) rotateX(4deg);
+    transform-origin: center center;
+    clip-path: inset(7% 3% round 40px);
+    filter: blur(7px) saturate(0.82);
+    transition:
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+      clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, clip-path, filter;
+  }
+
+  body.scroll-transitions-enabled .navbar-intro.is-visible,
+  body.scroll-transitions-enabled main > section.is-visible,
+  body.scroll-transitions-enabled main > div.scroll-section.is-visible {
+    transform: perspective(1200px) translateY(0) scale(1) rotateX(0);
+    clip-path: inset(0 round 0);
+    filter: blur(0) saturate(1);
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.scroll-transitions-enabled {
+    scroll-snap-type: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.scroll-transitions-enabled {
+    scroll-behavior: auto;
+  }
+
+  body.scroll-transitions-enabled .navbar-intro,
+  body.scroll-transitions-enabled main > section,
+  body.scroll-transitions-enabled main > div.scroll-section {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ========================================================
+   100vh section content alignment
+   ======================================================== */
+.sk-page-hero {
+  display: flex;
+  align-items: center;
+}
+
+.sk-page-hero > .container,
+.sk-page-hero > .container-fluid {
+  width: 100%;
+}
+
+.sk-page-hero-tall {
+  align-items: flex-end;
+}
+
+@media (min-width: 992px) {
+  body.scroll-transitions-enabled main > section.scroll-section {
+    display: flex;
+    align-items: center;
+  }
+
+  body.scroll-transitions-enabled main > section.scroll-section > .container,
+  body.scroll-transitions-enabled main > section.scroll-section > .container-fluid {
+    width: 100%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sk-page-hero {
+    display: block;
+  }
+}

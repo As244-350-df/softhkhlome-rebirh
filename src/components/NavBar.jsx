@@ -96,7 +96,7 @@ function NavBar() {
             style={{ width: 'auto', maxHeight: '40px' }}
           />
           <span style={{ letterSpacing: '-0.03em', fontWeight: 600 }}>
-            Softkhlome<span className="brand-dot">.</span>
+            Softkhlome<span className="brand-dot d-none">.</span>
           </span>
         </Link>
 

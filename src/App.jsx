@@ -76,6 +76,39 @@ function ScrollManager() {
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return
+
+    const mainPages = pathname === '/' || pathname === '/about' || pathname === '/developer' || pathname === '/policy'
+    let frame
+    let hashTimer
+
+    document.body.classList.toggle('scroll-transitions-enabled', mainPages)
+
+    if (mainPages) {
+      frame = window.requestAnimationFrame(() => {
+        document.querySelectorAll('.navbar-intro, main > section, main > div').forEach((section) => {
+          section.classList.add('scroll-section')
+        })
+
+        const sections = document.querySelectorAll('.scroll-section')
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible')
+              } else if (entry.boundingClientRect.top > 0) {
+                entry.target.classList.remove('is-visible')
+              }
+            })
+          }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' })
+
+          sections.forEach((section) => observer.observe(section))
+          window.__softkhlomeSectionObserver = observer
+        } else {
+          sections.forEach((section) => section.classList.add('is-visible'))
+        }
+      })
+    }
+
     if (hash) {
       const targetId = hash.replace('#', '')
       const scrollToTarget = () => {
@@ -88,11 +121,23 @@ function ScrollManager() {
       }
 
       if (!scrollToTarget()) {
-        const timer = setTimeout(scrollToTarget, 120)
-        return () => clearTimeout(timer)
+        hashTimer = setTimeout(scrollToTarget, 120)
       }
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      if (hashTimer) clearTimeout(hashTimer)
+      document.body.classList.remove('scroll-transitions-enabled')
+      if (window.__softkhlomeSectionObserver) {
+        window.__softkhlomeSectionObserver.disconnect()
+        window.__softkhlomeSectionObserver = null
+      }
+      document.querySelectorAll('.scroll-section').forEach((section) => {
+        section.classList.remove('scroll-section', 'is-visible')
+      })
     }
   }, [pathname, hash])
 

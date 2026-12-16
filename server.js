@@ -7,7 +7,7 @@ import compression from 'compression'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const isProduction = process.env.NODE_ENV === 'production'
-const port = Number(process.env.PORT) || 3000
+const port = Number(process.env.PORT) || 4000
 const host = process.env.HOST || '0.0.0.0'
 
 const STATIC_EXT_RE =

@@ -33,7 +33,7 @@ function Footer() {
                 style={{ height: '34px', width: 'auto' }}
               />
               <span style={{ fontWeight: 700, fontSize: '1.35rem', color: '#FFFFFF', letterSpacing: '-0.03em' }}>
-                Softkhlome<span style={{ color: 'var(--brand-accent)' }}>.</span>
+                Softkhlome<span className='d-none' style={{ color: 'var(--brand-accent)' }}>.</span>
               </span>
             </Link>
 
