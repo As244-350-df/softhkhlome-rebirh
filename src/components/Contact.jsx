@@ -442,20 +442,21 @@ function Contact() {
                 rel="noopener noreferrer"
                 className="btn w-100"
                 style={{
-                  backgroundColor: '#16a34a',
-                  color: '#ffffff',
-                  fontFamily: 'Poppins, sans-serif',
-                  fontWeight: 600,
+                  backgroundColor: '#FFFFFF',
+                  color: '#001B73',
+                  border: '1px solid rgba(255, 255, 255, 0.9)',
+                  fontFamily: 'var(--font-sans)',
+                  fontWeight: 700,
                   borderRadius: 'var(--radius-sm)',
                   padding: '0.8rem 1.25rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.22)'
+                  boxShadow: '0 10px 24px rgba(2, 10, 42, 0.28)'
                 }}
               >
-                <i className="bi bi-whatsapp fs-5" aria-hidden="true"></i>
+                <i className="bi bi-whatsapp fs-5" style={{ color: '#004CF6' }} aria-hidden="true"></i>
                 <span>Chat on WhatsApp</span>
               </a>
             </div>

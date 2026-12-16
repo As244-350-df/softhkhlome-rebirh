@@ -88,7 +88,7 @@ function FaqSection() {
                           backgroundColor: isOpen ? 'rgba(var(--bs-primary-rgb), 0.06)' : 'transparent',
                           padding: '1.15rem 0.75rem',
                           color: isOpen ? 'var(--bs-link-color)' : 'var(--bs-body-color)',
-                          fontFamily: 'Poppins, system-ui, sans-serif',
+                          fontFamily: 'var(--font-sans)',
                           fontWeight: 700,
                           fontSize: '1rem',
                           cursor: 'pointer',

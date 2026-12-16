@@ -287,8 +287,8 @@ function CodePlayground({
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                 fontSize: '0.88rem',
                 lineHeight: 1.55,
-                backgroundColor: '#0b1324',
-                color: '#e2e8f0',
+                backgroundColor: '#0A1022',
+                color: '#F1F5F9',
                 resize: 'vertical',
                 display: 'block',
                 outline: 'none'
@@ -322,7 +322,7 @@ function CodePlayground({
               }}
             />
             {consoleLogs.length > 0 && (
-              <div className="w-100 mt-2 p-2 rounded-2" style={{ backgroundColor: '#070d1a', color: '#93c5fd', fontSize: '0.78rem', fontFamily: 'monospace' }}>
+              <div className="w-100 mt-2 p-2 rounded-2" style={{ backgroundColor: '#060913', color: '#7DD3FC', fontSize: '0.78rem', fontFamily: 'var(--font-mono)' }}>
                 {consoleLogs.map((l, idx) => (
                   <div key={idx}>{l.text}</div>
                 ))}
@@ -357,7 +357,7 @@ function CodePlayground({
           <pre
             className="p-2 rounded-2 mb-0"
             style={{
-              backgroundColor: '#0b1324',
+              backgroundColor: '#0A1022',
               color: '#f8fafc',
               fontSize: '0.82rem',
               overflowX: 'auto'
@@ -373,10 +373,10 @@ function CodePlayground({
         <div
           className="p-3"
           style={{
-            backgroundColor: '#070d1a',
+            backgroundColor: '#060913',
             color: '#f1f5f9',
             borderTop: '1px solid var(--border-subtle)',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            fontFamily: 'var(--font-mono)',
             fontSize: '0.84rem'
           }}
         >
@@ -391,9 +391,9 @@ function CodePlayground({
             <div
               className="p-2 rounded-2 mb-2"
               style={{
-                backgroundColor: 'rgba(255, 107, 0, 0.16)',
-                border: '1px solid rgba(255, 107, 0, 0.4)',
-                color: '#fed7aa'
+                backgroundColor: 'rgba(248, 113, 113, 0.14)',
+                border: '1px solid rgba(248, 113, 113, 0.42)',
+                color: '#FECACA'
               }}
             >
               <strong>{language === 'en' ? 'Error: ' : 'Zolakwika (Error): '}</strong>

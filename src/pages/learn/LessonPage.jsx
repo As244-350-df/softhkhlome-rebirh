@@ -243,7 +243,7 @@ function LessonPage() {
                     <i
                       className={`bi ${done ? 'bi-check-circle-fill' : 'bi-circle'}`}
                       style={{
-                        color: active ? '#7DD3FC' : done ? 'var(--bs-link-color)' : 'var(--bs-secondary-color)',
+                        color: active ? '#7DD3FC' : done ? 'var(--color-success)' : 'var(--bs-secondary-color)',
                         marginTop: '2px',
                         flexShrink: 0
                       }}
@@ -461,7 +461,7 @@ function LessonPage() {
                     style={{
                       width: `${coursePercent}%`,
                       height: '100%',
-                      backgroundColor: coursePercent === 100 ? 'var(--brand-accent)' : 'var(--bs-primary)'
+                      backgroundColor: coursePercent === 100 ? 'var(--color-success)' : 'var(--bs-primary)'
                     }}
                   />
                 </div>
@@ -525,8 +525,15 @@ function LessonPage() {
                     <button
                       type="button"
                       onClick={() => markLessonComplete(course.slug, lesson.slug, lesson.title, !isCompleted)}
-                      className={`btn btn-sm py-1 px-2 ${isCompleted ? 'btn-accent' : 'btn-brand-primary'}`}
-                      style={{ minHeight: '32px', fontSize: '0.78rem' }}
+                      className="btn btn-sm py-1 px-2"
+                      style={{
+                        minHeight: '32px',
+                        fontSize: '0.78rem',
+                        backgroundColor: isCompleted ? 'var(--color-success)' : 'var(--bs-primary)',
+                        borderColor: isCompleted ? 'var(--color-success)' : 'var(--bs-primary)',
+                        color: '#FFFFFF',
+                        fontWeight: 600
+                      }}
                     >
                       <i className={`bi ${isCompleted ? 'bi-check-circle-fill' : 'bi-check-circle'}`}></i>
                       <span>{isCompleted ? ui.markedComplete : ui.markComplete}</span>
@@ -757,9 +764,9 @@ function LessonPage() {
                                 lineHeight: 1.55
                               }}
                             >
-                              <div><strong style={{ color: 'var(--brand-accent)' }}>{language === 'en' ? 'Issue:' : 'Vuto:'}</strong> <FormattedText text={tr.symptom} inline /></div>
+                              <div><strong style={{ color: 'var(--color-danger)' }}>{language === 'en' ? 'Issue:' : 'Vuto:'}</strong> <FormattedText text={tr.symptom} inline /></div>
                               <div><strong>{language === 'en' ? 'Cause:' : 'Chomwe Chayambitsa:'}</strong> <FormattedText text={tr.cause} inline /></div>
-                              <div><strong style={{ color: 'var(--bs-link-color)' }}>{language === 'en' ? 'Fix:' : 'Njira Yokonza:'}</strong> <FormattedText text={tr.fix} inline /></div>
+                              <div><strong style={{ color: 'var(--color-success)' }}>{language === 'en' ? 'Fix:' : 'Njira Yokonza:'}</strong> <FormattedText text={tr.fix} inline /></div>
                             </div>
                           ))}
                         </div>
@@ -802,8 +809,9 @@ function LessonPage() {
                             <pre
                               className="p-3 rounded-2 mt-2 mb-0"
                               style={{
-                                backgroundColor: '#070d1a',
+                                backgroundColor: '#060913',
                                 color: '#e2e8f0',
+                                fontFamily: 'var(--font-mono)',
                                 fontSize: '0.82rem',
                                 overflowX: 'auto',
                                 maxWidth: '100%'

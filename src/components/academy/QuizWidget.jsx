@@ -83,15 +83,15 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                     const isSelected = selected === optIdx
                     const isCorrect = q.correctIndex === optIdx
 
-                    let borderColor = isSelected ? 'var(--bs-primary)' : 'var(--bs-border-color)'
+                    let borderColor = isSelected ? 'var(--bs-link-color)' : 'var(--bs-border-color)'
                     let bgColor = isSelected ? 'rgba(var(--bs-primary-rgb), 0.08)' : 'var(--bs-body-bg)'
                     if (submitted) {
                       if (isCorrect) {
-                        borderColor = 'var(--bs-primary)'
-                        bgColor = 'rgba(var(--bs-primary-rgb), 0.14)'
+                        borderColor = 'var(--color-success)'
+                        bgColor = 'rgba(var(--color-success-rgb), 0.14)'
                       } else if (isSelected && !isCorrect) {
-                        borderColor = 'var(--brand-accent)'
-                        bgColor = 'rgba(var(--brand-accent-rgb), 0.14)'
+                        borderColor = 'var(--color-danger)'
+                        bgColor = 'rgba(var(--color-danger-rgb), 0.14)'
                       }
                     }
 
@@ -115,10 +115,10 @@ function QuizWidget({ courseSlug, lessonSlug, questions = [] }) {
                       >
                         <span style={{ minWidth: 0, wordBreak: 'break-word' }}><FormattedText text={opt} inline /></span>
                         {submitted && isCorrect && (
-                          <i className="bi bi-check-circle-fill flex-shrink-0" style={{ color: 'var(--bs-link-color)' }}></i>
+                          <i className="bi bi-check-circle-fill flex-shrink-0" style={{ color: 'var(--color-success)' }}></i>
                         )}
                         {submitted && isSelected && !isCorrect && (
-                          <i className="bi bi-x-circle-fill flex-shrink-0" style={{ color: 'var(--brand-accent)' }}></i>
+                          <i className="bi bi-x-circle-fill flex-shrink-0" style={{ color: 'var(--color-danger)' }}></i>
                         )}
                       </button>
                     )

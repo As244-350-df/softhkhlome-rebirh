@@ -39,6 +39,20 @@ const courseHeroItem = {
   }
 }
 
+const STAGE_SHORT_EN = {
+  1: '1. Foundations',
+  2: '2. Core Logic',
+  3: '3. Applied Systems',
+  4: '4. Expert Mastery'
+}
+
+const STAGE_SHORT_NY = {
+  1: '1. Maziko',
+  2: '2. Mfundo & Logic',
+  3: '3. Ntchito Zeniyeni',
+  4: '4. Ukadaulo'
+}
+
 function CoursePage() {
   const { courseSlug } = useParams()
   const rawCourse = useMemo(() => getCourseBySlug(courseSlug), [courseSlug])
@@ -60,69 +74,43 @@ function CoursePage() {
     slug: courseSlug,
     lessonFilter: '',
     statusFilter: 'all',
-    tierFilter: 'all',
+    stageFilter: 'all',
     sectionFilter: 'all',
     overrides: {}
   })
 
   const lessonFilter = syllabusUi.slug === courseSlug ? syllabusUi.lessonFilter : ''
   const statusFilter = syllabusUi.slug === courseSlug ? syllabusUi.statusFilter : 'all'
-  const tierFilter = syllabusUi.slug === courseSlug ? syllabusUi.tierFilter : 'all'
+  const stageFilter = syllabusUi.slug === courseSlug ? syllabusUi.stageFilter : 'all'
   const sectionFilter = syllabusUi.slug === courseSlug ? syllabusUi.sectionFilter : 'all'
   const moduleOverrides = useMemo(
     () => (syllabusUi.slug === courseSlug ? syllabusUi.overrides : {}),
     [syllabusUi, courseSlug]
   )
 
-  const setLessonFilter = (val) =>
-    setSyllabusUi((prev) => ({
-      slug: courseSlug,
-      lessonFilter: val,
-      statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-      tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
-      sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
-      overrides: prev.slug === courseSlug ? prev.overrides : {}
-    }))
-
-  const setStatusFilter = (val) =>
-    setSyllabusUi((prev) => ({
-      slug: courseSlug,
-      lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
-      statusFilter: val,
-      tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
-      sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
-      overrides: prev.slug === courseSlug ? prev.overrides : {}
-    }))
-
-  const setTierFilter = (val) =>
+  const updateSyllabusUi = (patch) =>
     setSyllabusUi((prev) => ({
       slug: courseSlug,
       lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
       statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-      tierFilter: val,
+      stageFilter: prev.slug === courseSlug ? prev.stageFilter : 'all',
       sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
-      overrides: prev.slug === courseSlug ? prev.overrides : {}
+      overrides: prev.slug === courseSlug ? prev.overrides : {},
+      ...patch
     }))
 
-  const setSectionFilter = (val) =>
-    setSyllabusUi((prev) => ({
-      slug: courseSlug,
-      lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
-      statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-      tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
-      sectionFilter: val,
-      overrides: prev.slug === courseSlug ? prev.overrides : {}
-    }))
+  const setLessonFilter = (val) => updateSyllabusUi({ lessonFilter: val })
+  const setStatusFilter = (val) => updateSyllabusUi({ statusFilter: val })
+  const setStageFilter = (val) => updateSyllabusUi({ stageFilter: val, sectionFilter: 'all' })
+  const setSectionFilter = (val) => updateSyllabusUi({ sectionFilter: val })
 
   const resetSyllabusFilters = () =>
-    setSyllabusUi((prev) => ({
-      slug: courseSlug,
+    updateSyllabusUi({
       lessonFilter: '',
       statusFilter: 'all',
-      tierFilter: 'all',
-      sectionFilter: 'all',
-      overrides: prev.slug === courseSlug ? prev.overrides : {}
-    }))
+      stageFilter: 'all',
+      sectionFilter: 'all'
+    })
 
   const activeCourseSlug = rawCourse?.slug
   const activeCourseTitle = rawCourse?.title
@@ -130,31 +118,35 @@ function CoursePage() {
     () => (course ? state.completedLessons[course.slug] || [] : []),
     [course, state.completedLessons]
   )
-  const tierCounts = useMemo(() => {
-    const counts = {
-      all: course?.modules?.length || 0,
-      Beginner: 0,
-      Intermediate: 0,
-      Advanced: 0,
-      Professional: 0
-    }
-    for (const mod of course?.modules || []) {
-      if (Object.prototype.hasOwnProperty.call(counts, mod.tier)) {
-        counts[mod.tier]++
+
+  const courseStages = useMemo(() => {
+    const rawStages = course?.learningStages || []
+    return rawStages.map((stage) => {
+      const stageUnits = (course?.modules || []).filter((m) => (m.stageNumber || 1) === stage.stageNumber)
+      const stageLessons = stageUnits.flatMap((u) => u.lessons || [])
+      const doneCount = stageLessons.filter((l) => completedList.includes(l.slug)).length
+      const pct = stageLessons.length > 0 ? Math.round((doneCount / stageLessons.length) * 100) : 0
+      const nextLesson = stageLessons.find((l) => !completedList.includes(l.slug)) || stageLessons[0] || null
+      return {
+        ...stage,
+        doneCount,
+        percent: pct,
+        isComplete: stageLessons.length > 0 && doneCount === stageLessons.length,
+        nextLessonSlug: nextLesson?.slug || stage.firstLessonSlug
       }
-    }
-    return counts
-  }, [course])
+    })
+  }, [course, completedList])
 
   const courseSections = useMemo(() => {
     const map = new Map()
     for (const mod of course?.modules || []) {
       const id = mod.sectionId || 'general'
       const order = mod.sectionOrder || 1
+      const stageNumber = mod.stageNumber || 1
       const title = language === 'en' ? mod.sectionTitleEn || mod.sectionTitle : mod.sectionTitle || mod.sectionTitleEn
       const desc = language === 'en' ? mod.sectionDescEn || mod.sectionDesc : mod.sectionDesc || mod.sectionDescEn
       if (!map.has(id)) {
-        map.set(id, { id, order, title, desc, moduleCount: 0, lessonCount: 0, doneCount: 0 })
+        map.set(id, { id, order, stageNumber, title, desc, moduleCount: 0, lessonCount: 0, doneCount: 0 })
       }
       const entry = map.get(id)
       entry.moduleCount += 1
@@ -207,6 +199,14 @@ function CoursePage() {
   const category = localizeCategory(getCategoryBySlug(course.category), language)
   const allLessons = getAllCourseLessons(course)
   const nextIncompleteLesson = allLessons.find((l) => !completedList.includes(l.slug)) || allLessons[0]
+  const nextIncompleteLocalized = nextIncompleteLesson
+    ? localizeLesson(nextIncompleteLesson, language, rawCourse)
+    : null
+  const nextIncompleteStageNum = nextIncompleteLesson
+    ? course.modules.find((m) => m.id === nextIncompleteLesson.moduleId)?.stageNumber || 1
+    : 1
+  const nextIncompleteStage = courseStages.find((s) => s.stageNumber === nextIncompleteStageNum) || courseStages[0]
+
   const progress = getCourseProgress(rawCourse)
   const isBookmarked = state.bookmarkedCourses.includes(course.slug)
   const sources = getSourcesForCourse(course)
@@ -215,10 +215,15 @@ function CoursePage() {
   const normalizedQuery = lessonFilter.trim().toLowerCase()
   const indexedModules = course.modules.map((mod, idx) => ({ mod, origIndex: idx }))
   const visibleIndexedModules = indexedModules.filter(({ mod }) => {
+    if (stageFilter !== 'all' && Number(mod.stageNumber || 1) !== Number(stageFilter)) return false
     if (sectionFilter !== 'all' && (mod.sectionId || 'general') !== sectionFilter) return false
-    if (tierFilter !== 'all' && mod.tier !== tierFilter) return false
     return true
   })
+
+  const activeStageSections =
+    stageFilter === 'all'
+      ? []
+      : courseSections.filter((sec) => Number(sec.stageNumber) === Number(stageFilter))
 
   const defaultExpandedModId =
     visibleIndexedModules.length <= 3
@@ -247,7 +252,7 @@ function CoursePage() {
         slug: courseSlug,
         lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
         statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-        tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+        stageFilter: prev.slug === courseSlug ? prev.stageFilter : 'all',
         sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
         overrides: { ...baseOverrides, [modId]: !currentlyOpen }
       }
@@ -264,27 +269,27 @@ function CoursePage() {
         slug: courseSlug,
         lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
         statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-        tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
+        stageFilter: prev.slug === courseSlug ? prev.stageFilter : 'all',
         sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
         overrides: baseOverrides
       }
     })
   }
 
-  const jumpToModule = (modId) => {
-    setSyllabusUi((prev) => {
-      const baseOverrides = prev.slug === courseSlug ? prev.overrides : {}
-      return {
-        slug: courseSlug,
-        lessonFilter: prev.slug === courseSlug ? prev.lessonFilter : '',
-        statusFilter: prev.slug === courseSlug ? prev.statusFilter : 'all',
-        tierFilter: prev.slug === courseSlug ? prev.tierFilter : 'all',
-        sectionFilter: prev.slug === courseSlug ? prev.sectionFilter : 'all',
-        overrides: { ...baseOverrides, [modId]: true }
-      }
-    })
-    const el = document.getElementById(`module-${modId}`)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const focusStageInSyllabus = (stageNumber) => {
+    const nextStage = Number(stageFilter) === Number(stageNumber) ? 'all' : stageNumber
+    updateSyllabusUi({ stageFilter: nextStage, sectionFilter: 'all' })
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById('course-syllabus')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const scrollToRoadmap = () => {
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById('learning-roadmap')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   return (
@@ -340,6 +345,10 @@ function CoursePage() {
                 <i className={`bi ${course.icon}`} style={{ color: '#7DD3FC' }}></i>
                 <span className="sk-wrap-text">{category?.displayTitle || category?.title}</span>
                 <span>·</span>
+                <span className="tabular-nums">
+                  {courseStages.length} {language === 'en' ? 'Learning Stages' : 'Magawo'}
+                </span>
+                <span>·</span>
                 <span className="tabular-nums">{courseSections.length} {ui.logicalModulesLabel}</span>
                 <span>·</span>
                 <span className="tabular-nums">{allLessons.length} {ui.lessonsLabel}</span>
@@ -371,16 +380,14 @@ function CoursePage() {
                       </Link>
                     )}
 
-                    {!progress.isEnrolled && (
-                      <button
-                        type="button"
-                        onClick={() => enrollCourse(course.slug, course.title)}
-                        className="btn btn-brand-outline-light"
-                      >
-                        <i className="bi bi-plus-circle"></i>
-                        <span>{ui.enrollBtn}</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={scrollToRoadmap}
+                      className="btn btn-brand-outline-light"
+                    >
+                      <i className="bi bi-signpost-split"></i>
+                      <span>{ui.viewRoadmapBtn}</span>
+                    </button>
 
                     <button
                       type="button"
@@ -439,8 +446,270 @@ function CoursePage() {
           </div>
         </section>
 
+        {/* Signature 4-Stage Zero-to-Expert Learning Roadmap */}
+        {courseStages.length > 0 && (
+          <section
+            id="learning-roadmap"
+            className="py-5 sk-grid-canvas"
+            style={{ backgroundColor: 'var(--bs-body-bg)', borderBottom: '1px solid var(--bs-border-color)' }}
+          >
+            <div className="container py-2" style={{ maxWidth: '1160px' }}>
+              <div className="d-flex flex-wrap align-items-end justify-content-between gap-3 pb-4 mb-4 sk-hairline-bottom">
+                <div style={{ maxWidth: '68ch' }}>
+                  <span className="section-kicker-orange">{ui.roadmapKicker}</span>
+                  <h2 className="mb-2" style={{ fontSize: 'clamp(1.5rem, 2.7vw, 2.05rem)', fontWeight: 800 }}>
+                    {ui.roadmapHeading}
+                  </h2>
+                  <p className="mb-0" style={{ color: 'var(--bs-secondary-color)', fontSize: '0.96rem', lineHeight: 1.65 }}>
+                    {ui.roadmapSubtitle}
+                  </p>
+                </div>
+
+                {stageFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setStageFilter('all')}
+                    className="btn btn-brand-outline btn-sm"
+                  >
+                    <i className="bi bi-grid-3x2-gap"></i>
+                    <span>{ui.allStagesLabel}</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Open 4-Column Hairline Architectural Roadmap Spread (Zero Heavy Card Boxes) */}
+              <div className="row g-0 sk-hairline-bottom">
+                {courseStages.map((stage) => {
+                  const isFocused = Number(stageFilter) === Number(stage.stageNumber)
+                  const stageTitle = language === 'en' ? stage.titleEn : stage.titleNy
+                  const stageBadge = language === 'en' ? stage.badgeEn : stage.badgeNy
+                  const stageGoal = language === 'en' ? stage.goalEn : stage.goalNy
+                  const stagePrereq = language === 'en' ? stage.prereqEn : stage.prereqNy
+                  const stageTopics = language === 'en' ? stage.sampleTopicsEn : stage.sampleTopicsNy
+
+                  const topBarColor = stage.isComplete
+                    ? 'var(--color-success)'
+                    : isFocused
+                    ? 'var(--bs-primary)'
+                    : stage.stageNumber === 1 && progress.completedCount === 0
+                    ? 'var(--bs-primary)'
+                    : 'var(--border-strong)'
+
+                  return (
+                    <div
+                      key={stage.id}
+                      className="col-12 col-md-6 col-xl-3 sk-ruled-col d-flex flex-column justify-content-between"
+                      style={{
+                        borderTop: `3px solid ${topBarColor}`,
+                        backgroundColor: isFocused ? 'rgba(var(--bs-primary-rgb), 0.05)' : 'transparent',
+                        transition: 'background-color 180ms ease, border-color 180ms ease'
+                      }}
+                    >
+                      <div>
+                        <div className="d-flex align-items-baseline justify-content-between gap-2 mb-2">
+                          <span
+                            className="sk-editorial-index tabular-nums"
+                            style={{
+                              fontSize: '2.15rem',
+                              color: stage.isComplete ? 'var(--color-success)' : 'var(--bs-link-color)'
+                            }}
+                          >
+                            0{stage.stageNumber}
+                          </span>
+                          <span
+                            className="tabular-nums"
+                            style={{
+                              fontSize: '0.74rem',
+                              fontWeight: 700,
+                              color: stage.isComplete ? 'var(--color-success)' : 'var(--bs-secondary-color)'
+                            }}
+                          >
+                            {stage.isComplete ? (
+                              <>
+                                <i className="bi bi-check-circle-fill me-1"></i>
+                                {stage.doneCount}/{stage.lessonCount} {ui.lessonsLabel}
+                              </>
+                            ) : (
+                              <>
+                                {stage.moduleCount} {ui.logicalModulesLabel} · {stage.lessonCount} {ui.lessonsLabel}
+                              </>
+                            )}
+                          </span>
+                        </div>
+
+                        <div
+                          style={{
+                            fontSize: '0.72rem',
+                            fontWeight: 800,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: stage.isComplete ? 'var(--color-success)' : 'var(--bs-link-color)'
+                          }}
+                          className="mb-1"
+                        >
+                          {stageBadge}
+                        </div>
+
+                        <h3 className="mb-2" style={{ fontSize: '1.1rem', fontWeight: 800, lineHeight: 1.3 }}>
+                          {stageTitle}
+                        </h3>
+
+                        <p className="mb-2" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)', lineHeight: 1.58 }}>
+                          {stageGoal}
+                        </p>
+
+                        <div
+                          className="mb-3"
+                          style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--bs-body-color)' }}
+                        >
+                          <i className="bi bi-arrow-return-right me-1" style={{ color: 'var(--bs-link-color)' }}></i>
+                          {stagePrereq}
+                        </div>
+
+                        {stageTopics?.length > 0 && (
+                          <div className="pt-2 mb-3 sk-hairline-top">
+                            <div
+                              className="mb-1"
+                              style={{
+                                fontSize: '0.7rem',
+                                fontWeight: 700,
+                                letterSpacing: '0.06em',
+                                textTransform: 'uppercase',
+                                color: 'var(--bs-secondary-color)'
+                              }}
+                            >
+                              {language === 'en' ? 'Key Topics in Order' : 'Mitu Yoyambira M’ndondomeko'}
+                            </div>
+                            <ul className="ps-3 mb-0 d-flex flex-column gap-1" style={{ fontSize: '0.81rem', color: 'var(--bs-secondary-color)' }}>
+                              {stageTopics.map((topic, tIdx) => (
+                                <li key={tIdx}>{topic}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="pt-3 sk-hairline-top">
+                        {(stage.doneCount > 0 || progress.isEnrolled) && (
+                          <div className="mb-2">
+                            <div className="d-flex justify-content-between tabular-nums mb-1" style={{ fontSize: '0.74rem', fontWeight: 700 }}>
+                              <span style={{ color: stage.isComplete ? 'var(--color-success)' : 'var(--bs-secondary-color)' }}>
+                                {stage.isComplete
+                                  ? language === 'en'
+                                    ? 'Stage Mastered'
+                                    : 'Gawo Lamalizidwa'
+                                  : language === 'en'
+                                  ? 'Stage Progress'
+                                  : 'Kupita Patsogolo'}
+                              </span>
+                              <span style={{ color: stage.isComplete ? 'var(--color-success)' : 'var(--bs-link-color)' }}>
+                                {stage.percent}%
+                              </span>
+                            </div>
+                            <div style={{ height: '4px', borderRadius: '4px', backgroundColor: 'var(--bg-surface-soft)', overflow: 'hidden' }}>
+                              <div
+                                style={{
+                                  width: `${stage.percent}%`,
+                                  height: '100%',
+                                  backgroundColor: stage.isComplete ? 'var(--color-success)' : 'var(--bs-primary)',
+                                  transition: 'width 240ms ease'
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => focusStageInSyllabus(stage.stageNumber)}
+                            className={`btn btn-sm ${isFocused ? 'btn-brand-primary' : 'btn-brand-outline'}`}
+                            style={{ minHeight: '32px', fontSize: '0.78rem', padding: '0.3rem 0.65rem' }}
+                          >
+                            {isFocused ? (
+                              <>
+                                <i className="bi bi-check2"></i>
+                                <span>{language === 'en' ? 'Focused' : 'Zasankhidwa'}</span>
+                              </>
+                            ) : (
+                              <>
+                                <i className="bi bi-funnel"></i>
+                                <span>{ui.filterByStageBtn}</span>
+                              </>
+                            )}
+                          </button>
+
+                          {stage.nextLessonSlug && (
+                            <Link
+                              to={`/learn/${course.slug}/${stage.nextLessonSlug}`}
+                              onClick={() => enrollCourse(course.slug, course.title)}
+                              className="text-decoration-none d-inline-flex align-items-center gap-1"
+                              style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--bs-link-color)' }}
+                            >
+                              <span>{ui.startStageBtn}</span>
+                              <i className="bi bi-arrow-right"></i>
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Recommended Next Step Spotlight Bar */}
+              {nextIncompleteLocalized && (
+                <div className="sk-lesson-section-accent mt-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: 'var(--brand-accent)'
+                      }}
+                      className="mb-1"
+                    >
+                      {progress.completedCount > 0 ? ui.spotlightContinueKicker : ui.spotlightNewKicker}
+                      {nextIncompleteStage && (
+                        <span style={{ color: 'var(--bs-link-color)' }}>
+                          {' '}· {language === 'en' ? nextIncompleteStage.titleEn : nextIncompleteStage.titleNy}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mb-1" style={{ fontSize: '1.16rem', fontWeight: 800 }}>
+                      {nextIncompleteLocalized.title}
+                    </h3>
+                    <div className="tabular-nums" style={{ fontSize: '0.84rem', color: 'var(--bs-secondary-color)' }}>
+                      {nextIncompleteLesson.duration} · {language === 'en'
+                        ? 'Visual Beginner Guide + Interactive Lab + Mastery Check'
+                        : 'Chithunzi Chophunzitsira + Malo Oyesera Code + Mayeso'}
+                    </div>
+                  </div>
+
+                  <Link
+                    to={`/learn/${course.slug}/${nextIncompleteLesson.slug}`}
+                    onClick={() => enrollCourse(course.slug, course.title)}
+                    className="btn btn-accent flex-shrink-0"
+                  >
+                    <i className="bi bi-play-fill"></i>
+                    <span>
+                      {progress.completedCount > 0
+                        ? ui.continueCourseBtn
+                        : language === 'en'
+                        ? 'Begin Lesson 1 Now'
+                        : 'Yambani Phunziro 1 Tsopano'}
+                    </span>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Expressive Open Textbook Syllabus & Capstone Studio */}
-        <section className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
+        <section id="course-syllabus" className="py-5" style={{ backgroundColor: 'var(--bs-body-bg)' }}>
           <div className="container py-2" style={{ maxWidth: '1160px' }}>
             <div className="row g-5">
               <div className="col-lg-8" style={{ minWidth: 0 }}>
@@ -452,7 +721,14 @@ function CoursePage() {
                     </h2>
                   </div>
                   {progress.completedCount > 0 && (
-                    <span className="tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--bs-link-color)' }}>
+                    <span
+                      className="tabular-nums"
+                      style={{
+                        fontSize: '0.88rem',
+                        fontWeight: 800,
+                        color: progress.percent === 100 ? 'var(--color-success)' : 'var(--bs-link-color)'
+                      }}
+                    >
                       {progress.completedCount}/{allLessons.length} · {progress.percent}%
                     </span>
                   )}
@@ -463,7 +739,13 @@ function CoursePage() {
                   <div className="pb-3 mb-3 sk-hairline-bottom">
                     <div className="d-flex justify-content-between align-items-center mb-1" style={{ fontSize: '0.82rem' }}>
                       <span style={{ fontWeight: 700, color: 'var(--bs-body-color)' }}>{ui.progressLabel}</span>
-                      <span className="tabular-nums" style={{ fontWeight: 700, color: 'var(--bs-link-color)' }}>
+                      <span
+                        className="tabular-nums"
+                        style={{
+                          fontWeight: 700,
+                          color: progress.percent === 100 ? 'var(--color-success)' : 'var(--bs-link-color)'
+                        }}
+                      >
                         {progress.completedCount}/{allLessons.length} ({progress.percent}%)
                       </span>
                     </div>
@@ -472,7 +754,7 @@ function CoursePage() {
                         style={{
                           width: `${progress.percent}%`,
                           height: '100%',
-                          backgroundColor: progress.percent === 100 ? 'var(--brand-accent)' : 'var(--bs-primary)',
+                          backgroundColor: progress.percent === 100 ? 'var(--color-success)' : 'var(--bs-primary)',
                           transition: 'width 240ms ease'
                         }}
                       />
@@ -480,124 +762,89 @@ function CoursePage() {
                   </div>
                 )}
 
-                {/* Open Hairline Filter & Jump Controls */}
+                {/* Clean Decluttered Stage Navigation + Search/Status Controls */}
                 <div className="pb-4 mb-4 sk-hairline-bottom d-flex flex-column gap-3" style={{ minWidth: 0 }}>
-                  {courseSections.length > 1 && (
-                    <div style={{ minWidth: 0 }}>
-                      <div className="mb-2" style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--bs-secondary-color)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                        {language === 'en' ? 'Course Modules (Beginner to Expert)' : 'Magawo a Course (Modules)'}
-                      </div>
-                      <div
-                        className="sk-nav-inline-links pb-1"
-                        role="tablist"
-                        aria-label="Filter syllabus by course module"
-                      >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={sectionFilter === 'all'}
-                          onClick={() => setSectionFilter('all')}
-                          className={`sk-track-link tabular-nums ${sectionFilter === 'all' ? 'active' : ''}`}
-                          style={{
-                            border: `1px solid ${sectionFilter === 'all' ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
-                            backgroundColor: sectionFilter === 'all' ? '#004CF6' : 'transparent',
-                            color: sectionFilter === 'all' ? '#FFFFFF' : 'var(--bs-secondary-color)',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          {ui.allSectionsLabel} ({courseSections.length})
-                        </button>
-                        {courseSections.map((sec) => {
-                          const active = sectionFilter === sec.id
-                          const shortLabel = (sec.title || '')
-                            .replace(/^(Module|Gawo|Section|Chigawo)\s+\d+\s*[:—-]\s*/i, '')
-                            .split('—')[0]
-                            .trim()
-                          return (
-                            <button
-                              key={sec.id}
-                              type="button"
-                              role="tab"
-                              aria-selected={active}
-                              onClick={() => setSectionFilter(sec.id)}
-                              className={`sk-track-link tabular-nums ${active ? 'active' : ''}`}
-                              style={{
-                                border: `1px solid ${active ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
-                                backgroundColor: active ? '#004CF6' : 'transparent',
-                                color: active ? '#FFFFFF' : 'var(--bs-secondary-color)',
-                                cursor: 'pointer'
-                              }}
-                              title={sec.title}
-                            >
-                              <span>{sec.order}. {shortLabel}</span>
-                              <span style={{ opacity: 0.78 }}>({sec.moduleCount})</span>
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {course.modules.length > 3 && (
+                  {courseStages.length > 1 && (
                     <div
                       className="segmented-control overflow-x-auto"
                       role="tablist"
-                      aria-label="Filter syllabus modules by progression tier"
-                      style={{ maxWidth: '100%' }}
+                      aria-label="Filter syllabus by 4 learning stages"
+                      style={{ maxWidth: '100%', justifyContent: 'flex-start' }}
                     >
-                      {[
-                        { key: 'all', label: ui.tierAllLabel, count: tierCounts.all },
-                        { key: 'Beginner', label: ui.tierBeginnerLabel, count: tierCounts.Beginner },
-                        { key: 'Intermediate', label: ui.tierIntermediateLabel, count: tierCounts.Intermediate },
-                        { key: 'Advanced', label: ui.tierAdvancedLabel, count: tierCounts.Advanced },
-                        { key: 'Professional', label: ui.tierProfessionalLabel, count: tierCounts.Professional }
-                      ]
-                        .filter((tab) => tab.key === 'all' || tab.count > 0)
-                        .map((tab) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={stageFilter === 'all'}
+                        onClick={() => setStageFilter('all')}
+                        className={`segmented-tab tabular-nums ${stageFilter === 'all' ? 'active' : ''}`}
+                        style={{ padding: '0.38rem 0.82rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                      >
+                        {ui.allStagesLabel} ({course.modules.length})
+                      </button>
+                      {courseStages.map((st) => {
+                        const active = Number(stageFilter) === Number(st.stageNumber)
+                        const shortTitle =
+                          language === 'en'
+                            ? STAGE_SHORT_EN[st.stageNumber] || st.titleEn
+                            : STAGE_SHORT_NY[st.stageNumber] || st.titleNy
+                        return (
                           <button
-                            key={tab.key}
+                            key={st.id}
                             type="button"
                             role="tab"
-                            aria-selected={tierFilter === tab.key}
-                            onClick={() => setTierFilter(tab.key)}
-                            className={`segmented-tab tabular-nums ${tierFilter === tab.key ? 'active' : ''}`}
-                            style={{ padding: '0.32rem 0.72rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+                            aria-selected={active}
+                            onClick={() => setStageFilter(st.stageNumber)}
+                            className={`segmented-tab tabular-nums ${active ? 'active' : ''}`}
+                            style={{ padding: '0.38rem 0.82rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                            title={language === 'en' ? st.titleEn : st.titleNy}
                           >
-                            {tab.label} ({tab.count})
+                            {shortTitle} ({st.unitCount})
                           </button>
-                        ))}
+                        )
+                      })}
                     </div>
                   )}
 
-                  {visibleIndexedModules.length > 1 && (
-                    <div
-                      className="sk-nav-inline-links pb-1"
-                      aria-label="Quick-jump across modules"
-                    >
-                      {visibleIndexedModules.map(({ mod, origIndex }) => {
-                        const modLessons = mod.lessons || []
-                        const modDone = modLessons.filter((l) => completedList.includes(l.slug)).length
-                        const isFullyDone = modLessons.length > 0 && modDone === modLessons.length
-                        const isExpandedNow = isModuleExpanded(mod.id)
-                        const compactLabel = course.modules.length > 12 ? `U${origIndex + 1}` : `${ui.moduleLabel} ${origIndex + 1}`
+                  {activeStageSections.length > 1 && (
+                    <div className="sk-nav-inline-links pb-1" role="tablist" aria-label="Filter stage by module">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={sectionFilter === 'all'}
+                        onClick={() => setSectionFilter('all')}
+                        className={`sk-track-link tabular-nums ${sectionFilter === 'all' ? 'active' : ''}`}
+                        style={{
+                          border: `1px solid ${sectionFilter === 'all' ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
+                          backgroundColor: sectionFilter === 'all' ? '#004CF6' : 'transparent',
+                          color: sectionFilter === 'all' ? '#FFFFFF' : 'var(--bs-secondary-color)',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {ui.allSectionsLabel}
+                      </button>
+                      {activeStageSections.map((sec) => {
+                        const active = sectionFilter === sec.id
+                        const shortLabel = (sec.title || '')
+                          .replace(/^(Module|Gawo|Section|Chigawo)\s+\d+\s*[:—-]\s*/i, '')
+                          .split('—')[0]
+                          .trim()
                         return (
                           <button
-                            key={mod.id}
+                            key={sec.id}
                             type="button"
-                            onClick={() => jumpToModule(mod.id)}
-                            className="sk-track-link tabular-nums"
+                            role="tab"
+                            aria-selected={active}
+                            onClick={() => setSectionFilter(sec.id)}
+                            className={`sk-track-link tabular-nums ${active ? 'active' : ''}`}
                             style={{
-                              border: `1px solid ${isExpandedNow ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
-                              backgroundColor: isExpandedNow ? 'rgba(var(--bs-primary-rgb), 0.08)' : 'transparent',
-                              color: isFullyDone ? 'var(--brand-accent)' : isExpandedNow ? 'var(--bs-link-color)' : 'var(--bs-secondary-color)',
-                              cursor: 'pointer',
-                              whiteSpace: 'nowrap',
-                              flexShrink: 0
+                              border: `1px solid ${active ? 'var(--bs-primary)' : 'var(--bs-border-color)'}`,
+                              backgroundColor: active ? '#004CF6' : 'transparent',
+                              color: active ? '#FFFFFF' : 'var(--bs-secondary-color)',
+                              cursor: 'pointer'
                             }}
-                            title={`${ui.moduleLabel} ${origIndex + 1} (${mod.tier}): ${mod.title}`}
                           >
-                            {isFullyDone && <i className="bi bi-check-circle-fill" aria-hidden="true"></i>}
-                            <span>{compactLabel}</span>
+                            <span>{sec.order}. {shortLabel}</span>
+                            <span style={{ opacity: 0.78 }}>({sec.moduleCount})</span>
                           </button>
                         )
                       })}
@@ -665,9 +912,10 @@ function CoursePage() {
                   </div>
                 </div>
 
-                {/* Open Chapter Headers + Hairline Unit Accordions */}
+                {/* Stage Headers -> Logical Module Headers -> Ordered Unit Accordions */}
                 <div className="d-flex flex-column gap-4">
                   {(() => {
+                    let lastRenderedStage = null
                     let lastRenderedSectionId = null
                     const renderedElements = []
 
@@ -691,30 +939,83 @@ function CoursePage() {
                         continue
                       }
 
+                      const modStageNum = Number(mod.stageNumber || 1)
+                      if (modStageNum !== lastRenderedStage) {
+                        lastRenderedStage = modStageNum
+                        const stageMeta = courseStages.find((s) => s.stageNumber === modStageNum)
+                        if (stageMeta) {
+                          const stageTitle = language === 'en' ? stageMeta.titleEn : stageMeta.titleNy
+                          const stageBadge = language === 'en' ? stageMeta.badgeEn : stageMeta.badgeNy
+                          const stageGoal = language === 'en' ? stageMeta.goalEn : stageMeta.goalNy
+                          renderedElements.push(
+                            <div
+                              key={`stage-banner-${modStageNum}`}
+                              className="pt-4 pb-3 px-3 px-md-4 rounded-3"
+                              style={{
+                                backgroundColor: 'var(--bg-surface-soft)',
+                                borderTop: `3px solid ${stageMeta.isComplete ? 'var(--color-success)' : 'var(--bs-primary)'}`,
+                                borderBottom: '1px solid var(--bs-border-color)'
+                              }}
+                            >
+                              <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                                <span
+                                  style={{
+                                    fontSize: '0.73rem',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.08em',
+                                    textTransform: 'uppercase',
+                                    color: stageMeta.isComplete ? 'var(--color-success)' : 'var(--bs-link-color)'
+                                  }}
+                                >
+                                  {stageBadge}
+                                </span>
+                                <span
+                                  className="tabular-nums"
+                                  style={{
+                                    fontSize: '0.78rem',
+                                    fontWeight: 700,
+                                    color: stageMeta.isComplete ? 'var(--color-success)' : 'var(--bs-secondary-color)'
+                                  }}
+                                >
+                                  {stageMeta.doneCount}/{stageMeta.lessonCount} {ui.lessonsLabel}
+                                </span>
+                              </div>
+                              <h3 className="mb-1" style={{ fontSize: '1.22rem', fontWeight: 800 }}>
+                                {stageTitle}
+                              </h3>
+                              <p className="mb-0" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)' }}>
+                                {stageGoal}
+                              </p>
+                            </div>
+                          )
+                        }
+                      }
+
                       const currentSecId = mod.sectionId || 'general'
                       if (currentSecId !== lastRenderedSectionId) {
                         lastRenderedSectionId = currentSecId
                         const secMeta = courseSections.find((s) => s.id === currentSecId)
                         if (secMeta) {
+                          const secDone = secMeta.doneCount === secMeta.lessonCount && secMeta.lessonCount > 0
                           renderedElements.push(
                             <div
                               key={`section-header-${currentSecId}`}
-                              className="pt-4 pb-2 d-flex flex-wrap align-items-end justify-content-between gap-3"
+                              className="pt-3 pb-2 d-flex flex-wrap align-items-end justify-content-between gap-3"
                               style={{ borderBottom: '2px solid var(--bs-primary)' }}
                             >
                               <div className="d-flex align-items-end gap-3" style={{ minWidth: 0 }}>
-                                <span className="sk-editorial-index flex-shrink-0" style={{ fontSize: '2rem' }}>
+                                <span className="sk-editorial-index flex-shrink-0" style={{ fontSize: '1.85rem' }}>
                                   {secMeta.order}
                                 </span>
                                 <div style={{ minWidth: 0 }}>
                                   <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--bs-link-color)' }}>
                                     {language === 'en' ? `Module ${secMeta.order}` : `Gawo ${secMeta.order}`} · {secMeta.moduleCount} {ui.modulesLabel}
                                   </span>
-                                  <h3 className="mb-0" style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
+                                  <h4 className="mb-0" style={{ fontSize: '1.12rem', fontWeight: 800, color: 'var(--bs-body-color)' }}>
                                     {secMeta.title}
-                                  </h3>
+                                  </h4>
                                   {secMeta.desc && (
-                                    <p className="mb-0 mt-1" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)' }}>
+                                    <p className="mb-0 mt-1" style={{ fontSize: '0.85rem', color: 'var(--bs-secondary-color)' }}>
                                       {secMeta.desc}
                                     </p>
                                   )}
@@ -725,7 +1026,7 @@ function CoursePage() {
                                 style={{
                                   fontSize: '0.78rem',
                                   fontWeight: 700,
-                                  color: secMeta.doneCount === secMeta.lessonCount && secMeta.lessonCount > 0 ? 'var(--brand-accent)' : 'var(--bs-secondary-color)'
+                                  color: secDone ? 'var(--color-success)' : 'var(--bs-secondary-color)'
                                 }}
                               >
                                 {secMeta.doneCount}/{secMeta.lessonCount} {ui.lessonsLabel}
@@ -736,6 +1037,7 @@ function CoursePage() {
                       }
 
                       const modDoneCount = modLessons.filter((l) => completedList.includes(l.slug)).length
+                      const modIsComplete = modDoneCount === modLessons.length && modLessons.length > 0
                       const isOpen = Boolean(normalizedQuery || statusFilter !== 'all' || isModuleExpanded(mod.id))
 
                       renderedElements.push(
@@ -766,11 +1068,12 @@ function CoursePage() {
                               >
                                 <span>{ui.moduleLabel} {origIndex + 1} · {mod.tier.toUpperCase()}</span>
                                 <span style={{ color: isOpen ? 'rgba(255,255,255,0.65)' : 'var(--bs-secondary-color)' }}>·</span>
-                                <span style={{ color: isOpen ? '#FFFFFF' : modDoneCount === modLessons.length && modLessons.length > 0 ? 'var(--brand-accent)' : 'var(--bs-secondary-color)' }}>
+                                <span style={{ color: isOpen ? '#FFFFFF' : modIsComplete ? 'var(--color-success)' : 'var(--bs-secondary-color)' }}>
+                                  {modIsComplete && <i className="bi bi-check-circle-fill me-1" aria-hidden="true"></i>}
                                   {modDoneCount}/{modLessons.length} {ui.lessonsLabel}
                                 </span>
                               </div>
-                              <h3 className="mb-0" style={{ fontSize: '1.08rem', fontWeight: 800 }}>
+                              <h5 className="mb-0" style={{ fontSize: '1.06rem', fontWeight: 800 }}>
                                 <Link
                                   to={`/learn/${course.slug}/module/${mod.id}`}
                                   className="text-decoration-none"
@@ -778,7 +1081,7 @@ function CoursePage() {
                                 >
                                   {mod.title}
                                 </Link>
-                              </h3>
+                              </h5>
                               {mod.summary && isOpen && (
                                 <div className="mb-0 mt-1 sk-cobalt-woven-muted" style={{ fontSize: '0.84rem', maxWidth: '68ch' }}>
                                   <FormattedText text={mod.summary} inline />
@@ -822,7 +1125,7 @@ function CoursePage() {
                                       <i
                                         className={`bi ${isDone ? 'bi-check-circle-fill' : 'bi-circle'} flex-shrink-0`}
                                         style={{
-                                          color: isDone ? 'var(--bs-link-color)' : 'var(--bs-secondary-color)',
+                                          color: isDone ? 'var(--color-success)' : 'var(--bs-secondary-color)',
                                           fontSize: '1.12rem'
                                         }}
                                       ></i>

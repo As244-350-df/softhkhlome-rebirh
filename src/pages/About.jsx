@@ -100,7 +100,7 @@ function About() {
                   custom={0}
                 >
                   <span className="section-kicker">About Softkhlome</span>
-                  <h1 className="section-title mb-3" style={{ fontSize: 'clamp(2.25rem, 3.8vw, 3.3rem)' }}>
+                  <h1 className="section-title mb-3">
                     Pioneering Modern Web Engineering in Malawi
                   </h1>
                 </motion.div>

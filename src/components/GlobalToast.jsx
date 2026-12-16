@@ -122,7 +122,7 @@ export function ToastProvider({ children }) {
                       <h6
                         style={{
                           margin: 0,
-                          fontFamily: 'Poppins, system-ui, sans-serif',
+                          fontFamily: 'var(--font-sans)',
                           fontWeight: 700,
                           fontSize: '0.94rem',
                           color: 'var(--text-main)'

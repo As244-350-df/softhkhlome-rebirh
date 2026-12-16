@@ -120,18 +120,18 @@ function Introduction() {
                 >
                   <motion.div
                     variants={itemVariants}
-                    className="d-flex align-items-center justify-content-center justify-content-lg-start gap-3 mb-3 flex-wrap"
+                    className="d-flex align-items-center justify-content-center justify-content-lg-start gap-2 mb-3 flex-wrap"
                   >
-                    <p className="hero-kicker d-inline-flex align-items-center flex-wrap gap-2 mb-0">
-                      <i className="bi bi-compass d-none" style={{ color: '#7DD3FC' }} aria-hidden="true"></i>
-                      <span className='d-none'>Lilongwe, Malawi</span>
+                    <p className="hero-kicker d-inline-flex align-items-center gap-2 mb-0">
+                      <i className="bi bi-compass" style={{ color: '#7DD3FC' }} aria-hidden="true"></i>
+                      <span>Lilongwe, Malawi</span>
                     </p>
                   </motion.div>
 
                   <motion.h1
                     variants={itemVariants}
                     className="mb-4 text-white mx-auto mx-lg-0"
-                    style={{ maxWidth: '16ch' }}
+                    style={{ maxWidth: '19ch' }}
                   >
                     Custom Web Development &amp; Design in{' '}
                     <span className="color-accent">Malawi</span>.

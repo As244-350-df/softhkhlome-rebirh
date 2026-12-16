@@ -101,9 +101,9 @@ function CertificateModal({ course, onClose }) {
           <div
             className="my-2"
             style={{
-              fontFamily: 'Poppins, sans-serif',
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(1.4rem, 3vw, 2rem)',
-              fontWeight: 800,
+              fontWeight: 700,
               color: 'var(--color-primary)'
             }}
           >

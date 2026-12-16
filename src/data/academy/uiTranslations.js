@@ -116,7 +116,16 @@ export const ACADEMY_UI = {
     whatIsItLabel: 'Kodi Ichi Ndi Chiyani M’mawu Osavuta?',
     analogyLabel: 'Chitsanzo cha M’moyo Wamasiku Onse',
     howItWorksLabel: 'Momwe Zimagwirira Ntchito Sitepe ndi Sitepe',
-    visualFigureLabel: 'Chithunzi & Ndondomeko (Visual Flow Diagram)'
+    visualFigureLabel: 'Chithunzi & Ndondomeko (Visual Flow Diagram)',
+    roadmapKicker: 'Ndondomeko Yophunzirira Kuyambira Pachiyambi Mpaka Ukadaulo',
+    roadmapHeading: 'Magawo 4 Omveka Bwino: Zoyenera Kuphunzira 1, 2, 3 & 4',
+    roadmapSubtitle: 'Musaphunzire zinthu mosokonezeka. Tsatirani dongosolo la magawo 4 awa kuchokera pa maziko oyamba mpaka ukadaulo.',
+    viewRoadmapBtn: 'Onani Ndondomeko ya Magawo 4',
+    allStagesLabel: 'Magawo Onse 4',
+    spotlightNewKicker: 'SITEPE YANU YOYAMBA · MPHINDI 12',
+    spotlightContinueKicker: 'PITILIZANI NDONDOMEKO YANU',
+    startStageBtn: 'Yambani Gawoli',
+    filterByStageBtn: 'Onani Maphunziro a Gawoli'
   },
   en: {
     brandAcademy: 'Softkhlome Academy',
@@ -235,7 +244,16 @@ export const ACADEMY_UI = {
     whatIsItLabel: 'What Is This in Plain Words?',
     analogyLabel: 'Real-Life Analogy',
     howItWorksLabel: 'How It Works Step by Step',
-    visualFigureLabel: 'Interactive Visual Figure & Flow Diagram'
+    visualFigureLabel: 'Interactive Visual Figure & Flow Diagram',
+    roadmapKicker: 'Structured Zero-to-Expert Learning Strategy',
+    roadmapHeading: 'Your 4-Stage Learning Roadmap: What to Learn 1st, 2nd, 3rd & 4th',
+    roadmapSubtitle: 'Never guess what comes next. Each stage builds directly on the skills mastered before it—from zero prior knowledge to production mastery.',
+    viewRoadmapBtn: 'View 4-Stage Roadmap',
+    allStagesLabel: 'All 4 Stages',
+    spotlightNewKicker: 'START HERE · YOUR FIRST 12 MINUTES',
+    spotlightContinueKicker: 'NEXT IN YOUR ROADMAP',
+    startStageBtn: 'Start This Stage',
+    filterByStageBtn: 'Focus This Stage'
   }
 }
 

@@ -39,11 +39,11 @@ svg {
 }
 
 .navbar-brand {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-display);
   color: var(--bs-body-color) !important;
   font-weight: 700;
   font-size: 1.32rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -75,7 +75,7 @@ svg {
   border: 1px solid var(--bs-border-color);
   background-color: var(--bs-secondary-bg);
   color: var(--bs-body-color);
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -105,7 +105,7 @@ body.dark .btn-theme-toggle:hover {
 }
 
 .navbar-nav .nav-link {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--bs-secondary-color) !important;
   font-size: 0.9rem;
   font-weight: 500;
@@ -205,20 +205,24 @@ body.dark .btn-theme-toggle:hover {
 }
 
 .hero h1 {
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.6vw, 3.45rem);
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   text-wrap: balance;
 }
 
+.hero h1 .color-accent {
+  color: #7DD3FC;
+}
+
 .hero .lead {
   color: rgba(255, 255, 255, 0.88);
-  font-size: clamp(1.05rem, 1.35vw, 1.24rem);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
   line-height: 1.65;
-  max-width: 58ch;
+  max-width: 56ch;
   margin-left: auto;
   margin-right: auto;
   text-wrap: balance;
@@ -226,7 +230,7 @@ body.dark .btn-theme-toggle:hover {
 
 .hero-kicker {
   color: rgba(255, 255, 255, 0.92);
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -243,11 +247,12 @@ body.dark .btn-theme-toggle:hover {
 }
 
 .highlight-white {
-  color: #FFFFFF;
+  color: #7DD3FC;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.6);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+  text-decoration-color: rgba(125, 211, 252, 0.65);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  text-decoration-skip-ink: auto;
 }
 
 /* ========================================================
@@ -298,7 +303,16 @@ body.dark .sk-page-hero {
 .sk-page-hero .section-title,
 .sk-page-hero h1,
 .sk-page-hero h2 {
+  font-family: var(--font-display);
   color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.13 !important;
+}
+
+.sk-page-hero h1,
+.sk-page-hero h1.section-title {
+  font-size: clamp(2.05rem, 3.3vw, 3.2rem) !important;
 }
 
 .sk-page-hero .section-kicker,
@@ -386,6 +400,18 @@ body.dark .sk-page-hero {
   overflow: hidden;
 }
 
+[data-bs-theme="dark"] .sk-cobalt-band,
+body.dark .sk-cobalt-band {
+  background-color: #002387;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(77, 130, 255, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(6, 9, 19, 0.6) 0%, transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23060913' fill-opacity='0.34'%3E%3Crect x='4' y='4' width='3' height='16'/%3E%3Crect x='10' y='4' width='3' height='16'/%3E%3Crect x='16' y='4' width='3' height='16'/%3E%3Crect x='28' y='4' width='16' height='3'/%3E%3Crect x='28' y='10' width='16' height='3'/%3E%3Crect x='28' y='16' width='16' height='3'/%3E%3Crect x='4' y='28' width='16' height='3'/%3E%3Crect x='4' y='34' width='16' height='3'/%3E%3Crect x='4' y='40' width='16' height='3'/%3E%3Crect x='28' y='28' width='3' height='16'/%3E%3Crect x='34' y='28' width='3' height='16'/%3E%3Crect x='40' y='28' width='3' height='16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(150deg, #0039C7 0%, #00207A 54%, #07133B 100%);
+  border-top: 1px solid rgba(77, 130, 255, 0.22);
+  border-bottom: 1px solid rgba(77, 130, 255, 0.22);
+}
+
 .sk-cobalt-band .section-kicker {
   color: rgba(255, 255, 255, 0.92) !important;
 }
@@ -458,9 +484,9 @@ body.dark .sk-cobalt-band .card {
    Section Headers & Floating Points Strip
    ======================================================== */
 .display-5, .display-4 {
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--bs-body-color);
 }
 
@@ -497,7 +523,7 @@ body.dark .sk-cobalt-band .card {
 
 .footer h6, .footer h5, .footer strong {
   color: #FFFFFF !important;
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.015em;
 }
 
@@ -654,10 +680,10 @@ body.dark .sk-cobalt-band .card {
 }
 
 .sk-loader-brand {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--bs-body-color);
   margin: 0;
@@ -686,7 +712,7 @@ body.dark .sk-cobalt-band .card {
 }
 
 .sk-loader-caption {
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--bs-secondary-color);
@@ -733,26 +759,30 @@ body.dark .sk-cobalt-band .card {
     scroll-snap-type: y proximity;
   }
 
-  body.scroll-transitions-enabled .navbar-intro,
   body.scroll-transitions-enabled main > section,
   body.scroll-transitions-enabled main > div.scroll-section {
-    transform: perspective(1200px) translateY(3vh) scale(0.92) rotateX(4deg);
+    transform: perspective(1200px) translateY(2.5vh) scale(0.96);
     transform-origin: center center;
-    clip-path: inset(7% 3% round 40px);
-    filter: blur(7px) saturate(0.82);
+    clip-path: inset(3% 1.5% round 28px);
     transition:
-      transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
-      clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1),
-      filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform, clip-path, filter;
+      transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
+      clip-path 750ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, clip-path;
+  }
+
+  /* Keep primary hero section razor-sharp at all times */
+  body.scroll-transitions-enabled .navbar-intro,
+  body.scroll-transitions-enabled main > .sk-page-hero:first-child {
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
   }
 
   body.scroll-transitions-enabled .navbar-intro.is-visible,
   body.scroll-transitions-enabled main > section.is-visible,
   body.scroll-transitions-enabled main > div.scroll-section.is-visible {
-    transform: perspective(1200px) translateY(0) scale(1) rotateX(0);
+    transform: perspective(1200px) translateY(0) scale(1);
     clip-path: inset(0 round 0);
-    filter: blur(0) saturate(1);
   }
 }
 

@@ -331,7 +331,7 @@ function ModulePage() {
                                   fontWeight: 700,
                                   letterSpacing: '0.06em',
                                   textTransform: 'uppercase',
-                                  color: isDone ? 'var(--brand-accent)' : 'var(--bs-link-color)'
+                                  color: isDone ? 'var(--color-success)' : 'var(--bs-link-color)'
                                 }}
                               >
                                 {isDone ? '✓ Completed · ' : ''}

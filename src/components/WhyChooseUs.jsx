@@ -211,7 +211,7 @@ function WhyChooseUs() {
                         <span
                           className="sk-token-circle"
                           style={{
-                            border: isActive ? '2.5px solid var(--brand-accent)' : '2px solid transparent',
+                            border: isActive ? '2.5px solid var(--brand-accent)' : '1.5px solid rgba(77, 130, 255, 0.35)',
                             backgroundColor: toneColors.bg,
                             color: toneColors.fg,
                             boxShadow: isActive ? '0 0 0 4px rgba(var(--brand-accent-rgb), 0.22)' : 'none'

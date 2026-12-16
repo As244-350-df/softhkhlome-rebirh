@@ -634,7 +634,7 @@ export function injectSsrIntoTemplate(template, { appHtml, seo, fallbackNotice =
     : ''
 
   const bodyMarkup = fallbackNotice
-    ? `<div data-ssr-fallback="true" style="max-width:760px;margin:3rem auto;padding:2rem;font-family:Poppins,sans-serif;line-height:1.6"><h1>${escapeHtml(seo.heading)}</h1><p>${escapeHtml(seo.summary)}</p><p><a href="/">Home</a> · <a href="/learn">Softkhlome Academy</a> · <a href="/about">About</a> · <a href="/developer">Developer</a></p></div>`
+    ? `<div data-ssr-fallback="true" style="max-width:760px;margin:3rem auto;padding:2rem;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6"><h1>${escapeHtml(seo.heading)}</h1><p>${escapeHtml(seo.summary)}</p><p><a href="/">Home</a> · <a href="/learn">Softkhlome Academy</a> · <a href="/about">About</a> · <a href="/developer">Developer</a></p></div>`
     : appHtml
 
   let html = template

@@ -8,7 +8,7 @@ import AcademyNavigator from '../../components/academy/AcademyNavigator'
 import CourseCard from '../../components/academy/CourseCard'
 import LanguageSwitch from '../../components/academy/LanguageSwitch'
 import { SplitDiscMatrix } from '../../components/GeometricMotif'
-import { HeroTechSculpture } from '../../components/TechArtShowcase'
+import AcademyHeroArtwork from '../../components/academy/AcademyHeroArtwork'
 import { useAcademy } from '../../context/academyContext'
 import {
   ALL_COURSES,
@@ -161,7 +161,6 @@ function LearnHome() {
                   <motion.h1
                     variants={heroItemVariants}
                     className="section-title mb-3"
-                    style={{ fontSize: 'clamp(2.2rem, 4.1vw, 3.35rem)', lineHeight: 1.1 }}
                   >
                     {ui.heroTitlePrefix}{' '}
                     <span className="highlight-white">{ui.heroTitleAccent}</span>
@@ -201,7 +200,7 @@ function LearnHome() {
               </div>
 
               <div className="col-lg-5">
-                <HeroTechSculpture />
+                <AcademyHeroArtwork />
               </div>
             </div>
           </div>

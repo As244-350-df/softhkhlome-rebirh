@@ -4,7 +4,7 @@ import { DATABASE_MASTERY } from './masteryDatabases.js'
 import { CS_MASTERY } from './masteryCS.js'
 import { LITERACY_MASTERY } from './masteryLiteracy.js'
 import { expandCourseModulesToMinimum } from './curriculumExpander60.js'
-import { organizeCourseIntoChapters, buildLogicalModuleGroups } from './courseChapterEngine.js'
+import { organizeCourseIntoChapters, buildLogicalModuleGroups, buildCourseLearningStages } from './courseChapterEngine.js'
 import { FOUNDATIONAL_EN_PATCHES } from './foundationalEnglishPatches.js'
 import { buildBeginnerGuideAndDiagram, buildEducationalBlocks } from './beginnerExplainerEngine.js'
 import { TOPICS_60_PROGRAMMING } from './topics60Programming.js'
@@ -186,9 +186,10 @@ export function enrichAllCourses(rawCourses) {
       en: mastery.en || null
     }
 
-    // Group units into logical beginner-to-senior Modules (e.g. Module 1: Introduction to Python, Module 2: Data Types)
+    // Group units into logical beginner-to-senior Modules & 4-Stage Roadmap
     const chapterOrganizedModules = organizeCourseIntoChapters(courseWithEn, expandedModules)
     const logicalModules = buildLogicalModuleGroups(courseWithEn, chapterOrganizedModules)
+    const learningStages = buildCourseLearningStages(courseWithEn, chapterOrganizedModules)
     const expandedAddedCount = Math.max(0, chapterOrganizedModules.length - normalizedModules.length)
 
     const addedHours = addedLessonCount * 2 + Math.round(expandedAddedCount * 0.4)
@@ -199,6 +200,7 @@ export function enrichAllCourses(rawCourses) {
       estimatedHours: course.estimatedHours + addedHours,
       modules: chapterOrganizedModules,
       logicalModules,
+      learningStages,
       expertPillars
     }
   })

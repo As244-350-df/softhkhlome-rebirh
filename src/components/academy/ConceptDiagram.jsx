@@ -366,7 +366,7 @@ function ControlFlowDiagram({ isEn }) {
               {isEn ? 'CONDITION CHECK' : 'FUNSO LOYEREKEZA'}
             </div>
             <code style={{ fontSize: '0.96rem', fontWeight: 800 }}>score ({score}) &gt;= 50 ?</code>
-            <div className="mt-1 tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: passed ? 'var(--color-primary)' : 'var(--color-accent)' }}>
+            <div className="mt-1 tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: passed ? 'var(--color-success)' : 'var(--brand-accent)' }}>
               {passed ? (isEn ? 'YES -> True' : 'INDE -> True') : (isEn ? 'NO -> False' : 'AYI -> False')}
             </div>
           </div>
@@ -445,8 +445,8 @@ function LoopStepperDiagram({ isEn }) {
                 className="p-2 px-3 rounded-3 text-center"
                 style={{
                   backgroundColor: active ? '#004CF6' : 'var(--bs-secondary-bg)',
-                  color: active ? '#FFFFFF' : done ? 'var(--color-primary)' : 'var(--text-muted)',
-                  border: active ? '1px solid #0039B8' : done ? '1px solid var(--border-accent)' : '1px solid var(--bs-border-color)'
+                  color: active ? '#FFFFFF' : done ? 'var(--color-success)' : 'var(--text-muted)',
+                  border: active ? '1px solid #0039B8' : done ? '1px solid rgba(var(--color-success-rgb), 0.45)' : '1px solid var(--bs-border-color)'
                 }}
               >
                 <div className="tabular-nums" style={{ fontSize: '0.72rem', opacity: 0.8 }}>

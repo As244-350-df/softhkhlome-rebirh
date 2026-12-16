@@ -140,7 +140,7 @@ export function SpecimenGrid2x2({ items = [] }) {
             <span
               className="tabular-nums"
               style={{
-                fontFamily: "'Poppins', system-ui, sans-serif",
+                fontFamily: 'var(--font-display)',
                 fontWeight: 700,
                 fontSize: '1.25rem',
                 lineHeight: 1.15,
