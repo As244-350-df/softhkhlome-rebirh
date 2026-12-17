@@ -25,7 +25,7 @@ function LanguageSwitch({ compact = false }) {
           type="button"
           onClick={() => setLanguage('ny')}
           aria-pressed={language === 'ny'}
-          className={`segmented-tab ${language === 'ny' ? 'active' : ''}`}
+          className={`segmented-tab ${language === 'ny' ? 'active' : ''}`.trim()}
           style={{
             padding: compact ? '0.32rem 0.65rem' : '0.4rem 0.85rem',
             fontSize: compact ? '0.78rem' : '0.82rem'
@@ -37,7 +37,7 @@ function LanguageSwitch({ compact = false }) {
           type="button"
           onClick={() => setLanguage('en')}
           aria-pressed={language === 'en'}
-          className={`segmented-tab ${language === 'en' ? 'active' : ''}`}
+          className={`segmented-tab ${language === 'en' ? 'active' : ''}`.trim()}
           style={{
             padding: compact ? '0.32rem 0.65rem' : '0.4rem 0.85rem',
             fontSize: compact ? '0.78rem' : '0.82rem'

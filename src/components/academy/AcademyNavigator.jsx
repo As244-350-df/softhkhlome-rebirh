@@ -122,7 +122,7 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
           >
             <Link
               to="/learn"
-              className={`sk-track-link ${!activeCategorySlug && !activeCourseSlug ? 'active' : ''}`}
+              className={`sk-track-link ${!activeCategorySlug && !activeCourseSlug ? 'active' : ''}`.trim()}
             >
               <i className="bi bi-grid-3x3-gap" aria-hidden="true"></i>
               <span>{ui.allTracksLabel}</span>
@@ -136,7 +136,7 @@ function AcademyNavigator({ activeCategorySlug = '', activeCourseSlug = '' }) {
                 <Link
                   key={cat.slug}
                   to={cat.route}
-                  className={`sk-track-link ${isActive ? 'active' : ''}`}
+                  className={`sk-track-link ${isActive ? 'active' : ''}`.trim()}
                   title={cat.displayTitle || cat.title}
                 >
                   <i className={`bi ${cat.icon}`} aria-hidden="true"></i>

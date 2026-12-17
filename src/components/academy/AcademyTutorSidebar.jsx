@@ -526,7 +526,7 @@ function AcademyTutorSidebar() {
         id="sk-academy-tutor-drawer"
         aria-label={isEn ? 'Softkhlome Academy AI Study Tutor' : 'Mphunzitsi wa AI wa Softkhlome Academy'}
         aria-hidden={!tutorOpen}
-        className={`sk-tutor-drawer ${tutorOpen ? 'is-open' : ''}`}
+        className={`sk-tutor-drawer ${tutorOpen ? 'is-open' : ''}`.trim()}
       >
         {/* Woven Cobalt Drawer Header */}
         <div className="sk-cobalt-woven px-3 py-3 flex-shrink-0">

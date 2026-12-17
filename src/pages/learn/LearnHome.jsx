@@ -701,7 +701,7 @@ function LearnHome() {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory('all')}
-                  className={`segmented-tab ${selectedCategory === 'all' ? 'active' : ''}`}
+                  className={`segmented-tab ${selectedCategory === 'all' ? 'active' : ''}`.trim()}
                 >
                   {ui.allCoursesTab} ({ALL_COURSES.length})
                 </button>
@@ -710,7 +710,7 @@ function LearnHome() {
                     key={cat.slug}
                     type="button"
                     onClick={() => setSelectedCategory(cat.slug)}
-                    className={`segmented-tab ${selectedCategory === cat.slug ? 'active' : ''}`}
+                    className={`segmented-tab ${selectedCategory === cat.slug ? 'active' : ''}`.trim()}
                   >
                     {cat.title.split(' ')[0]}
                   </button>
@@ -721,7 +721,7 @@ function LearnHome() {
                 <button
                   type="button"
                   onClick={() => setSelectedDifficulty('all')}
-                  className={`segmented-tab ${selectedDifficulty === 'all' ? 'active' : ''}`}
+                  className={`segmented-tab ${selectedDifficulty === 'all' ? 'active' : ''}`.trim()}
                 >
                   {ui.allLevelsTab}
                 </button>
@@ -730,7 +730,7 @@ function LearnHome() {
                     key={tier.id}
                     type="button"
                     onClick={() => setSelectedDifficulty(tier.id)}
-                    className={`segmented-tab ${selectedDifficulty === tier.id ? 'active' : ''}`}
+                    className={`segmented-tab ${selectedDifficulty === tier.id ? 'active' : ''}`.trim()}
                   >
                     {tier.id}
                   </button>

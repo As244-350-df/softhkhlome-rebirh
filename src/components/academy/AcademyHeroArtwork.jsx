@@ -69,6 +69,8 @@ function AcademyHeroArtwork() {
             className="w-100 h-100"
             style={{
               maxHeight: '440px',
+              scale: 3,
+              transform: 'rotate(-19deg)',
               objectFit: 'contain',
               mixBlendMode: 'screen',
               WebkitMaskImage:
