@@ -3,7 +3,14 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
-import { buildSitemapXml } from './src/seo/routeMeta.js'
+import { buildSitemapXml, DEFAULT_BASE_URL } from './src/seo/routeMeta.js'
+
+function resolveProductionSitemapBaseUrl() {
+  const candidate = String(process.env.SITE_URL || process.env.APP_URL || '').trim()
+  if (!candidate) return DEFAULT_BASE_URL
+  if (/run\.app|localhost|127\.0\.0\.1|web\.app/i.test(candidate)) return DEFAULT_BASE_URL
+  return candidate.replace(/\/+$/, '')
+}
 
 function sitemapGeneratorPlugin() {
   let isSsrBuild = false
@@ -20,7 +27,7 @@ function sitemapGeneratorPlugin() {
       const outDir = path.resolve(process.cwd(), resolvedOutDir)
       if (!fs.existsSync(outDir)) return
 
-      const sitemap = buildSitemapXml(process.env.APP_URL)
+      const sitemap = buildSitemapXml(resolveProductionSitemapBaseUrl())
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap, 'utf8')
       fs.writeFileSync(path.join(process.cwd(), 'public', 'sitemap.xml'), sitemap, 'utf8')
     }

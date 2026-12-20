@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import Contact from "../components/Contact"
 import Services from '../components/Services.jsx'
 import ProfileProjects from '../components/ProfileProjects.jsx'
+import AboutPartnersSection from '../components/partners/AboutPartnersSection.jsx'
 import webDevImg from "../assets/Web Development.png"
 import FounderImg from "../assets/Polish_20250527_105337925.png"
 import { ALL_COURSES } from '../data/academy'
@@ -337,6 +338,8 @@ function About() {
             </div>
           </div>
         </section>
+
+        <AboutPartnersSection />
 
         <section className="py-5 sk-cobalt-surface-band">
           <ProfileProjects />

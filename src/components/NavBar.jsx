@@ -145,6 +145,11 @@ function NavBar() {
               </a>
             </li>
             <li className="nav-item">
+              <NavLink to="/partners" className="nav-link" onClick={closeMobileMenu}>
+                Partners
+              </NavLink>
+            </li>
+            <li className="nav-item">
               <NavLink to="/about" className="nav-link" onClick={closeMobileMenu}>
                 About
               </NavLink>

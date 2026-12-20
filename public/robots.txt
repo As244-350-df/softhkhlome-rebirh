@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /go/
+Disallow: /api/
 
 Sitemap: https://softkhlome.vercel.app/sitemap.xml

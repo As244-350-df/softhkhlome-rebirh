@@ -11,6 +11,7 @@ import FaqSection from '../components/FaqSection'
 import Footer from '../components/Footer'
 import ProjStackTest from '../components/ProjStackTest'
 import Points from '../components/Points.jsx'
+import HomePartnersSection from '../components/partners/HomePartnersSection.jsx'
 import CookieConsent from '../components/CookieConsent.jsx'
 import { malawiWebFaqs } from '../data/faqData'
 
@@ -98,6 +99,7 @@ function Home() {
         <WhyChooseUs />
         <AcademyShowcase />
         <ProjStackTest />
+        <HomePartnersSection />
         <AboutUs />
         <FaqSection />
         <Contact />

@@ -6,10 +6,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import express from 'express'
 import compression from 'compression'
 import { registerAcademyTutorRoutes } from './server/academyTutorRoute.js'
+import { registerPartnerRoutes } from './server/partnerRedirectRoute.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const isProduction = process.env.NODE_ENV === 'production'
-const port = Number(process.env.PORT) || 4000
+const port = isProduction ? Number(process.env.PORT) || 3000 : 3000
 const host = process.env.HOST || '0.0.0.0'
 
 const STATIC_EXT_RE =
@@ -30,6 +31,7 @@ async function createSsrServer({ startServer = true } = {}) {
   })
 
   registerAcademyTutorRoutes(app)
+  registerPartnerRoutes(app)
 
   let vite = null
   let prodTemplate = ''
@@ -99,7 +101,14 @@ async function createSsrServer({ startServer = true } = {}) {
       const mod = isProduction
         ? prodEntry
         : await vite.ssrLoadModule('/src/entry-server.jsx')
-      const xml = mod.buildSitemapXml(process.env.APP_URL)
+      const canonicalSiteUrl = (() => {
+        const c = String(process.env.SITE_URL || process.env.APP_URL || '').trim()
+        if (!c || /run\.app|localhost|127\.0\.0\.1|web\.app/i.test(c)) {
+          return 'https://softkhlome.vercel.app'
+        }
+        return c.replace(/\/+$/, '')
+      })()
+      const xml = mod.buildSitemapXml(canonicalSiteUrl)
       res.setHeader('Content-Type', 'application/xml; charset=utf-8')
       res.setHeader('Cache-Control', 'public, max-age=3600')
       return res.status(200).send(xml)
@@ -139,7 +148,14 @@ async function createSsrServer({ startServer = true } = {}) {
         entry = prodEntry
       }
 
-      const result = entry.render(reqUrl, { baseUrl: process.env.APP_URL })
+      const canonicalBaseUrl = (() => {
+        const c = String(process.env.SITE_URL || process.env.APP_URL || '').trim()
+        if (!c || /run\.app|localhost|127\.0\.0\.1|web\.app/i.test(c)) {
+          return 'https://softkhlome.vercel.app'
+        }
+        return c.replace(/\/+$/, '')
+      })()
+      const result = entry.render(reqUrl, { baseUrl: canonicalBaseUrl })
 
       if (result.statusCode === 301 && result.redirectTo) {
         return res.redirect(301, result.redirectTo)
@@ -178,7 +194,7 @@ async function createSsrServer({ startServer = true } = {}) {
             'utf8'
           )
         const seo = entry?.resolveRouteSeo
-          ? entry.resolveRouteSeo(reqUrl, process.env.APP_URL)
+          ? entry.resolveRouteSeo(reqUrl, 'https://softkhlome.vercel.app')
           : {
               title: 'Softkhlome – Web Development Company in Lilongwe, Malawi',
               description:

@@ -617,13 +617,25 @@ function AcademyTutorSidebar() {
           {messages.length === 0 ? (
             <div className="d-flex flex-column gap-3 my-auto py-2">
               <div>
+                <div
+                  className="mb-1"
+                  style={{
+                    fontSize: '0.73rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    color: 'var(--bs-link-color)'
+                  }}
+                >
+                  {isEn ? 'Welcome to Softkhlome Academy' : 'Takulandirani ku Softkhlome Academy'}
+                </div>
                 <div style={{ fontWeight: 800, fontSize: '1.02rem', color: 'var(--bs-body-color)' }} className="mb-1">
                   {isEn ? 'Stuck on a concept or line of code?' : 'Mwakhoma pa phunziro kapena code?'}
                 </div>
                 <p className="mb-0" style={{ fontSize: '0.86rem', color: 'var(--bs-secondary-color)', lineHeight: 1.58 }}>
                   {isEn
-                    ? `Ask anything about "${activeTopicTitle}". I read your active lesson and live editor code so my answers stay focused on what you are studying.`
-                    : `Funsani chilichonse chokhudza "${activeTopicTitle}". Ndimawerenga phunziro lanu ndi code yomwe mukuyesa kuti ndiyankhe molondola.`}
+                    ? `Learn online from anywhere in the world. Ask anything about "${activeTopicTitle}" and I will explain it using your active lesson and live editor code.`
+                    : `Phunzirani pa intaneti kuchokera kulikonse padziko lapansi. Funsani chilichonse chokhudza "${activeTopicTitle}" kuti ndikufotokozereni molondola.`}
                 </p>
               </div>
 

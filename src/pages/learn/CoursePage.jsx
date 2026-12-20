@@ -499,7 +499,8 @@ function CoursePage() {
                   const isFocused = Number(stageFilter) === Number(stage.stageNumber)
                   const stageTitle = language === 'en' ? stage.titleEn : stage.titleNy
                   const stageBadge = language === 'en' ? stage.badgeEn : stage.badgeNy
-                  const stageGoal = language === 'en' ? stage.prereqEn : stage.prereqNy
+                  const stageGoal = language === 'en' ? stage.goalEn : stage.goalNy
+                  const stagePrereq = language === 'en' ? stage.prereqEn : stage.prereqNy
                   const stageTopics = language === 'en' ? stage.sampleTopicsEn : stage.sampleTopicsNy
 
                   const topBarColor = stage.isComplete
@@ -599,7 +600,8 @@ function CoursePage() {
                               {stageTopics.map((topic, tIdx) => (
                                 <li key={tIdx}>{topic}</li>
                               ))}
-                            </div>
+                            </ul>
+                          </div>
                         )}
                       </div>
 
@@ -960,7 +962,7 @@ function CoursePage() {
                         if (stageMeta) {
                           const stageTitle = language === 'en' ? stageMeta.titleEn : stageMeta.titleNy
                           const stageBadge = language === 'en' ? stageMeta.badgeEn : stageMeta.badgeNy
-                          const stageGoal = language === 'en' ? stageMeta.prereqEn : stageMeta.prereqNy
+                          const stageGoal = language === 'en' ? stageMeta.goalEn : stageMeta.goalNy
                           renderedElements.push(
                             <div
                               key={`stage-banner-${modStageNum}`}

@@ -5,6 +5,8 @@ import { MotionConfig } from 'framer-motion'
 import Home from './pages/Home'
 import About from './pages/About'
 import Profile from './pages/Profile'
+import Partners from './pages/Partners'
+import PartnerDetail from './pages/PartnerDetail'
 import Policy from './pages/Policy'
 import TermsMod from './components/TermsMod'
 import NavBar from './components/NavBar'
@@ -194,6 +196,8 @@ export function AppRoutes() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/partners" element={<Partners />} />
+          <Route path="/partners/:slug" element={<PartnerDetail />} />
           <Route path="/developer" element={<Profile />} />
           <Route path="/developers" element={<Navigate to="/developer" replace />} />
           <Route path="/profile" element={<Navigate to="/developer" replace />} />

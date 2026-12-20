@@ -841,7 +841,7 @@ console.log("Pivot Table Result:", pivotSummary);`,
   <ul><li>Microsoft Word &amp; Excel</li><li>Chichewa &amp; English Translation</li></ul>
 </div>`
         },
-        commonMistakes: ['Kugwiritsa ntchito Spacebar mobwerezabwereza kuyika mawu pakati pa tsamba
+        commonMistakes: ['Kugwiritsa ntchito Spacebar mobwerezabwereza kuyika mawu pakati pa tsamba m’malo mwa Alignment (Center).'],
         references: [{ label: 'Microsoft Support: Basic tasks in PowerPoint', url: 'https://support.microsoft.com/en-us/office/basic-tasks-for-creating-a-powerpoint-presentation-efbbc1cd-c5f1-4264-b48e-c8a7b0334e36', type: 'Research Reference' }]
       },
       {

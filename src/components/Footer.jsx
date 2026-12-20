@@ -110,6 +110,7 @@ function Footer() {
               <a href="/#projects" onClick={(e) => handleSectionLink(e, 'projects')}>
                 Projects
               </a>
+              <Link to="/partners">Partners</Link>
               <Link to="/about">About Us</Link>
               <Link to="/developer">Founder</Link>
               <a href="/#contact" onClick={(e) => handleSectionLink(e, 'contact')}>

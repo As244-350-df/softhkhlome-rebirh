@@ -6,6 +6,11 @@ import {
   getModuleBySlug,
   getLessonBySlug
 } from '../data/academy/index.js'
+import {
+  getIndexablePartners,
+  getPartnerBySlug,
+  isValidHttpUrl
+} from '../data/partners.js'
 
 export const DEFAULT_BASE_URL = 'https://softkhlome.vercel.app'
 export const DEFAULT_IMAGE_PATH = '/logo(2).png'
@@ -21,9 +26,16 @@ export const LEGACY_REDIRECTS = {
 export function getBaseUrl(override) {
   const raw =
     override ||
-    (typeof globalThis !== 'undefined' && globalThis.process?.env?.APP_URL) ||
+    (typeof globalThis !== 'undefined' &&
+      (globalThis.process?.env?.SITE_URL || globalThis.process?.env?.APP_URL)) ||
     DEFAULT_BASE_URL
-  return String(raw).replace(/\/+$/, '') || DEFAULT_BASE_URL
+  const cleaned = String(raw).trim().replace(/\/+$/, '')
+  if (!cleaned) return DEFAULT_BASE_URL
+  // Never emit ephemeral dev preview or legacy Firebase web.app URLs as canonical.
+  if (!override && /run\.app|localhost|127\.0\.0\.1|web\.app/i.test(cleaned)) {
+    return DEFAULT_BASE_URL
+  }
+  return cleaned
 }
 
 export function escapeHtml(str) {
@@ -161,6 +173,170 @@ export function resolveRouteSeo(rawUrl, baseUrlOverride) {
           }
         ]
       }
+    }
+  }
+
+  if (pathname === '/partners') {
+    const title = 'Partners & Recommended Solutions – Softkhlome'
+    const description =
+      'Discover vetted business software, cloud hosting, and technology solutions recommended by Softkhlome to complement our web development, design, and training.'
+    const canonical = `${baseUrl}/partners`
+    const listedPartners = getIndexablePartners()
+    return {
+      statusCode: 200,
+      title,
+      description,
+      canonical,
+      ogType: 'website',
+      image: defaultImage,
+      imageAlt: 'Softkhlome Partners & Recommended Solutions',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+      heading: title,
+      summary: description,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            '@id': `${canonical}#webpage`,
+            url: canonical,
+            name: title,
+            description,
+            inLanguage: 'en-MW',
+            isPartOf: { '@id': `${baseUrl}/#website` },
+            about: { '@id': `${baseUrl}/#localbusiness` },
+            mainEntity: { '@id': `${canonical}#partner-list` }
+          },
+          {
+            '@type': 'ItemList',
+            '@id': `${canonical}#partner-list`,
+            name: 'Softkhlome Partners & Recommended Solutions',
+            numberOfItems: listedPartners.length,
+            itemListElement: listedPartners.map((p, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: p.name,
+              url: `${baseUrl}/partners/${p.slug}`,
+              description: p.shortDescription
+            }))
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Partners & Solutions', item: canonical }
+            ]
+          }
+        ]
+      }
+    }
+  }
+
+  if (pathname.startsWith('/partners/')) {
+    const slug = pathname.slice('/partners/'.length).split('/')[0]
+    const partner = getPartnerBySlug(slug, { includeUnpublished: false })
+    if (partner) {
+      const canonical = `${baseUrl}/partners/${partner.slug}`
+      const title = partner.seoTitle || `${partner.name} – Softkhlome Partner`
+      const description = truncateDescription(partner.seoDescription || partner.shortDescription)
+      const hasWebsite = isValidHttpUrl(partner.websiteUrl)
+      const ogImageUrl = partner.ogImage ? `${baseUrl}${partner.ogImage}` : defaultImage
+      const logoUrl =
+        partner.logoApproved && partner.logoLight ? `${baseUrl}${partner.logoLight}` : undefined
+      return {
+        statusCode: 200,
+        title,
+        description,
+        canonical,
+        ogType: 'website',
+        image: ogImageUrl,
+        imageAlt: partner.relationshipType
+          ? `${partner.name} – Softkhlome ${partner.relationshipType}`
+          : `${partner.name} – Softkhlome Partner`,
+        robots: partner.indexable
+          ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+          : 'noindex, follow',
+        heading: partner.name,
+        summary: description,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${canonical}#webpage`,
+              url: canonical,
+              name: title,
+              description,
+              inLanguage: 'en-MW',
+              isPartOf: { '@id': `${baseUrl}/#website` },
+              primaryImageOfPage: {
+                '@type': 'ImageObject',
+                url: ogImageUrl
+              },
+              about: {
+                '@type': 'Organization',
+                name: partner.name,
+                ...(hasWebsite ? { url: partner.websiteUrl, sameAs: [partner.websiteUrl] } : {}),
+                ...(logoUrl ? { logo: logoUrl } : {}),
+                description: partner.fullDescription || partner.shortDescription,
+                ...(partner.productsAndServices?.length
+                  ? {
+                      hasOfferCatalog: {
+                        '@type': 'OfferCatalog',
+                        name: `${partner.name} Solutions`,
+                        itemListElement: partner.productsAndServices.map((item) => ({
+                          '@type': 'Offer',
+                          itemOffered: {
+                            '@type': 'Service',
+                            name: item.title,
+                            description: item.description
+                          }
+                        }))
+                      }
+                    }
+                  : {})
+              }
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+                { '@type': 'ListItem', position: 2, name: 'Partners & Solutions', item: `${baseUrl}/partners` },
+                { '@type': 'ListItem', position: 3, name: partner.name, item: canonical }
+              ]
+            }
+          ]
+        }
+      }
+    }
+    return {
+      statusCode: 404,
+      title: 'Partner Not Found – Softkhlome',
+      description: 'The requested Softkhlome partner profile is unavailable or has not been published.',
+      canonical: `${baseUrl}${pathname}`,
+      ogType: 'website',
+      image: defaultImage,
+      imageAlt: 'Softkhlome – Partner Not Found',
+      robots: 'noindex, nofollow',
+      heading: 'Partner Profile Unavailable',
+      summary: 'This partner listing has not been published yet or may have moved.',
+      jsonLd: null
+    }
+  }
+
+  if (pathname.startsWith('/go/')) {
+    return {
+      statusCode: 404,
+      title: 'Referral Link – Softkhlome',
+      description: 'Outbound partner referral redirect.',
+      canonical: `${baseUrl}/partners`,
+      ogType: 'website',
+      image: defaultImage,
+      imageAlt: 'Softkhlome Partner Referral',
+      robots: 'noindex, nofollow, noarchive',
+      heading: 'Partner Referral',
+      summary: 'Referral redirect route.',
+      jsonLd: null
     }
   }
 
@@ -634,7 +810,7 @@ export function injectSsrIntoTemplate(template, { appHtml, seo, fallbackNotice =
     : ''
 
   const bodyMarkup = fallbackNotice
-    ? `<div data-ssr-fallback="true" style="max-width:760px;margin:3rem auto;padding:2rem;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6"><h1>${escapeHtml(seo.heading)}</h1><p>${escapeHtml(seo.summary)}</p><p><a href="/">Home</a> · <a href="/learn">Softkhlome Academy</a> · <a href="/about">About</a> · <a href="/developer">Developer</a></p></div>`
+    ? `<div data-ssr-fallback="true" style="max-width:760px;margin:3rem auto;padding:2rem;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6"><h1>${escapeHtml(seo.heading)}</h1><p>${escapeHtml(seo.summary)}</p><p><a href="/">Home</a> · <a href="/partners">Partners</a> · <a href="/learn">Softkhlome Academy</a> · <a href="/about">About</a> · <a href="/developer">Developer</a></p></div>`
     : appHtml
 
   let html = template
@@ -713,7 +889,7 @@ export function injectSsrIntoTemplate(template, { appHtml, seo, fallbackNotice =
     )
     .replace(
       /<noscript>[\s\S]*?<\/noscript>/i,
-      `<noscript><div style="max-width:960px;margin:1rem auto;padding:0.75rem 1.25rem;font-family:sans-serif;font-size:0.9rem;border-top:1px solid #e2e8f0"><strong>${escapeHtml(seo.heading)}</strong> — JavaScript is disabled; interactive code sandboxes, quizzes, and theme switching require JavaScript. <a href="/">Home</a> | <a href="/learn">Academy</a> | <a href="/about">About</a> | <a href="/developer">Developer</a></div></noscript>`
+      `<noscript><div style="max-width:960px;margin:1rem auto;padding:0.75rem 1.25rem;font-family:sans-serif;font-size:0.9rem;border-top:1px solid #e2e8f0"><strong>${escapeHtml(seo.heading)}</strong> — JavaScript is disabled; interactive code sandboxes, quizzes, and theme switching require JavaScript. <a href="/">Home</a> | <a href="/partners">Partners</a> | <a href="/learn">Academy</a> | <a href="/about">About</a> | <a href="/developer">Developer</a></div></noscript>`
     )
 
   const extraHeadChunk = [seo.extraHead ? `    ${seo.extraHead}` : '', schemaTag]
@@ -749,6 +925,10 @@ export function buildSitemapXml(baseUrlOverride, lastmod = '2026-12-08') {
 
   add('/', 'weekly', '1.0')
   add('/about', 'monthly', '0.9')
+  add('/partners', 'monthly', '0.88')
+  for (const partner of getIndexablePartners()) {
+    add(`/partners/${partner.slug}`, 'monthly', '0.82')
+  }
   add('/developer', 'monthly', '0.9')
   add('/policy', 'yearly', '0.6')
   add('/terms', 'yearly', '0.6')
