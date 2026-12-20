@@ -183,9 +183,9 @@ async function createSsrServer({ startServer = true } = {}) {
               title: 'Softkhlome – Web Development Company in Lilongwe, Malawi',
               description:
                 'Softkhlome web engineering studio and Chichewa programming academy in Lilongwe, Malawi.',
-              canonical: 'https://softkhlome.web.app/',
+              canonical: 'https://softkhlome.vercel.app/',
               ogType: 'website',
-              image: 'https://softkhlome.web.app/logo(2).png',
+              image: 'https://softkhlome.vercel.app/logo(2).png',
               imageAlt: 'Softkhlome Logo',
               robots: 'noindex, follow',
               heading: 'Softkhlome Studio & Academy',

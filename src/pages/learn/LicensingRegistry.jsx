@@ -54,7 +54,7 @@ function LicensingRegistry() {
           name="description"
           content="Complete copyright compliance, open-source documentation references, attribution notices, and original Chichewa authorship statement for Softkhlome Academy."
         />
-        <link rel="canonical" href="https://softkhlome.web.app/learn/licensing" />
+        <link rel="canonical" href="https://softkhlome.vercel.app/learn/licensing" />
       </Helmet>
 
       <NavBar />

@@ -313,7 +313,7 @@ for p in context["items"]:
     steps: ['Navigate ku `/learn/python`.', 'Verify heading ndi button readiness musanachite click.'],
     stepsEn: ['Navigate to target route.', 'Assert visible heading before user action.'],
     code: `steps = [
-    "page.goto('https://softkhlome.web.app/learn/python')",
+    "page.goto('https://softkhlome.vercel.app/learn/python')",
     "expect(page.get_by_role('heading')).to_be_visible()",
     "page.get_by_role('button', name='Run').click()"
 ]

@@ -65,13 +65,13 @@ const WEBTECH_HTTP_BROWSER_PATH = L({
   prerequisites: ['DNS, HTTPS & TLS Basics'],
   explanationSections: [{ heading: 'Critical Rendering Path & Same-Origin CORS Policy', headingEn: 'How Browsers Paint Pages & Enforce CORS', body: 'Browser ikukumana ndi `<script src="app.js">` yopanda `defer`, imasiya kumanga HTML DOM mpaka script itabwera ndi kuthamanga! Nthawi zonse ikani `defer` kapena `type="module"`. Komanso kumbukirani: CORS (`Access-Control-Allow-Origin`) ndi chitetezo cha **Browser**, osati curl kapena Postman!', bodyEn: 'Synchronous `<script>` tags halt HTML parsing, whereas `<script defer>` and `<script type="module">` download in parallel and run after parsing. CORS restricts cross-origin scripts in browsers using server response headers (`Access-Control-Allow-Origin`), not non-browser tools like `curl`.' }],
   terminology: [{ term: 'CORS Preflight', english: 'HTTP OPTIONS Check', chichewa: 'Pempho loyamba la `OPTIONS` lomwe browser imatumiza kufunsa API ngati yolola custom headers kapena `PUT`/`DELETE`.' }],
-  syntaxNotes: '<script type="module" src="/app.js"></script> | Access-Control-Allow-Origin: https://softkhlome.web.app',
+  syntaxNotes: '<script type="module" src="/app.js"></script> | Access-Control-Allow-Origin: https://softkhlome.vercel.app',
   syntaxNotesEn: 'Avoid render-blocking CSS/JS bundles and check `Network -> OPTIONS` in DevTools whenever CORS errors appear.',
   codeExample: `const sameOrigin = (a, b) => {
   const u1 = new URL(a), u2 = new URL(b);
   return u1.protocol === u2.protocol && u1.hostname === u2.hostname && u1.port === u2.port;
 };
-console.log("Same origin (same site):", sameOrigin("https://softkhlome.web.app/learn", "https://softkhlome.web.app/api"));
+console.log("Same origin (same site):", sameOrigin("https://softkhlome.vercel.app/learn", "https://softkhlome.vercel.app/api"));
 console.log("Cross origin (diff port):", sameOrigin("http://localhost:3000", "http://localhost:8080"));`,
   lineByLine: [{ line: 'u1.protocol === u2.protocol && u1.hostname === u2.hostname && u1.port === u2.port', meaning: 'Lamulo lenileni la Same-Origin Policy (Protocol + Host + Port zisinthika imodzi = Cross-Origin!).', meaningEn: 'Exact definition of Web Same-Origin Policy tuple `(scheme, host, port)`.' }],
   expectedOutput: 'Same origin (same site): true\nCross origin (diff port): false',
@@ -79,7 +79,7 @@ console.log("Cross origin (diff port):", sameOrigin("http://localhost:3000", "ht
   commonMistakes: ['Kuganiza kuti `cors()` imapangitsa API kukhala yotetezeka kwa hackers (hackers amagwiritsa ntchito `curl`/Python popanda CORS — chitetezo chenicheni ndi Auth + RBAC!).'],
   commonMistakesEn: ['Treating CORS as server-side API security—CORS only restricts web browsers, never `curl` or attacker scripts!'],
   troubleshooting: [{ symptom: 'Blocked by CORS policy even though server works in Postman', cause: 'Server missing `Access-Control-Allow-Origin` for the browser origin (or returned `*` with credentials).', fix: 'Return exact allowed origin plus `Access-Control-Allow-Credentials: true` on OPTIONS and API responses.' }],
-  exercises: [{ prompt: 'Yesani `sameOrigin("https://softkhlome.web.app", "http://softkhlome.web.app")` (`https` vs `http`).', solution: `console.log(sameOrigin("https://softkhlome.web.app", "http://softkhlome.web.app"));` }],
+  exercises: [{ prompt: 'Yesani `sameOrigin("https://softkhlome.vercel.app", "http://softkhlome.vercel.app")` (`https` vs `http`).', solution: `console.log(sameOrigin("https://softkhlome.vercel.app", "http://softkhlome.vercel.app"));` }],
   quiz: [{ question: 'Chomwe chimayambitsa "Cross-Origin" pakati pa `http://localhost:3000` ndi `http://localhost:5000` ndi chiyani?', options: ['Protocol yosiyana', 'Port yosiyana (`3000` vs `5000`)', 'Folder yosiyana'], correctIndex: 1, explanation: 'Any change in scheme, hostname, or port creates a distinct Origin.' }],
   assessment: { title: 'Browser Lifecycle Audit', prompt: 'Fotokozani ubwino wa `<script defer>` pa load speed.', passingCriteria: ['Downloads script without pausing HTML DOM construction'] },
   furtherReading: ['MDN Critical Rendering Path & CORS'],
@@ -440,21 +440,21 @@ const SEC_JWT_OAUTH_THREAT_MODELING = L({
   syntaxNotesEn: 'Enforce strict failed-login rate limits / exponential lockouts on `/api/login` and `/api/reset-password`.',
   codeExample: `function verifySessionClaims(claims, nowSec) {
   if (!claims || claims.alg === "none") return { ok: false, reason: "Insecure algorithm rejected" };
-  if (claims.expectedIssuer !== "softkhlome.web.app") return { ok: false, reason: "Untrusted issuer" };
+  if (claims.expectedIssuer !== "softkhlome.vercel.app") return { ok: false, reason: "Untrusted issuer" };
   if (typeof claims.exp !== "number" || claims.exp <= nowSec) return { ok: false, reason: "Token expired" };
   return { ok: true, sub: claims.sub };
 }
 
 const now = 1760000000;
-console.log("Valid Token  :", verifySessionClaims({ alg: "HS256", expectedIssuer: "softkhlome.web.app", sub: "u_42", exp: now + 600 }, now));
-console.log("Expired/None :", verifySessionClaims({ alg: "none", expectedIssuer: "softkhlome.web.app", sub: "u_42", exp: now + 600 }, now));`,
+console.log("Valid Token  :", verifySessionClaims({ alg: "HS256", expectedIssuer: "softkhlome.vercel.app", sub: "u_42", exp: now + 600 }, now));
+console.log("Expired/None :", verifySessionClaims({ alg: "none", expectedIssuer: "softkhlome.vercel.app", sub: "u_42", exp: now + 600 }, now));`,
   lineByLine: [{ line: 'claims.alg === "none"', meaning: 'Ikuteteza ku "alg: none" JWT forgery attack yakale yodziwika bwino.', meaningEn: 'Blocks signature-bypass attacks that attempt to switch token `alg` to `none`.' }],
   expectedOutput: 'Valid Token: {ok:true, sub:"u_42"} | Expired/None: {ok:false, reason:"Insecure algorithm rejected"}',
   practicalDemo: { scenarioTitle: 'Brute-Force Login Rate Limiter', scenarioTitleEn: 'Blocking Repeated Auth Failures', steps: ['Onani rate limiter ikuletsa kuyesa koipa kopitilira 3 pa IP/account.'], stepsEn: ['Lock out brute-force IP attempts cleanly past threshold.'], code: `const attempts = { "197.221.4.1": 4 };\nconst checkLogin = (ip) => (attempts[ip] || 0) >= 3 ? "429 Too Many Requests" : "Allowed";\nconsole.log("Attacker IP:", checkLogin("197.221.4.1"), "| Clean IP:", checkLogin("197.221.4.9"));` },
   commonMistakes: ['Kusunga long-lived admin JWT mu `localStorage` ndipo osakhala ndi CSP — XSS ikagwira imaba session yonse!'],
   commonMistakesEn: ['Storing unrevokable multi-week JWTs in `localStorage`, exposing sessions trivially if any XSS vector exists.'],
   troubleshooting: [{ symptom: 'Logged-out users still retain valid API access for 7 days', cause: 'Long-lived stateless JWT with zero server revocation check.', fix: 'Keep access JWT TTLs short (5–15 min) paired with revocable refresh tokens or server session lookup.' }],
-  exercises: [{ prompt: 'Yesani `verifySessionClaims` ndi token yomwe `exp: now - 10`.', solution: `console.log(verifySessionClaims({ alg: "HS256", expectedIssuer: "softkhlome.web.app", sub: "u_1", exp: now - 10 }, now));` }],
+  exercises: [{ prompt: 'Yesani `verifySessionClaims` ndi token yomwe `exp: now - 10`.', solution: `console.log(verifySessionClaims({ alg: "HS256", expectedIssuer: "softkhlome.vercel.app", sub: "u_1", exp: now - 10 }, now));` }],
   quiz: [{ question: 'Chifukwa chiyani kukana `alg: "none"` ndipo kutchula algorithm yeniyeni (`algorithms: ["HS256"]`) pa JWT verification kuli kofunika kwambiri?', options: ['Imaonjezera Base64 length', 'Imateteza kuti attacker asatumize forged token yopanda signature', 'Imapanga HTTP POST kukhala GET'], correctIndex: 1, explanation: 'Pinning accepted verification algorithms prevents attackers from bypassing signature checks.' }],
   assessment: { title: 'Auth Security Audit', prompt: 'Fotokozani zomwe HttpOnly Cookie imateteza poyerekeza ndi `localStorage`.', passingCriteria: ['Prevents client-side JavaScript (`document.cookie`) from reading sensitive session tokens'] },
   furtherReading: ['OWASP JWT & OAuth2 Cheat Sheets'],

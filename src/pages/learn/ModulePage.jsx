@@ -144,7 +144,7 @@ function ModulePage() {
   const firstPendingLesson =
     moduleLessons.find((l) => !completedInCourse.includes(l.slug)) || moduleLessons[0] || null
   const sources = getSourcesForCourse(rawCourse)
-  const canonicalUrl = `https://softkhlome.web.app/learn/${course.slug}/module/${rawModule.id}`
+  const canonicalUrl = `https://softkhlome.vercel.app/learn/${course.slug}/module/${rawModule.id}`
 
   return (
     <>
@@ -167,15 +167,15 @@ function ModulePage() {
                 description: stripFormatting(modSummary || course.description),
                 educationalLevel: rawModule.tier,
                 inLanguage: ['ny-MW', 'en-MW'],
-                isPartOf: `https://softkhlome.web.app/learn/${course.slug}`
+                isPartOf: `https://softkhlome.vercel.app/learn/${course.slug}`
               },
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
-                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
-                  { '@type': 'ListItem', position: 3, name: category?.title || 'Track', item: `https://softkhlome.web.app${category?.route || '/learn'}` },
-                  { '@type': 'ListItem', position: 4, name: course.title, item: `https://softkhlome.web.app/learn/${course.slug}` },
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.vercel.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.vercel.app/learn' },
+                  { '@type': 'ListItem', position: 3, name: category?.title || 'Track', item: `https://softkhlome.vercel.app${category?.route || '/learn'}` },
+                  { '@type': 'ListItem', position: 4, name: course.title, item: `https://softkhlome.vercel.app/learn/${course.slug}` },
                   { '@type': 'ListItem', position: 5, name: modTitle, item: canonicalUrl }
                 ]
               }

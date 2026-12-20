@@ -7,7 +7,7 @@ import {
   getLessonBySlug
 } from '../data/academy/index.js'
 
-export const DEFAULT_BASE_URL = 'https://softkhlome.web.app'
+export const DEFAULT_BASE_URL = 'https://softkhlome.vercel.app'
 export const DEFAULT_IMAGE_PATH = '/logo(2).png'
 
 export const LEGACY_REDIRECTS = {

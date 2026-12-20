@@ -118,22 +118,22 @@ function LearnHome() {
           name="description"
           content="Phunzirani Programming (Python, JavaScript, TypeScript, C++, Java), Web Development (React, Node.js), SQL Databases, Linux, Expert Excel, ndi Computer Science mu Chichewa kapena English pa SoftKhlome Academy, Malawi."
         />
-        <link rel="canonical" href="https://softkhlome.web.app/learn" />
+        <link rel="canonical" href="https://softkhlome.vercel.app/learn" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Softkhlome Academy – Bilingual Chichewa &amp; English Tech Platform" />
         <meta
           property="og:description"
           content={`${ALL_COURSES.length} complete courses from beginner to Senior/Expert mastery with live browser coding labs, quizzes and certificates.`}
         />
-        <meta property="og:url" content="https://softkhlome.web.app/learn" />
+        <meta property="og:url" content="https://softkhlome.vercel.app/learn" />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
               {
                 '@type': 'CollectionPage',
-                '@id': 'https://softkhlome.web.app/learn#webpage',
-                url: 'https://softkhlome.web.app/learn',
+                '@id': 'https://softkhlome.vercel.app/learn#webpage',
+                url: 'https://softkhlome.vercel.app/learn',
                 name: 'Softkhlome Academy – Bilingual Chichewa & English Tech Platform',
                 inLanguage: ['ny-MW', 'en-MW'],
                 description:
@@ -142,8 +142,8 @@ function LearnHome() {
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
-                  { '@type': 'ListItem', position: 2, name: 'Learn (Academy)', item: 'https://softkhlome.web.app/learn' }
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.vercel.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Learn (Academy)', item: 'https://softkhlome.vercel.app/learn' }
                 ]
               }
             ]

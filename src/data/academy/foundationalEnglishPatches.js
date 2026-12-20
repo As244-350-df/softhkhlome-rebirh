@@ -2306,7 +2306,7 @@ export const FOUNDATIONAL_EN_PATCHES = {
   'internet-technologies/dns-https-tls': {
     titleEn: 'How the Internet Works: DNS, HTTPS Encryption & Web Hosting',
     introEn:
-      'When you type `softkhlome.web.app`, your browser uses **DNS** (the internet’s phonebook) to look up the server’s IP address, then opens a locked private tunnel (**HTTPS / TLS**) so nobody on public Wi-Fi can spy on your data.',
+      'When you type `softkhlome.vercel.app`, your browser uses **DNS** (the internet’s phonebook) to look up the server’s IP address, then opens a locked private tunnel (**HTTPS / TLS**) so nobody on public Wi-Fi can spy on your data.',
     objectivesEn: [
       'Trace what happens between typing a URL and seeing a web page appear.',
       'Understand why the HTTPS padlock protects privacy and verifies authenticity.'
@@ -2333,7 +2333,7 @@ export const FOUNDATIONAL_EN_PATCHES = {
         fixEn: 'Check device date/time or wait for the site owner to renew their SSL/TLS certificate.'
       }
     ],
-    exercisesEn: ['Break `https://softkhlome.web.app/learn/python` into protocol, domain, and path.'],
+    exercisesEn: ['Break `https://softkhlome.vercel.app/learn/python` into protocol, domain, and path.'],
     quizEn: [
       {
         questionEn: 'What does DNS (Domain Name System) do when you visit a website?',

@@ -1357,7 +1357,7 @@ console.log("echo 100 > /sys/fs/cgroup/api_box/pids.max  # Prevents fork bombs!"
             { term: 'ss -tulpn', english: 'Socket Statistics Utility', chichewa: 'Command yamakono yolowa m’malo mwa netstat yowonera listening TCP/UDP ports ndi PIDs.' },
             { term: 'nftables', english: 'Modern Kernel Packet Filter', chichewa: 'Firewall framework yamakono ya Linux yolowa m’malo mwa legacy iptables.' }
           ],
-          syntaxNotes: 'ss -tulpn | ip route get 1.1.1.1 | dig +short A softkhlome.web.app | sudo tcpdump -ni eth0 port 443',
+          syntaxNotes: 'ss -tulpn | ip route get 1.1.1.1 | dig +short A softkhlome.vercel.app | sudo tcpdump -ni eth0 port 443',
           syntaxNotesEn: 'Use `ss` (from `iproute2`) instead of deprecated `netstat`/`ifconfig`; verify stateful `ct state established,related` first in firewalls.',
           codeExample: `// Simulating ss -tulpn Socket Audit + Stateful Firewall Evaluator
 const listeningSockets = [

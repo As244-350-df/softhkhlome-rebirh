@@ -68,49 +68,49 @@ function TermsMod() {
       <Helmet>
         <title>Terms of Service – Softkhlome Web Studio Malawi</title>
         <meta name="description" content="Review Softkhlome's Terms of Service outlining project engagement guidelines, intellectual property, and service policies in Malawi." />
-        <link rel="canonical" href="https://softkhlome.web.app/terms" />
-        <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/terms" />
-        <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/terms" />
-        <link rel="alternate" hrefLang="x-default" href="https://softkhlome.web.app/terms" />
+        <link rel="canonical" href="https://softkhlome.vercel.app/terms" />
+        <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.vercel.app/terms" />
+        <link rel="alternate" hrefLang="en" href="https://softkhlome.vercel.app/terms" />
+        <link rel="alternate" hrefLang="x-default" href="https://softkhlome.vercel.app/terms" />
         <meta property="og:site_name" content="Softkhlome – Lilongwe, Malawi" />
         <meta property="og:locale" content="en_GB" />
         <meta property="og:locale:alternate" content="en_US" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Terms of Service – Softkhlome Web Studio Malawi" />
         <meta property="og:description" content="Review Softkhlome's Terms of Service outlining project engagement guidelines, intellectual property, and service policies in Malawi." />
-        <meta property="og:image" content="https://softkhlome.web.app/logo(2).png" />
-        <meta property="og:image:secure_url" content="https://softkhlome.web.app/logo(2).png" />
+        <meta property="og:image" content="https://softkhlome.vercel.app/logo(2).png" />
+        <meta property="og:image:secure_url" content="https://softkhlome.vercel.app/logo(2).png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="720" />
         <meta property="og:image:height" content="696" />
         <meta property="og:image:alt" content="Softkhlome – Web Design &amp; Software Development Studio Logo" />
-        <meta property="og:url" content="https://softkhlome.web.app/terms" />
+        <meta property="og:url" content="https://softkhlome.vercel.app/terms" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:domain" content="softkhlome.web.app" />
-        <meta name="twitter:url" content="https://softkhlome.web.app/terms" />
+        <meta name="twitter:domain" content="softkhlome.vercel.app" />
+        <meta name="twitter:url" content="https://softkhlome.vercel.app/terms" />
         <meta name="twitter:title" content="Terms of Service – Softkhlome Web Studio Malawi" />
         <meta name="twitter:description" content="Review Softkhlome's Terms of Service outlining project engagement guidelines, intellectual property, and service policies in Malawi." />
-        <meta name="twitter:image" content="https://softkhlome.web.app/logo(2).png" />
+        <meta name="twitter:image" content="https://softkhlome.vercel.app/logo(2).png" />
         <meta name="twitter:image:alt" content="Softkhlome – Terms of Service" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": "https://softkhlome.web.app/terms#webpage",
+              "@id": "https://softkhlome.vercel.app/terms#webpage",
               "name": "Terms of Service – Softkhlome Web Studio Malawi",
-              "url": "https://softkhlome.web.app/terms",
+              "url": "https://softkhlome.vercel.app/terms",
               "description": "Review Softkhlome's Terms of Service outlining project engagement guidelines, intellectual property, and service policies in Malawi.",
               "inLanguage": "en-MW",
-              "isPartOf": { "@id": "https://softkhlome.web.app/#website" },
-              "publisher": { "@id": "https://softkhlome.web.app/#localbusiness" }
+              "isPartOf": { "@id": "https://softkhlome.vercel.app/#website" },
+              "publisher": { "@id": "https://softkhlome.vercel.app/#localbusiness" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://softkhlome.web.app/" },
-                { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://softkhlome.web.app/terms" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://softkhlome.vercel.app/" },
+                { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://softkhlome.vercel.app/terms" }
               ]
             }
           ]

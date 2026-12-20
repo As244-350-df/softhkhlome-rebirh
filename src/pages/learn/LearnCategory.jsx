@@ -70,7 +70,7 @@ function LearnCategory({ categorySlug }) {
 
   if (!category) return null
 
-  const canonicalUrl = `https://softkhlome.web.app${category.route}`
+  const canonicalUrl = `https://softkhlome.vercel.app${category.route}`
 
   return (
     <>
@@ -97,8 +97,8 @@ function LearnCategory({ categorySlug }) {
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
-                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.vercel.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.vercel.app/learn' },
                   { '@type': 'ListItem', position: 3, name: category.title, item: canonicalUrl }
                 ]
               }

@@ -433,7 +433,7 @@ const EXPRESS_AUTH_HELMET_RATE = L({
   prerequisites: ['Express Routing & Validation'],
   explanationSections: [{ heading: 'Zero-Trust RBAC & CORS Allowlists', headingEn: 'Authorization Guards & Hardened HTTP Defaults', body: 'Authentication ("ndani uyu?") siyofanana ndi Authorization ("kodi ali ndi chilolezo?"). Nthawi zonse yang’anani `req.user.role` komanso `resource.ownerId === req.user.id` kupewa IDOR! Musayike `cors({ origin: "*", credentials: true })` — browsers zimaletsa komanso ndikotsegulira CSRF.', bodyEn: 'Never trust client-supplied `userId` in `req.body`—read identity strictly from verified session/token middleware (`req.user.id`), check ownership/role on every mutation, and restrict CORS strictly to known frontend origins.' }],
   terminology: [{ term: 'RBAC', english: 'Role-Based Access Control', chichewa: 'Kuwongolera zomwe wogwiritsa ntchito angachite potengera udindo wake (e.g. student vs instructor).' }],
-  syntaxNotes: 'app.use(helmet()); app.use(cors({ origin: ["https://softkhlome.web.app"], credentials: true }));',
+  syntaxNotes: 'app.use(helmet()); app.use(cors({ origin: ["https://softkhlome.vercel.app"], credentials: true }));',
   syntaxNotesEn: 'Always pair `app.set("trust proxy", 1)` behind Nginx/Cloudflare so rate limits track real client IPs.',
   codeExample: `// RBAC & Ownership authorization middleware pattern
 function requireAccess(user, requiredRole, resourceOwnerId) {

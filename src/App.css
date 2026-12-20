@@ -688,7 +688,9 @@ body.dark .sk-cobalt-band .card {
   color: var(--bs-body-color);
   margin: 0;
 }
-
+#about-hero{
+  align-items: end;
+}
 .sk-loader-track {
   width: 152px;
   height: 3px;

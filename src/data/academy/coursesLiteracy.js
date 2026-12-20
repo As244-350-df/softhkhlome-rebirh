@@ -487,7 +487,7 @@ console.log("Deta yanu ili yotetezedwa (3-2-1 readiness):", isSafe);`,
         troubleshooting: [{ symptom: 'Word ikuti "No table of contents entries found"', cause: 'Simunagwiritse ntchito Heading 1 / Heading 2 Styles.', fix: 'Sankhani mitu yanu ndi kuyika Heading 1 kapena Heading 2.' }],
         exercises: [{ prompt: 'Onjezani mutu wina mu TOC ya pamwambapa: "3. Zotsatira ...... 6".', solution: `<div><span>3. Zotsatira</span><span>6</span></div>` }],
         quiz: [{ question: 'Kuti Microsoft Word ipange Automatic Table of Contents, muyenera kuyika chiyani pa mitu yanu?', options: ['Bold ndi Underline yokha', 'Heading Styles (Heading 1, Heading 2)', 'Text Color'], correctIndex: 1, explanation: 'Word imafufuza Heading Styles popanga Table of Contents.' }],
-        assessment: { title: 'Automatic TOC Assessment', prompt: 'Fotokozani momwe mungachotsere page number pa Cover Page yokha.', passingCriteria: ['Tchulani Different First Page option'] },
+        assessment: { title: 'Automatic TOC Assessment', prompt: 'Fotokozani mmene mungachotsere page number pa Cover Page yokha.', passingCriteria: ['Tchulani Different First Page option'] },
         furtherReading: ['Microsoft Support: Insert a Table of Contents'],
         references: [{ label: 'Microsoft Support: Table of Contents', url: 'https://support.microsoft.com/en-us/office/insert-a-table-of-contents-882e8564-0edb-435e-84b5-1d8552ccf0c0', type: 'Research Reference' }]
       },
@@ -699,7 +699,7 @@ function VLOOKUP(lookupCode, colIndex) {
 
 console.log("P02 Name:", VLOOKUP("P02", 2));
 console.log("P02 Price:", VLOOKUP("P02", 3));`,
-        lineByLine: [{ line: 'const row = priceTable.find(...)', meaning: 'Ikufanana ndi VLOOKUP(lookupCode, table, colIndex, FALSE) yofufuza exact match.' }],
+        lineByLine: [{ line: 'const row = priceTable.find(...)', meaning: 'Ikufanizira mmene VLOOKUP(lookupCode, table, colIndex, FALSE) yofufuza exact match.' }],
         expectedOutput: `P02 Name: Cooking Oil 1L
 P02 Price: 4900`,
         practicalDemo: {
@@ -761,7 +761,7 @@ console.log("Pivot Table Result:", pivotSummary);`,
         commonMistakes: ['Kuiwala kudina "Refresh" pa Pivot Table mutasintha manambala mu tebulo yoyambirira.'],
         troubleshooting: [{ symptom: 'Deta yatsopano sikudza mu Pivot Table', cause: 'Pivot Table sichikhala live nthawi zonse popanda Refresh.', fix: 'Right-click pa Pivot Table -> Refresh.' }],
         exercises: [{ prompt: 'Onjezani transaction ya Zomba MWK 19,000 ndi kuyesa pivotSummary.', solution: `transactions.push({ mzinda: "Zomba", mtengo: 19000 });` }],
-        quiz: [{ question: 'Mukawonjezera malonda atsopano ku tebulo loyambirira, mutani kuti aoneke mu Pivot Table?', options: ['Chotsani Excel', 'Right-click pa Pivot Table ndikudina Refresh', 'Sinthani mtundu wa font'], correctIndex: 1, explanation: 'Pivot Tables amafuna Refresh (Alt + F5) kuti atenge deta yatsopano.' }],
+        quiz: [{ question: 'Kodi Pivot Table imapangidwa bwanji pa malonda a mwezi uliwonse?', options: ['Kusankha Monthly Sales column', 'Kugwiritsa ntchito VLOOKUP', 'Kugwiritsa ntchito Pivot Table wizard kuti mugawane malonda'], correctIndex: 2, explanation: 'Pivot Table imakuthandizani kugawa ndi kuwerengera mwachangu popanda formula.' }],
         assessment: { title: 'Executive Sales Dashboard', prompt: 'Fotokozani zigawo za Rows, Columns, Filters, ndi Values mu Pivot Table.', passingCriteria: ['Kufotokoza bwinobwino ma Pivot quadrants'] },
         furtherReading: ['Microsoft Support: Create a PivotTable'],
         references: [{ label: 'Microsoft Support: Create a PivotTable', url: 'https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576', type: 'Research Reference' }]
@@ -832,16 +832,16 @@ console.log("Pivot Table Result:", pivotSummary);`,
         lineByLine: [{ line: 'font-size: 17px (preview) / >=24pt in real deck', meaning: 'Ikusonyeza ma bullet achidule komanso kuwala kwa mawu oyera pa mdima wa buluu.' }],
         expectedOutput: `Slide yokopa yokhala ndi mutu wokulirapo komanso zipolopolo zitatu zazifupi.`,
         practicalDemo: {
-          scenarioTitle: 'Kusintha Ndime Yautali Kukhala Bullet Points Ziwiri',
-          steps: ['Chotsani mawu osafunikira.', 'Siyani mfundo zokha ndi nambala zomveka.'],
-          code: `<div><strong>Before:</strong> 85 words paragraph -> <strong>After:</strong> 3 crisp bullets</div>`
+          scenarioTitle: 'Kukonza CV Yoyamba ya M’malawi',
+          steps: ['Ikani dzina lanu pamwamba pa font size 18 Bold.', 'Gwiritsani ntchito Bullet points kufotokoza luso lanu (Skills) ndi Education.'],
+          code: `<div style="font-family:sans-serif;padding:12px;">
+  <h3 style="margin-bottom:4px;">Chisomo Banda</h3>
+  <p style="color:#475569;margin-top:0;">Blantyre | +265 999 000 111</p>
+  <strong>Luso (Skills):</strong>
+  <ul><li>Microsoft Word &amp; Excel</li><li>Chichewa &amp; English Translation</li></ul>
+</div>`
         },
-        commonMistakes: ['Kulemba mawu achikasu (yellow) pa background yoyera (contrast yochepa kwambiri).'],
-        troubleshooting: [{ symptom: 'Chithunzi cha background chikuphimba mawu', cause: 'Palibe dark overlay pansi pa mawu.', fix: 'Ikani box lakuda loonetsa pang’ono (semi-transparent shape) kuseri kwa mawu.' }],
-        exercises: [{ prompt: 'Onjezani bullet yachinayi yokhala ndi mawu ochepera 6.', solution: `<li>Thandizo la ulimi pa SMS</li>` }],
-        quiz: [{ question: 'Kodi font size yochepa kwambiri yovomerezeka pa mawu a body mu PowerPoint slide ndi iti?', options: ['8pt', '12pt', '24pt kapena kuposerapo'], correctIndex: 2, explanation: '24pt+ imatsimikizira kuti omvera akumva ndi kuwerenga kuchokera patali.' }],
-        assessment: { title: 'Clean Slide Refactor', prompt: 'Sinthanitsani chikalata cha mawu 120 kukhala slide imodzi ya 3-bullet points.', passingCriteria: ['Mawu ochepa ndi contrast yabwino'] },
-        furtherReading: ['Microsoft Support: PowerPoint Best Practices'],
+        commonMistakes: ['Kugwiritsa ntchito Spacebar mobwerezabwereza kuyika mawu pakati pa tsamba
         references: [{ label: 'Microsoft Support: Basic tasks in PowerPoint', url: 'https://support.microsoft.com/en-us/office/basic-tasks-for-creating-a-powerpoint-presentation-efbbc1cd-c5f1-4264-b48e-c8a7b0334e36', type: 'Research Reference' }]
       },
       {
@@ -1221,19 +1221,19 @@ console.log(user.name + " can install system drivers:", canInstallSystemDriver(u
           }
         ],
         terminology: [
-          { term: 'URL', english: 'Uniform Resource Locator', chichewa: 'Adiresi ya tsamba pa intaneti (mwachitsanzo https://softkhlome.web.app).' },
+          { term: 'URL', english: 'Uniform Resource Locator', chichewa: 'Adiresi ya tsamba pa intaneti (mwachitsanzo https://softkhlome.vercel.app).' },
           { term: 'Incognito / Private Window', english: 'Private Browsing', chichewa: 'Windo lomwe silisunga browsing history kapena ma login mukaliseka.' }
         ],
         syntaxNotes: 'Browser: Ctrl+T (New Tab), Ctrl+Shift+T (Reopen closed tab), Ctrl+D (Bookmark).',
-        codeExample: `const urlSample = "https://softkhlome.web.app/learn/internet-email";
+        codeExample: `const urlSample = "https://softkhlome.vercel.app/learn/internet-email";
 const parsed = {
   protocol: "https (Encrypted)",
-  domain: "softkhlome.web.app",
+  domain: "softkhlome.vercel.app",
   path: "/learn/internet-email"
 };
 console.log("Parsed URL:", parsed);`,
         lineByLine: [{ line: 'protocol: "https"', meaning: 'Ikusonyeza kuti kulumikizana pakati pa inu ndi webusayiti ndi kotetezedwa.' }],
-        expectedOutput: `Parsed URL: {"protocol":"https (Encrypted)","domain":"softkhlome.web.app","path":"/learn/internet-email"}`,
+        expectedOutput: `Parsed URL: {"protocol":"https (Encrypted)","domain":"softkhlome.vercel.app","path":"/learn/internet-email"}`,
         practicalDemo: {
           scenarioTitle: 'Kubwezeretsa Tab Yomwe Mwatseka Mwangozi',
           steps: ['Mukadutsa m’ma tab ambiri ndikuchotsa yofunika, dinani Ctrl + Shift + T nthawi yomweyo.'],
@@ -1654,7 +1654,7 @@ Bunda#Ufa92! -> Yolimba Bwino (Strong)`,
         ],
         syntaxNotes: 'Check Domain Strictly: official.bank.mw != official-bank-verify.xyz.',
         codeExample: `const incomingLinks = [
-  "https://softkhlome.web.app/learn",
+  "https://softkhlome.vercel.app/learn",
   "http://mba-bank-free-bonus.xyz/login",
   "https://accounts.google.com"
 ];
@@ -1664,7 +1664,7 @@ incomingLinks.forEach(url => {
   console.log(url + " -> " + (suspicious ? "CHENJEZO: PHISHING RISK" : "Safe/Expected Format"));
 });`,
         lineByLine: [{ line: 'url.startsWith("http://")', meaning: 'Ma login pages okhala opanda HTTPS ndi achinyengo kapena osatetezeka.' }],
-        expectedOutput: `https://softkhlome.web.app/learn -> Safe/Expected Format
+        expectedOutput: `https://softkhlome.vercel.app/learn -> Safe/Expected Format
 http://mba-bank-free-bonus.xyz/login -> CHENJEZO: PHISHING RISK
 https://accounts.google.com -> Safe/Expected Format`,
         practicalDemo: {

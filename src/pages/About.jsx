@@ -34,30 +34,30 @@ function About() {
       <Helmet>
         <title>About Softkhlome – Web Agency in Lilongwe, Malawi</title>
         <meta name="description" content="Discover Softkhlome's origin, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi." />
-        <link rel="canonical" href="https://softkhlome.web.app/about" />
-        <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.web.app/about" />
-        <link rel="alternate" hrefLang="en" href="https://softkhlome.web.app/about" />
-        <link rel="alternate" hrefLang="x-default" href="https://softkhlome.web.app/about" />
+        <link rel="canonical" href="https://softkhlome.vercel.app/about" />
+        <link rel="alternate" hrefLang="en-MW" href="https://softkhlome.vercel.app/about" />
+        <link rel="alternate" hrefLang="en" href="https://softkhlome.vercel.app/about" />
+        <link rel="alternate" hrefLang="x-default" href="https://softkhlome.vercel.app/about" />
         <meta property="og:site_name" content="Softkhlome – Lilongwe, Malawi" />
         <meta property="og:locale" content="en_GB" />
         <meta property="og:locale:alternate" content="en_US" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="About Softkhlome – Web Agency in Lilongwe, Malawi" />
         <meta property="og:description" content="Discover Softkhlome's story, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi." />
-        <meta property="og:image" content="https://softkhlome.web.app/logo(2).png" />
-        <meta property="og:image:secure_url" content="https://softkhlome.web.app/logo(2).png" />
+        <meta property="og:image" content="https://softkhlome.vercel.app/logo(2).png" />
+        <meta property="og:image:secure_url" content="https://softkhlome.vercel.app/logo(2).png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="720" />
         <meta property="og:image:height" content="696" />
         <meta property="og:image:alt" content="Softkhlome Web Agency Logo" />
-        <meta property="og:url" content="https://softkhlome.web.app/about" />
+        <meta property="og:url" content="https://softkhlome.vercel.app/about" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:domain" content="softkhlome.web.app" />
-        <meta name="twitter:url" content="https://softkhlome.web.app/about" />
+        <meta name="twitter:domain" content="softkhlome.vercel.app" />
+        <meta name="twitter:url" content="https://softkhlome.vercel.app/about" />
         <meta name="twitter:title" content="About Softkhlome – Web Agency in Lilongwe, Malawi" />
         <meta name="twitter:description" content="Discover Softkhlome's story, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi." />
-        <meta name="twitter:image" content="https://softkhlome.web.app/logo(2).png" />
+        <meta name="twitter:image" content="https://softkhlome.vercel.app/logo(2).png" />
         <meta name="twitter:image:alt" content="Softkhlome Web Agency" />
         <script type="application/ld+json">
         {JSON.stringify({
@@ -65,19 +65,19 @@ function About() {
           "@graph": [
             {
               "@type": "AboutPage",
-              "@id": "https://softkhlome.web.app/about#webpage",
+              "@id": "https://softkhlome.vercel.app/about#webpage",
               "name": "About Softkhlome – Web Agency in Lilongwe, Malawi",
-              "url": "https://softkhlome.web.app/about",
+              "url": "https://softkhlome.vercel.app/about",
               "description": "Discover Softkhlome's story, engineering principles, and founder Brian Kamwera. Custom web development and UI design in Lilongwe, Malawi.",
               "inLanguage": "en-MW",
-              "isPartOf": { "@id": "https://softkhlome.web.app/#website" },
-              "mainEntity": { "@id": "https://softkhlome.web.app/#localbusiness" }
+              "isPartOf": { "@id": "https://softkhlome.vercel.app/#website" },
+              "mainEntity": { "@id": "https://softkhlome.vercel.app/#localbusiness" }
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://softkhlome.web.app/" },
-                { "@type": "ListItem", "position": 2, "name": "About", "item": "https://softkhlome.web.app/about" }
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://softkhlome.vercel.app/" },
+                { "@type": "ListItem", "position": 2, "name": "About", "item": "https://softkhlome.vercel.app/about" }
               ]
             }
           ]
@@ -89,7 +89,7 @@ function About() {
 
       <main style={{ backgroundColor: 'var(--bs-body-bg)' }}>
         {/* Hero Section */}
-        <section className="sk-page-hero sk-page-hero-tall pt-5 pb-0 overflow-hidden">
+        <section id="about-hero" className="sk-page-hero sk-page-hero-tall pt-5 pb-0 overflow-hidden">
           <div className="container pt-3" style={{ maxWidth: '1120px' }}>
             <div className="row align-items-end g-4 g-lg-5 my-0">
               <div className="col-lg-6 pb-4 pb-lg-5 mb-lg-3">
@@ -148,6 +148,7 @@ function About() {
                   style={{
                     maxHeight: '520px',
                     width: 'auto',
+                    scale: 1.5,
                     objectFit: 'contain',
                     objectPosition: 'bottom center'
                   }}

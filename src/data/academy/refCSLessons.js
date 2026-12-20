@@ -369,7 +369,7 @@ export const CS_NET_DNS_BGP_NAT_TRAVERSAL = L({
   codeExample: `const dnsZone = [
   { host: "@", type: "A", ttl: 300, value: "197.234.10.25" },
   { host: "@", type: "AAAA", ttl: 300, value: "2001:db8::10" },
-  { host: "www", type: "CNAME", ttl: 300, value: "softkhlome.web.app." },
+  { host: "www", type: "CNAME", ttl: 300, value: "softkhlome.vercel.app." },
   { host: "@", type: "MX", ttl: 3600, value: "10 mail.softkhlome.mw." },
   { host: "@", type: "TXT", ttl: 3600, value: "v=spf1 include:_spf.google.com ~all" }
 ];

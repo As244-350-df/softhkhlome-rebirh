@@ -226,7 +226,7 @@ function CoursePage() {
   const progress = getCourseProgress(rawCourse)
   const isBookmarked = state.bookmarkedCourses.includes(course.slug)
   const sources = getSourcesForCourse(course)
-  const canonicalUrl = `https://softkhlome.web.app/learn/${course.slug}`
+  const canonicalUrl = `https://softkhlome.vercel.app/learn/${course.slug}`
 
   const normalizedQuery = lessonFilter.trim().toLowerCase()
   const indexedModules = course.modules.map((mod, idx) => ({ mod, origIndex: idx }))
@@ -331,15 +331,15 @@ function CoursePage() {
                 provider: {
                   '@type': 'Organization',
                   name: 'Softkhlome Academy',
-                  sameAs: 'https://softkhlome.web.app/learn'
+                  sameAs: 'https://softkhlome.vercel.app/learn'
                 }
               },
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
-                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
-                  { '@type': 'ListItem', position: 3, name: category?.title || 'Category', item: `https://softkhlome.web.app${category?.route || '/learn'}` },
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.vercel.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.vercel.app/learn' },
+                  { '@type': 'ListItem', position: 3, name: category?.title || 'Category', item: `https://softkhlome.vercel.app${category?.route || '/learn'}` },
                   { '@type': 'ListItem', position: 4, name: course.title, item: canonicalUrl }
                 ]
               }
@@ -499,8 +499,7 @@ function CoursePage() {
                   const isFocused = Number(stageFilter) === Number(stage.stageNumber)
                   const stageTitle = language === 'en' ? stage.titleEn : stage.titleNy
                   const stageBadge = language === 'en' ? stage.badgeEn : stage.badgeNy
-                  const stageGoal = language === 'en' ? stage.goalEn : stage.goalNy
-                  const stagePrereq = language === 'en' ? stage.prereqEn : stage.prereqNy
+                  const stageGoal = language === 'en' ? stage.prereqEn : stage.prereqNy
                   const stageTopics = language === 'en' ? stage.sampleTopicsEn : stage.sampleTopicsNy
 
                   const topBarColor = stage.isComplete
@@ -600,8 +599,7 @@ function CoursePage() {
                               {stageTopics.map((topic, tIdx) => (
                                 <li key={tIdx}>{topic}</li>
                               ))}
-                            </ul>
-                          </div>
+                            </div>
                         )}
                       </div>
 
@@ -962,7 +960,7 @@ function CoursePage() {
                         if (stageMeta) {
                           const stageTitle = language === 'en' ? stageMeta.titleEn : stageMeta.titleNy
                           const stageBadge = language === 'en' ? stageMeta.badgeEn : stageMeta.badgeNy
-                          const stageGoal = language === 'en' ? stageMeta.goalEn : stageMeta.goalNy
+                          const stageGoal = language === 'en' ? stageMeta.prereqEn : stageMeta.prereqNy
                           renderedElements.push(
                             <div
                               key={`stage-banner-${modStageNum}`}

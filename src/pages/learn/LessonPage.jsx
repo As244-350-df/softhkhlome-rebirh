@@ -299,7 +299,7 @@ function LessonPage() {
     return sidebarNodes
   }
 
-  const canonicalUrl = `https://softkhlome.web.app/learn/${course.slug}/${lesson.slug}`
+  const canonicalUrl = `https://softkhlome.vercel.app/learn/${course.slug}/${lesson.slug}`
 
   return (
     <>
@@ -322,14 +322,14 @@ function LessonPage() {
                 description: stripFormatting(lesson.introduction),
                 educationalLevel: lesson.level,
                 inLanguage: ['ny-MW', 'en-MW'],
-                isPartOf: `https://softkhlome.web.app/learn/${course.slug}`
+                isPartOf: `https://softkhlome.vercel.app/learn/${course.slug}`
               },
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.web.app/' },
-                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.web.app/learn' },
-                  { '@type': 'ListItem', position: 3, name: course.title, item: `https://softkhlome.web.app/learn/${course.slug}` },
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://softkhlome.vercel.app/' },
+                  { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://softkhlome.vercel.app/learn' },
+                  { '@type': 'ListItem', position: 3, name: course.title, item: `https://softkhlome.vercel.app/learn/${course.slug}` },
                   { '@type': 'ListItem', position: 4, name: stripFormatting(lesson.title), item: canonicalUrl }
                 ]
               }

@@ -435,13 +435,13 @@ console.log("Spoofed Phishing Mail:", evaluateEmailAuth({ spfPass: false, dkimPa
         syntaxNotes: 'new URL(link).hostname -> inspect last 2 labels before /',
         codeExample: `function inspectUrlSafety(rawUrl) {
   const host = new URL(rawUrl).hostname;
-  const trusted = host === "softkhlome.web.app" || host.endsWith(".gov.mw");
+  const trusted = host === "softkhlome.vercel.app" || host.endsWith(".gov.mw");
   return { host, trusted, warning: trusted ? "OK" : "VERIFY_DOMAIN_BEFORE_LOGIN" };
 }
-console.log("Real site:", inspectUrlSafety("https://softkhlome.web.app/learn"));
-console.log("Phish trap:", inspectUrlSafety("https://softkhlome.web.app.login-help.xyz/auth"));`,
+console.log("Real site:", inspectUrlSafety("https://softkhlome.vercel.app/learn"));
+console.log("Phish trap:", inspectUrlSafety("https://softkhlome.vercel.app.login-help.xyz/auth"));`,
         lineByLine: [{ line: 'new URL(rawUrl).hostname', meaning: 'Imatulutsa domain yeniyeni yomwe browser ikulumikizana nayo.' }],
-        expectedOutput: 'Real site: {"host":"softkhlome.web.app","trusted":true,"warning":"OK"}\nPhish trap: {"host":"softkhlome.web.app.login-help.xyz","trusted":false,...}',
+        expectedOutput: 'Real site: {"host":"softkhlome.vercel.app","trusted":true,"warning":"OK"}\nPhish trap: {"host":"softkhlome.vercel.app.login-help.xyz","trusted":false,...}',
         practicalDemo: { scenarioTitle: 'Password Entropy Check', steps: ['Onani mphamvu ya random 4-word passphrase.'], code: `console.log("Random 4-word diceware entropy: ~51 bits vs 'Password123': ~18 bits (cracked in <1s)");` },
         commonMistakes: ['Kugwiritsa ntchito password imodzi pa email, bank, ndi social media (Credential Stuffing disaster).'],
         troubleshooting: [{ symptom: 'Suspicious login email received', cause: 'Credential leak or phishing click.', fix: '1) Rotate password in Manager, 2) Revoke active sessions, 3) Enable Authenticator/Passkey.' }],
