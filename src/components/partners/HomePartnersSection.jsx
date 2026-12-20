@@ -96,18 +96,13 @@ function HomePartnersSection() {
                   </div>
 
                   <div className="col-lg-3 d-flex flex-wrap flex-lg-column align-items-lg-end gap-2">
-                    <Link to={`/partners/${partner.slug}`} className="btn btn-primary btn-sm">
-                      <span>View Profile</span>
-                      <i className="bi bi-arrow-right" aria-hidden="true"></i>
-                    </Link>
                     {referralActive ? (
                       <a
                         href={outboundHref}
                         rel="sponsored noopener noreferrer"
-                        className="text-decoration-none d-inline-flex align-items-center gap-1"
-                        style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--bs-link-color)' }}
+                        className="btn btn-accent btn-sm"
                       >
-                        <span>Visit via Referral</span>
+                        <span>{partner.referralCtaText || 'Get Started'}</span>
                         <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                       </a>
                     ) : partner.websiteUrl ? (
@@ -115,13 +110,20 @@ function HomePartnersSection() {
                         href={partner.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-decoration-none d-inline-flex align-items-center gap-1"
-                        style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--bs-link-color)' }}
+                        className="btn btn-primary btn-sm"
                       >
-                        <span>Official Website</span>
+                        <span>Get Started</span>
                         <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                       </a>
                     ) : null}
+                    <Link
+                      to={`/partners/${partner.slug}`}
+                      className="text-decoration-none d-inline-flex align-items-center gap-1"
+                      style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--bs-link-color)' }}
+                    >
+                      <span>Learn More</span>
+                      <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                    </Link>
                   </div>
                 </div>
               </motion.article>

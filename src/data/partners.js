@@ -50,7 +50,7 @@ export const PARTNERS = Object.freeze([
     // Affiliate tracking configuration (no invented referral URLs!)
     affiliateProgram: 'Friends of Promised',
     affiliatePlatform: 'Rewardful',
-    referralUrl: '',
+    referralUrl: 'https://promisedhq.com/?via=brian',
     referralEnvVar: 'PROMISED_REFERRAL_URL',
     partnerIdEnvVar: '',
     referralPendingMessage:
@@ -58,7 +58,7 @@ export const PARTNERS = Object.freeze([
     affiliateDisclosure:
       'Softkhlome may earn a commission when you subscribe through this referral link. This does not affect the price you pay.',
     ctaText: 'Explore Promised',
-    referralCtaText: 'Visit Promised via Referral',
+    referralCtaText: 'Try Promised',
     shortDescription:
       'Stop chasing late invoices in spreadsheets. Promised flags overdue accounts each morning, drafts follow-up reminders you approve before sending, and tracks every payment promise so nothing slips through the cracks.',
     fullDescription:
@@ -149,15 +149,15 @@ export const PARTNERS = Object.freeze([
     // Referral configuration (no invented referral URLs or partner IDs!)
     affiliateProgram: 'Hosting Referral Arrangement',
     affiliatePlatform: 'Direct',
-    referralUrl: '',
+    referralUrl: 'https://primuswebhosting.com/purchase/aff.php?aff=8',
     referralEnvVar: 'PRIMUS_REFERRAL_URL',
     partnerIdEnvVar: 'PRIMUS_PARTNER_ID',
     referralPendingMessage:
       'Our direct Primus Web Hosting referral link is being connected. Visit the official Primus Web Hosting website in the meantime to explore available hosting and cloud services.',
     affiliateDisclosure:
-      'Softkhlome may earn a referral fee when you sign up through this referral link once active. This does not affect the price you pay.',
+      'Softkhlome may earn a referral fee when you sign up through this referral link. This does not affect the price you pay.',
     ctaText: 'Explore Primus',
-    referralCtaText: 'Visit Primus via Referral',
+    referralCtaText: 'Get Primus Hosting',
     shortDescription:
       'Launch fast and scale with confidence. Get web hosting, VPS servers, and domains through Primus Web Hosting—backed by hands-on AWS architecture, cloud migrations, DevOps, and security reviews from Primus Cloud Solutions.',
     fullDescription:

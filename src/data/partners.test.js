@@ -35,7 +35,7 @@ test('central partner registry publishes Promised and Primus accurately with no 
   assert.equal(promised.relationshipType, '')
   assert.equal(promised.discloseReferral, true)
   assert.equal(promised.websiteUrl, 'https://promisedhq.com')
-  assert.equal(promised.referralUrl, '')
+  assert.equal(promised.referralUrl, 'https://promisedhq.com/?via=brian')
   assert.equal(promised.logoApproved, true)
   assert.doesNotMatch(promised.seoTitle, /Affiliate Partner/i)
   assert.doesNotMatch(promised.seoDescription, /Affiliate Partner/i)
@@ -45,7 +45,7 @@ test('central partner registry publishes Promised and Primus accurately with no 
   assert.equal(primus.publicationStatus, 'published')
   assert.equal(primus.relationshipType, PARTNER_RELATIONSHIP_TYPES.RECOMMENDED)
   assert.equal(primus.websiteUrl, 'https://primuswebhosting.com')
-  assert.equal(primus.referralUrl, '')
+  assert.equal(primus.referralUrl, 'https://primuswebhosting.com/purchase/aff.php?aff=8')
   assert.equal(primus.logoApproved, true)
   assert.equal(primus.logoLight, '/assets/aistudio/primus-web-hosting-logo_c2a0d578.png')
   assert.ok(PARTNERS.length >= 2)
@@ -72,18 +72,30 @@ test('validateSafeRedirectUrl blocks open-redirect tricks and private hosts', ()
   assert.equal(validateSafeRedirectUrl('').ok, false)
 })
 
-test('resolvePartnerReferralConfig reads valid env URL without inventing defaults', () => {
+test('resolvePartnerReferralConfig reads valid env URL and falls back to configured referralUrl', () => {
+  const unconfigured = { referralEnvVar: 'TEST_PARTNER_URL', referralUrl: '' }
+  assert.equal(resolvePartnerReferralConfig(unconfigured, {}).hasReferral, false)
+
   const promised = getPartnerBySlug('promised')
-  assert.equal(resolvePartnerReferralConfig(promised, {}).hasReferral, false)
+  const defaultPromised = resolvePartnerReferralConfig(promised, {})
+  assert.equal(defaultPromised.hasReferral, true)
+  assert.equal(defaultPromised.referralUrl, 'https://promisedhq.com/?via=brian')
+  assert.equal(defaultPromised.host, 'promisedhq.com')
+
+  const primus = getPartnerBySlug('primus')
+  const defaultPrimus = resolvePartnerReferralConfig(primus, {})
+  assert.equal(defaultPrimus.hasReferral, true)
+  assert.equal(defaultPrimus.referralUrl, 'https://primuswebhosting.com/purchase/aff.php?aff=8')
+  assert.equal(defaultPrimus.host, 'primuswebhosting.com')
 
   const active = resolvePartnerReferralConfig(promised, {
     PROMISED_REFERRAL_URL: 'https://promisedhq.com/?via=softkhlome-verified'
   })
   assert.equal(active.hasReferral, true)
-  assert.equal(active.host, 'promisedhq.com')
+  assert.equal(active.referralUrl, 'https://promisedhq.com/?via=softkhlome-verified')
 
-  const invalid = resolvePartnerReferralConfig(promised, {
-    PROMISED_REFERRAL_URL: 'javascript:alert(1)'
+  const invalid = resolvePartnerReferralConfig(unconfigured, {
+    TEST_PARTNER_URL: 'javascript:alert(1)'
   })
   assert.equal(invalid.hasReferral, false)
 })
